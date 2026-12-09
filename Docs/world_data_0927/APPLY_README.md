@@ -1,8 +1,8 @@
 # Мировые данные — правки владельца 27.09.2026 (STAGING, применяет ВЛАДЕЛЕЦ)
 
 Файлы серверные. На живой сервер НЕ писались. Применить на
-`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\...`, затем перезапустить GameServer.
-Бэкап оригиналов: `@@ASTORY_DEV_ROOT@@\_backup\2026-09-27_world_data\` (совпадают по размеру).
+`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\...`, затем перезапустить GameServer.
+Бэкап оригиналов: `D:\game\Newfolder2\_backup\2026-09-27_world_data\` (совпадают по размеру).
 
 | Файл в staging | Куда положить (перезаписать) | Что изменено |
 |---|---|---|
@@ -13,7 +13,7 @@
 
 ## После применения на сервере
 1. Перезапустить GameServer (владелец).
-2. Обновить зеркало реестра карт: в `@@ASTORY_DEV_ROOT@@\AstoryClient\Tools\data\asda_map_registry.json`
+2. Обновить зеркало реестра карт: в `D:\game\Newfolder2\AstoryClient\Tools\data\asda_map_registry.json`
    выставить `server.open_use = 1` у карт id 15, 17, 18; затем
    `python Tools/asda_map_registry.py` (перегенерация) и `--check` (0 ошибок).
    Перегенерация меняет C++-заголовок `AsdaMapRegistry.h` → нужна пересборка клиента (build-агент).

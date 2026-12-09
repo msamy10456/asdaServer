@@ -4,7 +4,7 @@
 |---|---|
 | **Дата** | 2026-08-30 |
 | **Статус** | ✅ **собран, статически проверен** (`verify_dll.py` — «ВСЁ СОШЛОСЬ»); **НЕ установлен**, ждёт подмены DLL владельцем |
-| **Процесс** | `GameServer` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` (правится **в памяти**, файл на диске остаётся стоком) |
+| **Процесс** | `GameServer` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` (правится **в памяти**, файл на диске остаётся стоком) |
 | **Тип** | патч в `AsdaPatch.dll` (секция ini `[P24_FameRatingRevoke]`, каждая часть — свой ключ) |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p24_fame_rating_revoke.cpp` |
 | **DLL** | `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll` — MD5 `85C2BE9A 772E69C8 3A1CD80E 64C9EF96`, 242 176 б (снимок: `AsdaPatch.dll.p24_20260830`) |

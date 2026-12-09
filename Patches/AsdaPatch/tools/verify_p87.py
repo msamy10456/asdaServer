@@ -54,7 +54,7 @@ TABLES = [("GameServer", V2 + "GameServer/SkillTable_Info/"), ("Indun", V2 + "In
 #   6/17/28 с навыками строк 4/15/26; живая таблица = одобренный файл staging (md5 8fa64c23), прежние 12 строк — байт в байт сток.
 JOB4_ADDED = {6: 4, 17: 15, 28: 26}   # строка → строка-образец (те же навыки)
 APPROVED_TABLE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), r"..\..\..\Docs\job4_start_skills_1026\GameServer\SkillTable_Info\ChangeJobAddSkillTable.txt"))
-STOCK_TABLE = r"@@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\SkillTable_Info\ChangeJobAddSkillTable.txt"
+STOCK_TABLE = r"D:\game\Newfolder2\Donors\GameServer_stock\SkillTable_Info\ChangeJobAddSkillTable.txt"
 
 SITE, SITE_LEN, SITE_ORIG = 0x004820C9, 7, bytes.fromhex("0fb68290010000")
 PRE, PRE_ORIG = 0x004820C6, bytes.fromhex("8b55f4")

@@ -6,7 +6,7 @@
 | **Статус** | ✅ **РЕАЛИЗОВАНО**, DLL собрана и статически проверена, **ждёт подмены DLL на живом** |
 | **Новая DLL** | `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll`, MD5 `44ab060244956cf547350780eda41aa8`, 174 592 б, 2026-08-18 09:16 |
 | **Предыдущая DLL (откат)** | MD5 `5262bfabb0ff3635181544ef397eb792`, 170 496 б, 2026-08-17 18:03 |
-| **Процесс** | `GameServer` (`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer`) |
+| **Процесс** | `GameServer` (`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer`) |
 | **Тип** | новый патч **P16** в нашей `AsdaPatch.dll`; `.text` exe не трогается |
 | **Флаг** | `ConfigSet\patches.ini` → `[P16_GachaPrizeToInven] Enabled=1` (секция создаётся автоматически) |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p16_gacha_prize_to_inven.cpp` |

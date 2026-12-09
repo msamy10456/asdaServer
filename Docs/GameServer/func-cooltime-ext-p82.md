@@ -81,6 +81,6 @@
 ## 6. Выкладка
 
 `tools/deploy_p82.py` (SSH): сверяет фактическую DLL стойки — **v52 `a97f162e` или v53 `7470f594`**, одинаковую в обеих папках;
-бэкапы `*.bak_20261024_p82`, `v2\_backup\2026-10-24_p82`, `@@ASTORY_DEV_ROOT@@\_backup\2026-10-24_p82\server`. Рестарт — координатор
+бэкапы `*.bak_20261024_p82`, `v2\_backup\2026-10-24_p82`, `D:\game\Newfolder2\_backup\2026-10-24_p82\server`. Рестарт — координатор
 (`restart_stack.py --deploy deploy_p82.py --expect P82_FuncCoolTimeExt`). Клиент порта коды до 637 уже знает (special_itemlist,
 5452/5465 — штатно).

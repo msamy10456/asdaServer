@@ -9,7 +9,7 @@
 | **Протокол** | НЕ меняется: отклонённый 4024 просто не обрабатывается (как сток отбрасывает коды вне 100…400 и 4024 в ходу) — без ответа клиенту |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p81_action_code_guard.cpp`; реестр `src/patches/Registry.cpp` (после P80), ключи `src/Config.cpp`, `kVersion` `src/Config.h`, `P81_Stats` `src/patches/Patches.h`, виды журнала `src/AcJournal.cpp` |
 | **Проверки** | `tools/verify_p81.py` (3 образа + DLL + исходники); `tools/stand_p81/` — 3 образа × 8 режимов на НАСТОЯЩЕМ CharEMotionSync (+ P80 S2, + журнал P53 в файл); `tools/verify_p80.py` — исключение для P81 с проверкой непересечения; регресс `tools/run_checks.py` — см. §7 |
-| **Бэкап** | локально `@@ASTORY_DEV_ROOT@@\_backup\2026-10-24_p81\port\...` (Config.cpp/h, Patches.h, Registry.cpp, AcJournal.cpp, run_checks.py, verify_p80.py, verify_dll.py, INDEX.md, ac-journal-p53.md — до правки); DLL и ini бэкапит `deploy_p81.py` (рядом `.bak_20261024_p81` + `v2\_backup\2026-10-24_p81` + локально `_backup\2026-10-24_p81\server\v2`) |
+| **Бэкап** | локально `D:\game\Newfolder2\_backup\2026-10-24_p81\port\...` (Config.cpp/h, Patches.h, Registry.cpp, AcJournal.cpp, run_checks.py, verify_p80.py, verify_dll.py, INDEX.md, ac-journal-p53.md — до правки); DLL и ini бэкапит `deploy_p81.py` (рядом `.bak_20261024_p81` + `v2\_backup\2026-10-24_p81` + локально `_backup\2026-10-24_p81\server\v2`) |
 | **Рестарт** | нужен (GameServer + Indun_GameServer) |
 
 ## 1. Дыра стока

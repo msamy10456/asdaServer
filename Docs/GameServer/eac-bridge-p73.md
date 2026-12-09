@@ -10,7 +10,7 @@
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p73_eac_bridge.cpp` (стенд `AstoryServer/Patches/AsdaPatch/stand/`); ★ ред. 3 — привязка канала: `AstoryServer/Patches/AsdaSecure/src` (`ChannelBinding`, `AsdaWire::SlotChannelBinding`), `p61_traffic_encryption.cpp` (`P61_SlotBinding`); правки общих точек — `p47_identity_operator_gate.cpp` (`P47_LogonMatch` → `P73_OnLogon`, `P47_LogonHooked`), `p61_traffic_encryption.cpp` (`P61_ResetSlotC` → `P73_OnConnFlag`, `P61_SetConnHooked`), `p48_kick_autoblock.cpp` (код «не засчитан» 7), `p58_disconnect_reason_log.cpp` (имя причины «EAC(P73)»), `AcJournal.cpp` (виды `ac.other` 77–84, `NotCountedText` 7), `Config.*` (Version 44) |
 | **Проверки** | `tools/verify_p73.py` (pefile/capstone/unicorn, 3 образа); `stand/stand_p73.exe` (реальный процесс с DLL: 5 режимов × 3 образа) + `stand/fake_sidecar.py` (фальшивый сайдкар, `--selftest` — кодек) |
 | **Отчёт** | `Reports/anticheat/eac/P73_REPORT.md` |
-| **Бэкап** | `@@ASTORY_DEV_ROOT@@\_backup\2026-10-16_eac_e1\_re\tools\AsdaPatch_w73\` (файлы копии до правки) |
+| **Бэкап** | `D:\game\Newfolder2\_backup\2026-10-16_eac_e1\_re\tools\AsdaPatch_w73\` (файлы копии до правки) |
 
 ## 1. Зачем
 EAC (Easy Anti-Cheat, EOS) живёт в отдельном 64-битном процессе `AsdaEacServer` (сайдкар): игровой клиент держит с ним свой канал

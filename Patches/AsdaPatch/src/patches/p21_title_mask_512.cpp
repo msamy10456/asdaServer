@@ -57,7 +57,7 @@
 //  ── ДИФ С ЖИВЫМ ОБРАЗОМ (закон gameserver-decompile-stale) ───────────────────
 //  Полный побайтовый диф нашего RE/ida/server_work/GameServer.exe
 //  (MD5 68BA5176 2209007B 8AB47260 C92480D0) и ЖИВОГО
-//  \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe
+//  \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe
 //  (MD5 E7B4AC38 E8328AAA 847BBD9B F261BB01, 1 740 800 б): 218 байт в 52 участках.
 //  Участки .text: 0x4A0440…0x4A053D, 0x4A5382…0x4A53E8, 0x4C0BE1, 0x523F8B, 0x52400D,
 //  0x526CFC…0x526DEF, 0x52C613, 0x582679…0x58288D. ★ НИ ОДИН из них не попадает в

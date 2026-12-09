@@ -3,7 +3,7 @@
 # deploy_p127.py — ВЫКЛАДКА / ОТКАТ AsdaPatch v80 = v79 + P21 ред. 18.11 + P127 «мост админ-центра» (18.11.2026, волна А2 «живой канал»).
 #   Документ: AstoryServer/Docs/GameServer/admin-bridge-p127.md; отчёт: Reports/admin_center/impl_bridge_p127.md. Образец — deploy_p21fame.py.
 #   ПОРЯДОК (выкладку делает координатор с объявлением; этот скрипт стойку НЕ останавливает и НЕ запускает):
-#        дописываются в @@ASTORY_SERVER_ROOT@@\AdminCenter\secrets\asda_admin.ini (если их не было).
+#        дописываются в D:\ASDA\AdminCenter\secrets\asda_admin.ini (если их не было).
 #     1. сухой прогон: py -3.13 deploy_p127.py — сверки (образы, прежняя DLL, ini, секреты службы, SQL-логин), ничего не пишет;
 #     2. py -3.13 restart_stack.py --deploy deploy_p127.py --expect P127_AdminBridge --expect P21_TitleMask512 --expect P123_GmMapJump
 #        (restart_stack останавливает стойку, зовёт этот скрипт с --apply, запускает стойку). --apply по каждой из 3 папок GameServer:
@@ -26,11 +26,11 @@ sys.path.insert(0, HERE)
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 BUILT_DLL = os.path.join(HERE, "p127_data", "AsdaPatch_v80p127_d1581b14.dll")   # закреплённая сборка: out\ перепишет следующая
 WANT_DLL = "d1581b14dd8d9b0fc0643f0c567e4eae"                       # AsdaPatch v80 = v79 + P21 ред. 18.11 + P127
 PREV_DLL = {"efb3ffc11cae85c4308f59bf380e97b9": "AsdaPatch v79 + P21 ред. 18.11 (живая с 18.11, tools/p21fame_data)"}
-SERVICE_SECRETS = r"@@ASTORY_SERVER_ROOT@@\AdminCenter\secrets\asda_admin.ini"     # файл секретов админ-центра (core/config.SECRET_FILE)
+SERVICE_SECRETS = r"D:\ASDA\AdminCenter\secrets\asda_admin.ini"     # файл секретов админ-центра (core/config.SECRET_FILE)
 BRIDGE_SECRET_REL = r"ConfigSet\admin_bridge.ini"                  # [P127_AdminBridge] SecretFile (умолчание)
 INI_REL = r"ConfigSet\patches.ini"
 SECTION = "P127_AdminBridge"
@@ -45,7 +45,7 @@ GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"                         # площа
 GS_FOLDERS = stack_layout.GS_FOLDERS
 SUFFIX = ".bak_20261118_p127"
 SRV_BACKUP = V2 + r"\_backup\2026-11-18_p127"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-18_p127/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-18_p127/server/v2"
 RUN_DIR = os.path.join(HERE, "run_p127_20261118_deploy")
 LOG = os.path.join(RUN_DIR, "deploy.log")
 BUSY = [d + r"\GameServer.exe" for d in GS_FOLDERS] + [d + r"\AsdaPatch.dll" for d in GS_FOLDERS]

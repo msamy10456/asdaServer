@@ -7,7 +7,7 @@
 #   оттуда импортом без изменений). ВСЕ операции — по SSH (PowerShell, FileStream с совместным доступом) и scp; шару не трогаем.
 #   Документ: AstoryServer/Docs/_Common/db-reconnect-p126-srvdbpatch.md. Отчёт: Reports/relay_db_reconnect/REPORT.md.
 #   ★ Реальная выкладка и перезапуск стойки — ТОЛЬКО координатор по слову владельца. По умолчанию — сухой прогон (только чтение по SSH).
-#       py -3.13 @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/restart_stack.py --deploy @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/SrvDbPatch/tools/deploy_p126.py
+#       py -3.13 D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/restart_stack.py --deploy D:/game/Newfolder2/AstoryServer/Patches/SrvDbPatch/tools/deploy_p126.py
 #     после старта: py -3.13 deploy_p126.py --check («[OK] P126_DbReconnect» в PatchLog всех пяти папок, ошибок 0).
 #
 # Выкладка (--apply; только при ОСТАНОВЛЕННЫХ процессах пяти папок):
@@ -16,10 +16,10 @@
 #   2. По ВСЕМ пяти папкам до первой записи: exe на стойке = prev (живой образ, на котором сделана инъекция; иначе СТОП, код 8);
 #      exe и DLL не заняты (иначе код 2); DLL на стойке — нет или уже DLL_WANT (иначе СТОП, код 8).
 #   3. Бэкап exe: рядом <exe>.bak_20261115_p126, на сервере v2\_backup\2026-11-15_relay_db_reconnect\..., локально
-#      @@ASTORY_DEV_ROOT@@\_backup\2026-11-15_relay_db_reconnect\server\v2\...; сверка md5. Существующие бэкапы не перезаписываются.
+#      D:\game\Newfolder2\_backup\2026-11-15_relay_db_reconnect\server\v2\...; сверка md5. Существующие бэкапы не перезаписываются.
 #   4. DLL — по scp во временный <dll>.p126_upload (сверка md5), копия на место, сверка. Exe — так же через <exe>.p126_upload.
 #   5. stack_layout.EXE_MD5 трёх RelayServer → «после» (6851e000… ×2, Ch2 418b24a2…): точечно, бэкап stack_layout.py
-#      в @@ASTORY_DEV_ROOT@@\_backup\2026-11-15_p126_deploy_layout\ЧЧММСС\, сверка выполнением текста; уже «после» — без записи.
+#      в D:\game\Newfolder2\_backup\2026-11-15_p126_deploy_layout\ЧЧММСС\, сверка выполнением текста; уже «после» — без записи.
 #      Сбой правки → exe на сервере возвращаются из бэкапа, код 4 (иначе stack_parity остановит стойку, как 15.11 17:56).
 #      Чужое значение EXE_MD5 (ни «до», ни «после») — СТОП ещё на шаге 2, сервер не тронут. ItemRelay/Operation в EXE_MD5 нет.
 #      В конце — «ГОТОВО» (его ждёт restart_stack.py).
@@ -37,14 +37,14 @@ import shutil
 import sys
 import time
 
-PATCHES = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches"
+PATCHES = "D:/game/Newfolder2/AstoryServer/Patches"
 ROOT = PATCHES + "/SrvDbPatch"
 sys.path.insert(0, os.path.join(PATCHES, "DbReconnect", "tools"))
 from deploy_p125 import V2, ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # noqa: E402  примитивы стойки (без побочных эффектов)
 
 SUFFIX = ".bak_20261115_p126"
 SRV_BACKUP = V2 + r"\_backup\2026-11-15_relay_db_reconnect"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-15_relay_db_reconnect/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-15_relay_db_reconnect/server/v2"
 LOG = ROOT + "/tools/run_p126_20261115/deploy.log"
 
 DLL_NAME = "SrvDbPatch.dll"
@@ -53,7 +53,7 @@ DLL_WANT = "51a77c74cec3c72a8338634bb8fe6f1b"
 
 # Реестр паритета стойки: restart_stack после --apply зовёт stack_parity, а тот сверяет exe RelayServer с EXE_MD5.
 STACK_LAYOUT = os.path.join(PATCHES, "AsdaPatch", "tools", "stack_layout.py")
-LAYOUT_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-15_p126_deploy_layout"          # бэкапы stack_layout.py до правки (подпапка ЧЧММСС)
+LAYOUT_BACKUP = "D:/game/Newfolder2/_backup/2026-11-15_p126_deploy_layout"          # бэкапы stack_layout.py до правки (подпапка ЧЧММСС)
 RELAY_KEYS = ("RelayServer", "Indun_RelayServer", "Ch2_RelayServer")       # папки, чьи exe есть в EXE_MD5
 
 # Пять папок. prev — живой exe (md5 снят 15.11.2026, по нему сделана инъекция и сверены площадки); want — exe с инъекцией.

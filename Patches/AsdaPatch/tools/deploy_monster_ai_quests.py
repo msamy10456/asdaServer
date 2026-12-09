@@ -10,7 +10,7 @@
 #   python restart_stack.py --deploy deploy_monster_ai_quests.py
 # Сухой прогон (по умолчанию): только чтение по SSH, сверка md5 базы всех копий и локальных файлов.
 # --apply (стойка остановлена): сверка базы (чужой md5 — СТОП, ничего не тронуто) → бэкап (рядом <файл>.bak_20261106_monsterai,
-#   v2\_backup\2026-11-06_monster_ai_quests, @@ASTORY_DEV_ROOT@@\_backup\2026-11-06_monster_ai_quests\server\v2) → stage со сверкой →
+#   v2\_backup\2026-11-06_monster_ai_quests, D:\game\Newfolder2\_backup\2026-11-06_monster_ai_quests\server\v2) → stage со сверкой →
 #   копия на место со сверкой → «ГОТОВО». Уже новый файл пропускается.
 # --rollback (стойка остановлена): файлы, равные новому, — из <файл>.bak_20261106_monsterai со сверкой md5 базы.
 # Журнал: run_monster_ai_quests_20261106/deploy.log.
@@ -25,12 +25,12 @@ import stack_layout                                                         # е
 from deploy_p90 import ps, q, md5                                           # общие функции SSH (без побочных эффектов)
 import monster_ai_quests_data as data                                       # базы и сверка пары файлов
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"                                             # корень стойки
+V2 = r"D:\ASDA\Working_ASDA\v2"                                             # корень стойки
 DATA = data.DATA                                                            # база и новые файлы
 SUFFIX = ".bak_20261106_monsterai"                                          # бэкап рядом с файлом
 SRV_BACKUP = V2 + r"\_backup\2026-11-06_monster_ai_quests"                  # бэкап на сервере
 STAGE = SRV_BACKUP + r"\stage"                                              # залитые новые файлы
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-06_monster_ai_quests/server/v2" # локальный бэкап
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-06_monster_ai_quests/server/v2" # локальный бэкап
 LOG = os.path.join(HERE, "run_monster_ai_quests_20261106", "deploy.log")    # журнал выкладки
 BASE_MAIN = "42106585299fe4b1c8125a3cf54868dd"                              # база 5 копий
 BASE_INDUN = "d09877a0be3ea6ea0f0e9e6cc35925b9"                             # база Indun_GameServer
@@ -136,8 +136,8 @@ def upload(todo, plan, lines):
     """Новые файлы → stage по scp → сверка md5 → копия на место → сверка."""
     bases = sorted({plan[rel] for rel in todo})
     ps("New-Item -ItemType Directory -Force -Path %s | Out-Null; Write-Output OK" % q(STAGE))
-    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes"] + [local_new(b) for b in bases] +
-                       ["Administrator@@@ASTORY_SERVER_VPN_IP@@:" + STAGE.replace("\\", "/") + "/"], capture_output=True, text=True, timeout=300)
+    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes"] + [local_new(b) for b in bases] +
+                       ["Administrator@127.0.0.1:" + STAGE.replace("\\", "/") + "/"], capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
         raise RuntimeError("scp в stage: %s" % r.stderr.strip())
     staged = {b: STAGE + "\\" + data.BASES[b] + ".new.ai" for b in bases}

@@ -2,11 +2,11 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 """deploy_l09.py — ВЫКЛАДКА / ОТКАТ / ПРОВЕРКА LoginPatch v11 «L09_LoginMaintenance» (режим обслуживания, 21.11.2026; админ-центр А5.3)
 на dev-стойку: LoginManager\\LoginPatch.dll. Образец — DbReconnect/tools/deploy_p125.py (функции работы со стойкой взяты оттуда без
-изменений): все операции — по SSH (PowerShell, FileStream с совместным доступом) и scp; шару \\\\@@ASTORY_SERVER_HOSTNAME@@ не трогаем.
+изменений): все операции — по SSH (PowerShell, FileStream с совместным доступом) и scp; шару \\\\DESKTOP-JR1PC97 не трогаем.
 Документ: AstoryServer/Docs/LoginManager/L09-login-maintenance.md.
 
 ★ Реальная выкладка и перезапуск стойки — ТОЛЬКО по слову владельца. По умолчанию — сухой прогон (только чтение по SSH).
-    py -3.13 @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/restart_stack.py --deploy @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/LoginPatch/tools/deploy_l09.py
+    py -3.13 D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/restart_stack.py --deploy D:/game/Newfolder2/AstoryServer/Patches/LoginPatch/tools/deploy_l09.py
   после старта: py -3.13 deploy_l09.py --check («[OK] L09_LoginMaintenance» в PatchLog LoginManager, ошибок 0).
   DLL без SQL-части L09 безвредна: процедура статус 28 не отдаёт — площадка входа пропускает все ответы как были; гейт входа в мир
   (★ ревизия 43 С-1) без adm.LoginMaintenanceGate пропускает вход как без режима (★ ревизия 43б Н-3: повтор запроса — через 2 с, при сбоях
@@ -17,7 +17,7 @@
   (нет)        сухой прогон: md5 сборки = WANT, на стойке PREV, exe = EXE, занятость файлов — стойку только ЧИТАЕТ по SSH;
                ★ ревизия 43 (мелочь 6): на ПК дописывает свой журнал tools/run_l09_20261121/deploy.log (как каждый режим, кроме -h)
   --apply      выкладка при ОСТАНОВЛЕННОМ LoginManager: бэкап DLL и ini рядом (*.bak_20261121_l09), на сервере v2\\_backup\\2026-11-21_l09,
-               локально @@ASTORY_DEV_ROOT_ESC@@\\_backup\\2026-11-21_l09\\server\\v2; заливка scp во временный файл (сверка md5), копия поверх, сверка
+               локально D:\\game\\Newfolder2\\_backup\\2026-11-21_l09\\server\\v2; заливка scp во временный файл (сверка md5), копия поверх, сверка
   --rollback   при остановленном LoginManager: DLL из <dll>.bak_20261121_l09 (сверка md5 = PREV). Без замены DLL: [L09_LoginMaintenance] Enabled=0
   --check      после старта: в последнем запуске PatchLog LoginManager — «[OK] L09_LoginMaintenance», итог «ошибок 0»
   -h, --help   эта справка, ничего не делает
@@ -31,12 +31,12 @@ import subprocess
 import sys
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-PATCHES = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+V2 = r"D:\ASDA\Working_ASDA\v2"
+PATCHES = "D:/game/Newfolder2/AstoryServer/Patches"
 SUFFIX = ".bak_20261121_l09"
 SRV_BACKUP = V2 + r"\_backup\2026-11-21_l09"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-21_l09/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-21_l09/server/v2"
 LOG = PATCHES + "/LoginPatch/tools/run_l09_20261121/deploy.log"
 KNOWN_KEYS = {"--apply", "--rollback", "--check", "-h", "--help"}
 
@@ -117,11 +117,11 @@ def rcopy(src, dst):
 def rupload(local, remote):
     """Залить локальный файл на сервер по scp (путь стойки H:\\... → H:/...). Сверку md5 делает вызывающий; scp иногда таймаутит —
     одна повторная попытка."""
-    dst = "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")
+    dst = "Administrator@127.0.0.1:" + remote.replace("\\", "/")
     last = None
     for _ in range(2):
         try:
-            p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
+            p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
                                capture_output=True, timeout=300)
         except subprocess.TimeoutExpired as ex:
             last = "таймаут scp (%s)" % ex

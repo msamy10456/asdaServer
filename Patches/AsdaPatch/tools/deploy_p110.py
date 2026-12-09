@@ -37,7 +37,7 @@ sys.path.insert(0, HERE)
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH (без побочных эффектов)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 BUILT_DLL = os.path.join(HERE, "p110_data", "AsdaPatch_v67_a419d9ae.dll")   # закреплённая сборка v67: out\ перепишет следующая сборка
 WANT_DLL = "a419d9aeef8cce391b65cb00432202d9"                      # AsdaPatch v67 (… + P108 + P109 + P110)
 PREV_DLL = {"6f644a7671ff331ebc6c4c81dfc2f2a5": "AsdaPatch v65 = … + P108 (живая; tools/p108_data)",
@@ -60,7 +60,7 @@ GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"                         # площа
 GS_FOLDERS = stack_layout.GS_FOLDERS
 SUFFIX = ".bak_20261105_p110"
 SRV_BACKUP = V2 + r"\_backup\2026-11-05_p110"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-05_p110/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-05_p110/server/v2"
 RUN_DIR = os.path.join(HERE, "run_p110_20261105_deploy")
 LOG = os.path.join(RUN_DIR, "deploy.log")
 BUSY = [d + r"\GameServer.exe" for d in GS_FOLDERS] + [d + r"\AsdaPatch.dll" for d in GS_FOLDERS]
@@ -251,8 +251,8 @@ def sql_run(step, lines):
     remote = r"C:\Windows\Temp\%s" % SQL_FILES[step]
     log(lines, "-- SQL %s: %s (md5 %s)" % (step, local, md5(local)))
     rupload(local, remote)
-    key = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-    p = subprocess.run(["ssh", "-i", key, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@",
+    key = r"C:\Users\Salah\.ssh\astory_server"
+    p = subprocess.run(["ssh", "-i", key, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1",
                         'sqlcmd -S localhost\\SQLEXPRESS -E -d Joy1 -b -f 65001 -W -s "|" -i %s' % remote],
                        capture_output=True, timeout=600)
     rdel(remote)

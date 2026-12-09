@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
-# ★ УСТАРЕЛО (22.10.2026): работает через сетевую папку \\@@ASTORY_SERVER_HOSTNAME@@, которая висит. Выкладка — только по SSH по образцу
+# ★ УСТАРЕЛО (22.10.2026): работает через сетевую папку \\DESKTOP-JR1PC97, которая висит. Выкладка — только по SSH по образцу
 #   deploy_p77.py (restart_stack.py --deploy ...). Без ASDA_USE_SMB=1 скрипт сразу отказывается (код 3), не висит.
 # deploy_p71p72n18.py — ВЫКЛАДКА волны P71 + P72 + N18 (15.10.2026) на dev-стойку: производная deploy_acdb.py (тот же порядок
 #   и те же проверки). ★ P72 — БЕЗОПАСНОСТЬ: закладка CharItemKeeping(11) стокового GameServer (затирание 550 слотов) обезврежена;
@@ -75,7 +75,7 @@
 #   1. Проверяет, что сервер остановлен: каждый exe и каждая заменяемая DLL открываются на запись.
 #      Хоть один занят — ничего не трогает (код 2).
 #   2. Бэкап каждой заменяемой DLL: рядом <dll>.bak_20261015_p57fix и в
-#      @@ASTORY_DEV_ROOT@@\_backup\2026-10-15_p57fix\server\v2\<папка>\<dll>; сверка размера и md5 копий.
+#      D:\game\Newfolder2\_backup\2026-10-15_p57fix\server\v2\<папка>\<dll>; сверка размера и md5 копий.
 #      Уже существующий бэкап не перезаписывается (сверяется, что это та же DLL).
 #   3. Копирует собранную DLL и сверяет md5 выложенной с собранной.
 # По умолчанию — сухой прогон (только проверки и план). Выкладка — ключ --apply.
@@ -88,13 +88,13 @@ import shutil
 import sys
 import time
 
-from srv_paths import ROOT as SRV_ROOT, require_smb   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\@@ASTORY_SERVER_HOSTNAME@@ только ASDA_USE_SMB=1
+from srv_paths import ROOT as SRV_ROOT, require_smb   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\DESKTOP-JR1PC97 только ASDA_USE_SMB=1
 require_smb(__file__)   # ★ 22.10.2026: устарело — только ASDA_USE_SMB=1
 SRV = SRV_ROOT + "/v2"          # корень dev-сервера
-TOOLS = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches"                               # собранные DLL
-BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-15_p71p72n18/server/v2"    # бэкап-копии
+TOOLS = "D:/game/Newfolder2/AstoryServer/Patches"                               # собранные DLL
+BACKUP = "D:/game/Newfolder2/_backup/2026-10-15_p71p72n18/server/v2"    # бэкап-копии
 SUFFIX = ".bak_20261015_p71p72n18"                                 # суффикс бэкапа рядом
-LOG = "@@ASTORY_DEV_ROOT_FWD@@/Reports/anticheat/wP72_logs/deploy.log"     # журнал выкладки
+LOG = "D:/game/Newfolder2/Reports/anticheat/wP72_logs/deploy.log"     # журнал выкладки
 
 # (папка на сервере, exe процесса, имя DLL, собранная DLL, ожидаемый md5 собранной)
 TARGETS = [
@@ -148,7 +148,7 @@ def sql_ready(lines):
     """★ autoban: SQL раньше DLL — колонки ac.packet_validator из autoban_01_migrate.sql есть (только чтение, db_connect).
     Без них AsdaPatch v39 валила бы каждый пакет журнала в файл. Не удалось проверить — False (выкладки нет)."""
     try:
-        sys.path.insert(0, r"@@ASTORY_DEV_ROOT@@\AstoryServer\Tools\Anticheat")
+        sys.path.insert(0, r"D:\game\Newfolder2\AstoryServer\Tools\Anticheat")
         import db_connect as dbc
         cn = dbc.connect("joylog1")
         _, rows = dbc.query(cn, "SELECT COL_LENGTH(N'ac.packet_validator', N'session_state'), "

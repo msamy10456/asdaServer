@@ -4,7 +4,7 @@
 |---|---|
 | Дата | 2026-08-30 |
 | Статус | ✅ собран и проверен, **НЕ установлен** |
-| Процесс | `DBManager.exe` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` |
+| Процесс | `DBManager.exe` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` |
 | Тип | бинарный, **в памяти** (наша `DBPatch.dll`, **одна** площадка 8 байт) |
 | Секция ini | `[P28_SqlArgEscape]`, ключи `Enabled`, `MaxScan`, `LogHits` |
 | Версия конфига | `Config::kVersion` 4 → **5** (у DBPatch шаблон берёт число из той же константы — рассинхрон невозможен по построению) |

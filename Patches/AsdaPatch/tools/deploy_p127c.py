@@ -20,11 +20,11 @@ sys.path.insert(0, HERE)
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 BUILT_DLL = os.path.join(HERE, "p127_data", "AsdaPatch_v82p127c_386d43f6.dll")   # закреплённая сборка: out\ перепишет следующая
 WANT_DLL = "386d43f605d5ce693993fdcac43bc894"                       # AsdaPatch v82 = v81 + P127 А2.3 (give, jump)
 PREV_DLL = {"98e185997eaececb109e90f6cd4e1b50": "AsdaPatch v81 + P127 А2.2 после ревизии 25 (живая, tools/p127_data)"}
-SERVICE_SECRETS = r"@@ASTORY_SERVER_ROOT@@\AdminCenter\secrets\asda_admin.ini"     # файл секретов админ-центра (core/config.SECRET_FILE)
+SERVICE_SECRETS = r"D:\ASDA\AdminCenter\secrets\asda_admin.ini"     # файл секретов админ-центра (core/config.SECRET_FILE)
 BRIDGE_SECRET_REL = r"ConfigSet\admin_bridge.ini"                  # [P127_AdminBridge] SecretFile (умолчание)
 INI_REL = r"ConfigSet\patches.ini"
 SECTION = "P127_AdminBridge"
@@ -42,7 +42,7 @@ GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"                         # площа
 GS_FOLDERS = stack_layout.GS_FOLDERS
 SUFFIX = ".bak_20261119_p127c"
 SRV_BACKUP = V2 + r"\_backup\2026-11-19_p127c"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-19_p127c/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-19_p127c/server/v2"
 RUN_DIR = os.path.join(HERE, "run_p127c_20261119_deploy")
 LOG = os.path.join(RUN_DIR, "deploy.log")
 BUSY = [d + r"\GameServer.exe" for d in GS_FOLDERS] + [d + r"\AsdaPatch.dll" for d in GS_FOLDERS]

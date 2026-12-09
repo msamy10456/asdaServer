@@ -41,8 +41,8 @@ from srv_paths import ROOT as SRV         # корень зеркала стой
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
 MAP = os.path.splitext(DLL)[0] + ".map"
 SRC = os.path.join(HERE, "..", "src")
-GSC = r"@@ASTORY_DEV_ROOT@@\RE\ida\server_work\GameServer.c"
-IMG = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img"
+GSC = r"D:\game\Newfolder2\RE\ida\server_work\GameServer.c"
+IMG = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img"
 LIVE = "e7b4ac38e8328aaa847bbd9bf261bb01"
 IMAGES = [("сток GameServer", os.path.join(IMG, "gs_stock.exe"), "4e20f0ad0b13a54454405eed31ffe447")] + \
          [("живой " + d, os.path.join(SRV, "v2", d, "GameServer.exe"), LIVE) for d in stack_layout.GS_FOLDERS]

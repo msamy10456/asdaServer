@@ -14,7 +14,7 @@
 #   2. Процессы не держат файлы (занят — код 2).
 #   3. На стойке AsdaPatch.dll = PREV_DLL (или уже WANT — папка пропускается). Иначе — СТОП, код 8, ничего не тронуто.
 #   4. Бэкап DLL и patches.ini каждой папки: рядом <файл>.bak_20261026_p92, на сервере v2\_backup\2026-10-26_p92\…,
-#      локально @@ASTORY_DEV_ROOT@@\_backup\2026-10-26_bowfx\server\v2\…; сверка md5.
+#      локально D:\game\Newfolder2\_backup\2026-10-26_bowfx\server\v2\…; сверка md5.
 #   5. Заливка scp во временный <файл>.p92_upload (md5), копия поверх, сверка.
 # Откат (--rollback; при остановленных процессах): DLL, которая сейчас = WANT, — из <файл>.bak_20261026_p92.
 #   Быстро без замены: [P92_HostileTargetGuard] Enabled=0 (или Mode=0 — только журнал) + рестарт GameServer/Indun.
@@ -29,15 +29,15 @@ import stack_layout   # ★ 26.10.2026: единый состав стойки (
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH (без побочных эффектов)
 from deploy_p91 import decode_log
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT_DLL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT_DLL = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
 WANT_DLL = "7152709682e4afc52e74d3aad0b5b138"                    # AsdaPatch v54 (P01…P91) + P92
 PREV_DLL = {"f88f0a2fe8fa87e94555c93c933e0e9c": "AsdaPatch v54 P01…P91 (живая на 26.10)"}
 GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"
 GS_FOLDERS = stack_layout.GS_FOLDERS   # было ["GameServer", "Indun_GameServer"] (26.10: + Ch2_GameServer)
 SUFFIX = ".bak_20261026_p92"
 SRV_BACKUP = V2 + r"\_backup\2026-10-26_p92"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-26_bowfx/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-26_bowfx/server/v2"
 LOG = os.path.join(HERE, "run_p92_20261026_deploy", "deploy.log")
 BUSY = stack_layout.expand_list([r"GameServer\GameServer.exe", r"Indun_GameServer\GameServer.exe", r"GameServer\AsdaPatch.dll",
                                  r"Indun_GameServer\AsdaPatch.dll"])   # 26.10: + Ch2_GameServer

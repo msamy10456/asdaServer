@@ -52,7 +52,7 @@ GS_IMAGES = [
 _d = os.environ.get("P89_IMG_DIR")
 if _d:
     GS_IMAGES = [("сток", _d + "/gs_stock.exe"), ("живой GameServer", _d + "/gs_live.exe"), ("живой Indun", _d + "/gs_indun.exe")]
-SIFS = [("сток", r"@@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\SkillTable_Info\SkillInfo.sif"),
+SIFS = [("сток", r"D:\game\Newfolder2\Donors\GameServer_stock\SkillTable_Info\SkillInfo.sif"),
         ("GameServer", V2 + "GameServer/SkillTable_Info/SkillInfo.sif"),
         ("Indun", V2 + "Indun_GameServer/SkillTable_Info/SkillInfo.sif")]
 STAGING = os.path.normpath(os.path.join(HERE, "..", "..", "..", "Docs", "job4_start_skills_1026"))

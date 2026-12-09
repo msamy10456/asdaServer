@@ -2,11 +2,11 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # deploy_p96_db.py — ВЫКЛАДКА / ОТКАТ / ПРОВЕРКА DBPatch Version 10 «P96_DbShellRows — сумка 60 строк» (30.10.2026, «инвентарь ×2»)
 #   на dev-стойку. Образец — AsdaPatch/tools/deploy_p78.py: ВСЕ операции с файлами стойки — по SSH (PowerShell, FileStream с
-#   FileShare.ReadWrite, предел времени на команду) и scp; шару \\@@ASTORY_SERVER_HOSTNAME@@ не трогаем. DBPatch v10 = живая v9+P85 9376a6bf (25.10) + P96.
+#   FileShare.ReadWrite, предел времени на команду) и scp; шару \\DESKTOP-JR1PC97 не трогаем. DBPatch v10 = живая v9+P85 9376a6bf (25.10) + P96.
 #   Документ: AstoryServer/Docs/DBManager/db-shell-rows-p96.md. План: Reports/inventory_x2/PLAN.md §3.2, §5.
 #   ★ ПАРА: AsdaPatch P96_InventoryX2 (GameServer/Indun/Ch2) + SQL inventory_x2_*_20261030 + клиент — выкладываются ОДНИМ окном
 #     стойки (PLAN §5). Этот скрипт — только часть DBManager; его зовёт координатор (сам или из общего deploy_p96.py):
-#       python restart_stack.py --deploy @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/DBPatch/tools/deploy_p96_db.py ...   (или из deploy_p96.py)
+#       python restart_stack.py --deploy D:/game/Newfolder2/AstoryServer/Patches/DBPatch/tools/deploy_p96_db.py ...   (или из deploy_p96.py)
 #     после старта: python deploy_p96_db.py --check («[OK] P96_DbShellRows» в PatchLog DBManager).
 #   ★ Рестарт DBManager и реальная выкладка — ТОЛЬКО координатор. По умолчанию — сухой прогон (только чтение по SSH).
 #
@@ -16,7 +16,7 @@
 #   2. DBManager.exe / DBPatch.dll заняты (процесс работает) — код 2, ничего не тронуто.
 #   3. На стойке DBPatch.dll ≠ ожидаемой PREV (v9+P85) — СТОП, код 8.
 #   4. Бэкап DBPatch.dll и ConfigSet\dbpatch.ini (DLL допишет [P96_DbShellRows], Version 9→10): рядом <файл>.bak_20261030_p96,
-#      на сервере v2\_backup\2026-10-30_inventory_x2\..., локально @@ASTORY_DEV_ROOT@@\_backup\2026-10-29_inventory_x2\server\v2\...; сверка md5.
+#      на сервере v2\_backup\2026-10-30_inventory_x2\..., локально D:\game\Newfolder2\_backup\2026-10-29_inventory_x2\server\v2\...; сверка md5.
 #   5. Заливает DLL по scp во временный DBPatch.dll.p96_upload (сверка md5), копирует поверх живой, сверяет md5. Печатает «ГОТОВО».
 # Откат (--rollback; при остановленном DBManager): DLL из DBPatch.dll.bak_20261030_p96 (сверка md5 = PREV). v9 сама вернёт Version=9.
 #   Быстрый откат без замены DLL: ConfigSet\dbpatch.ini [P96_DbShellRows] Enabled=0 + рестарт DBManager.
@@ -31,15 +31,15 @@ import subprocess
 import sys
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/DBPatch/out/DBPatch.dll"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT = "D:/game/Newfolder2/AstoryServer/Patches/DBPatch/out/DBPatch.dll"
 WANT = "740562a4b82cb616751a320acf60450e"                      # DBPatch Version 10 (P96), сборка 30.10.2026 00:07
 PREV = "9376a6bf64f0ba26066c6bb4032b6c13"                      # живая DBPatch Version 9 + P85 (25.10) — ожидаемая на стойке
 SUFFIX = ".bak_20261030_p96"
 SRV_BACKUP = V2 + r"\_backup\2026-10-30_inventory_x2"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-29_inventory_x2/server/v2"
-LOG = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/DBPatch/tools/run_p96_db_20261030/deploy.log"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-29_inventory_x2/server/v2"
+LOG = "D:/game/Newfolder2/AstoryServer/Patches/DBPatch/tools/run_p96_db_20261030/deploy.log"
 FOLDER = "DBManager"
 EXE_MD5 = "3d05c835b3f953bcde375ef8f13f3104"   # живой DBManager.exe (таблица импорта DBPatch); сигнатуры P96 сверены по нему
 
@@ -112,8 +112,8 @@ def rcopy(src, dst):
 
 def rupload(local, remote):
     """Залить локальный файл на сервер по scp (тот же ключ; путь стойки H:\\... → H:/...). Сверку md5 делает вызывающий."""
-    dst = "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")
-    p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
+    dst = "Administrator@127.0.0.1:" + remote.replace("\\", "/")
+    p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
                        capture_output=True, timeout=300)
     if p.returncode != 0:
         raise RuntimeError("заливка %s → %s по scp: код %d: %s" % (local, remote, p.returncode,

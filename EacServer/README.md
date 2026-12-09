@@ -5,7 +5,7 @@
 
 | Слушатель | Адрес | Что делает |
 |---|---|---|
-| AsdaId | `127.0.0.1:8444` (наружу — `https://@@ASTORY_AUTH_HOST@@` через Caddy) | `/token`, `/refresh`, `GET /status` (лаунчер, с 17.10.2026), JWKS, openid-configuration; JWT RS256 (CNG), пароль — `UPEacAuth`, статус учётки — `UPEacAuthStatus`, неудачи — `UPEacAuthFail` (ODBC 17) |
+| AsdaId | `127.0.0.1:8444` (наружу — `https://127.0.0.1` через Caddy) | `/token`, `/refresh`, `GET /status` (лаунчер, с 17.10.2026), JWKS, openid-configuration; JWT RS256 (CNG), пароль — `UPEacAuth`, статус учётки — `UPEacAuthStatus`, неудачи — `UPEacAuthFail` (ODBC 17) |
 | Сайдкар | `0.0.0.0:15901` | AsdaSecure (`SubServer::Eac = 4`, ключ `secure_server.key`), кадры REG/ACMSG/KICK/PING и **BIND 0x05 / BIND_RESULT 0x85** (ред. 3); EOS AntiCheatServer (SDK 1.19.2.1) |
 | ★ Точка статуса (А6.8) | `127.0.0.1:8447` (только локально, `[AdminStatus] Enabled=1`) | только чтение состояния EAC по учётке для админ-центра, ключ `X-Asda-Key` (раздел ниже) |
 | Мост | `127.0.0.1:15702` (только локально) | P73 GameServer/Indun, **протокол v2** (HELLO ver=2, LOGIN/REBIND с bind); только процесс `GameServer.exe` из каталогов стойки |
@@ -76,7 +76,7 @@ build.bat test     — всё + все стенды (stand\run_stands.bat)
 с IP за 60 с, 16 ожидающих) не расходуются. Ответ кэшируется на `StatusCacheMs`, поэтому любое число лаунчеров — одна
 проверка за 2 с; на самом сервере запрос занимает ~1 мс (AsdaId) / ~1 мс (Caddy, тёплое соединение).
 Лаунчер (`AstoryClient\Launcher\src\Ping.cpp`) опрашивает раз в 2 с по одному keep-alive HTTPS-соединению, на свёрнутом окне —
-пауза. Проверка: `curl https://@@ASTORY_AUTH_HOST@@/status`. Стенд: `stand_asdaid` (4 проверки `/status`).
+пауза. Проверка: `curl https://127.0.0.1/status`. Стенд: `stand_asdaid` (4 проверки `/status`).
 
 ## ★ Точка статуса для админ-центра (А6.8, 22.11.2026) — `127.0.0.1:8447`, только чтение
 
@@ -84,7 +84,7 @@ build.bat test     — всё + все стенды (stand\run_stands.bat)
 `/eac/v1/account/<UserIndex>`, `/eac/v1/accounts[?limit=N]` (JSON, схема `a68.1`): канал EAC учётки (состояние, Authenticated,
 регистрация, PING, BIND), игровые сессии P73 (защита, bind, срок, решение и «почему без KICK», KICK), последние события учётки
 (история в ядре `Core.cpp` `Ev` — только при `Enabled=1`). IP — только в полях `net`. Доступ — заголовок `X-Asda-Key` = первая строка
-`[AdminStatus] SecretFile` (≥ 32 знаков; на стойке создан выкладчиком, копия — `@@ASTORY_SERVER_ROOT@@\AdminCenter\secrets\eac_status.key`); 401 / 429
+`[AdminStatus] SecretFile` (≥ 32 знаков; на стойке создан выкладчиком, копия — `D:\ASDA\AdminCenter\secrets\eac_status.key`); 401 / 429
 (частота и отказы по ключу), запрос и ответ — каждый за `DeadlineMs`. Ядро по запросу точки строит снимок ТОЛЬКО спрошенного
 (★ ревизия 61: сводка — счётчики, учётка — только её записи, список — лёгкие строки без истории; схема `a68.2`) и отдаёт его под
 коротким замком (`AdminStatus::Board`) — нить ядра не ждёт HTTP; замер такта — `server.core` в ответе, стенд S7 (5 000 учёток:
@@ -143,7 +143,7 @@ DLL P73 w73: HELLO ver=1 должен быть отвергнут); (г) `--eos-
 
 ## Развёртывание (этап Э2-0 — НЕ выполнено, только описание)
 
-1. Скопировать в `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\EacServer\`: `AsdaEacServer.exe`, `EOSSDK-Win64-Shipping.dll`,
+1. Скопировать в `D:\ASDA\Working_ASDA\v2\EacServer\`: `AsdaEacServer.exe`, `EOSSDK-Win64-Shipping.dll`,
    `EacServer.ini` (из `config\EacServer.ini`; на старте альфы `Mode=1`). Папка `secrets\` уже есть
    (`eos.json`, `sql_eac_auth.txt`); `jwt_rs256.key` и `refresh.dat` создадутся при первом запуске.
    Сервер сам пишет статику для Caddy: `www\.well-known\jwks.json` и `www\.well-known\openid-configuration`.
@@ -173,7 +173,7 @@ DLL P73 w73: HELLO ver=1 должен быть отвергнут); (г) `--eos-
            max_header_size 8KB
        }
    }
-   @@ASTORY_AUTH_HOST@@:443 {
+   127.0.0.1:443 {
        tls {
            issuer acme {
                disable_http_challenge
@@ -181,7 +181,7 @@ DLL P73 w73: HELLO ver=1 должен быть отвергнут); (г) `--eos-
        }
        @wk path /.well-known/jwks.json /.well-known/openid-configuration
        handle @wk {
-           root * @@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2/EacServer/www
+           root * D:/ASDA/Working_ASDA/v2/EacServer/www
            header Content-Type application/json
            header Cache-Control "public, max-age=300"
            file_server
@@ -235,7 +235,7 @@ DLL P73 w73: HELLO ver=1 должен быть отвергнут); (г) `--eos-
    «из них с нулевым bind: 0».
 8. Смена режимов: `Mode 0 → 1 → 2` — по контракту §8.4 клиент после `REG_RESULT 4` повторяет REG раз в 300 с, поэтому
    перед `Mode=2` выдержать ≥ 5 мин в `Mode=1` (иначе часть игроков без EAC-сессии получит KICK 1).
-9. Проверки после старта: `curl https://@@ASTORY_AUTH_HOST@@/.well-known/jwks.json` (снаружи / через hosts), строка
+9. Проверки после старта: `curl https://127.0.0.1/.well-known/jwks.json` (снаружи / через hosts), строка
    «статистика» в журнале раз в минуту (там же «аутентифицировано» и «защищено»), `REG ок` растёт при входе клиента.
 
-`Remove-Item @@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\EacServer -Recurse` (папка secrets тоже — сначала сохранить `eos.json`).
+`Remove-Item D:\ASDA\Working_ASDA\v2\EacServer -Recurse` (папка secrets тоже — сначала сохранить `eos.json`).

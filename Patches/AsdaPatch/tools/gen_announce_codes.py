@@ -27,8 +27,8 @@ import csv
 import os
 import sys
 
-CSV = "@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Data/ItemDB/item_list.csv"
-SOWEL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Data/ItemDB/sowell_list.csv"
+CSV = "D:/game/Newfolder2/AstoryClient/RawAssets/Data/ItemDB/item_list.csv"
+SOWEL = "D:/game/Newfolder2/AstoryClient/RawAssets/Data/ItemDB/sowell_list.csv"
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..", "out", "announce_codes.txt")
 

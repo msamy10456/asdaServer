@@ -32,7 +32,7 @@ import deploy_p112 as p112                            # WANT_DLL, бэкап-с�
 import deploy_n24 as n24                              # WANT
 import deploy_monster_ai_quests as mon                # plan_files, NEW_MD5
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"                       # корень стойки
+V2 = r"D:\ASDA\Working_ASDA\v2"                       # корень стойки
 LOG = os.path.join(HERE, "run_batch_20261106", "deploy.log")   # журнал выкладки
 
 

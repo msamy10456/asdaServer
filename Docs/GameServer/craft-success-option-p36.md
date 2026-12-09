@@ -10,7 +10,7 @@
 | Площадок | **1** (21 б, трамплин `jmp` + 16 `nop`) |
 | Секция ini | `[P36_CraftSuccessOption]` в `<процесс>\ConfigSet\patches.ini` |
 | Исходник | `AstoryServer/Patches/AsdaPatch/src/patches/p36_craft_success_option.cpp` |
-| Артефакт | `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll` — MD5 `9CB1AD993E44BB8A13A673CF5B209CA6`, 337 920 б (P01…P36). Прежняя (= живая, P01…P35, MD5 `00E6402891D798C9B96E33AE65F7C288`, 334 336 б) — `out/AsdaPatch.dll.pre_p36_20260926` и `@@ASTORY_DEV_ROOT@@\_backup\2026-09-26_p36\out\` |
+| Артефакт | `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll` — MD5 `9CB1AD993E44BB8A13A673CF5B209CA6`, 337 920 б (P01…P36). Прежняя (= живая, P01…P35, MD5 `00E6402891D798C9B96E33AE65F7C288`, 334 336 б) — `out/AsdaPatch.dll.pre_p36_20260926` и `D:\game\Newfolder2\_backup\2026-09-26_p36\out\` |
 | Рестарт | да: `GameServer` и `Indun_GameServer` |
 | Протокол | **НЕ меняется** |
 | Отчёт волны | `Reports/craft/p36_r248_dbm.md` §1 |
@@ -98,7 +98,7 @@
   Секцию `[P36_…]` можно оставить — старая DLL её не читает.
   ★ Если `patches.ini` не пишется — прежняя DLL, увидев `Version=18`, не поставит **ни одного** патча; тогда перед стартом вручную `Version=17`.
 
-## 9. Изменённые файлы (бэкап — `@@ASTORY_DEV_ROOT@@\_backup\2026-09-26_p36\`, размеры сверены)
+## 9. Изменённые файлы (бэкап — `D:\game\Newfolder2\_backup\2026-09-26_p36\`, размеры сверены)
 
 * новый: `src/patches/p36_craft_success_option.cpp`;
 * `src/patches/Patches.h`, `src/patches/Registry.cpp`, `src/Config.cpp` (секция, шаблон `Version=18`, текст P34 про тип 24), `src/Config.h` (`kVersion = 18`),

@@ -22,8 +22,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))                                   # Gp7Gateway\
-BAK_DIR = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\gp7_testtopup_20261122"                 # бэкап живого server.js этой выкладки
-STAGE = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\gp7-server\server.new_20261122_testtopup.js"      # временное имя на сервере (.js — для node --check)
+BAK_DIR = r"D:\ASDA\Working_ASDA\v2\_backup\gp7_testtopup_20261122"                 # бэкап живого server.js этой выкладки
+STAGE = r"D:\ASDA\Working_ASDA\v2\gp7-server\server.new_20261122_testtopup.js"      # временное имя на сервере (.js — для node --check)
 TASK = "AsdaGp7Restart_testtopup"                                                   # одноразовая задача планировщика запуска
 EXPECTED_LIVE_MD5 = "57B4E40DCB8B7468DB248E101AD8F3EB"                              # живой server.js (ревизия 53, 22.11 02:02)
 

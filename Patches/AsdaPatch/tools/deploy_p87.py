@@ -18,7 +18,7 @@
 #   2. Файлы не заняты процессами (занят — код 2).
 #   3. DLL на стойке не из PREVS, уже WANT или разные в двух папках — СТОП, код 8 (ничего не тронуто).
 #   4. Бэкап DLL и ConfigSet\patches.ini: рядом <файл>.bak_20261026_p87, на сервере v2\_backup\2026-10-26_p87\<папка>\...,
-#      локально @@ASTORY_DEV_ROOT@@\_backup\2026-10-26_p87\server\v2\<папка>\...; сверка md5; существующий бэкап не перезаписывается.
+#      локально D:\game\Newfolder2\_backup\2026-10-26_p87\server\v2\<папка>\...; сверка md5; существующий бэкап не перезаписывается.
 #   5. Заливка по scp во временный <папка>\AsdaPatch.dll.p87_upload (md5), копия поверх живой, сверка.
 # Откат (--rollback; при остановленных процессах): только поверх WANT — DLL из <файл>.bak_20261026_p87 (md5 из PREVS).
 #   Быстрое выключение БЕЗ замены DLL: [P87_Job4StartSkills] Enabled=0 + рестарт GameServer/Indun (площадка не ставится — сток).
@@ -33,16 +33,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stack_layout   # ★ 26.10.2026: единый состав стойки (канал 2: Ch2_*) — Reports/channel2/PLAN.md §5
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-SCP_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+SCP_HOST = "Administrator@127.0.0.1"
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
 WANT = "cc8f572d209cb12d3e29728a90f771e3"                       # AsdaPatch v54 + P87 (сборка 26.10.2026, регресс run_p87_20261026)
 PREVS = {"54071b339a3fc867ef6f8f310db5991a": "AsdaPatch v54 P85 r2 (живая с 25.10 11:39)"}   # допустимые DLL стойки под заменой
 EXE_MD5 = "e7b4ac38e8328aaa847bbd9bf261bb01"                    # GameServer.exe (GameServer и Indun) — площадка P87 сверена по нему
 SUFFIX = ".bak_20261026_p87"
 SRV_BACKUP = V2 + r"\_backup\2026-10-26_p87"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-26_p87/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-26_p87/server/v2"
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_p87_20261026_deploy", "deploy.log")
 FOLDERS = stack_layout.GS_FOLDERS   # было ["GameServer", "Indun_GameServer"] (26.10: + Ch2_GameServer)
 SECTION = "P87_Job4StartSkills"
@@ -118,7 +118,7 @@ def rcopy(src, dst):
 def rupload(local, remote):
     """Залить локальный файл на сервер по scp (тот же ключ; путь стойки H:\\... → H:/...). Сверку md5 делает вызывающий."""
     dst = SCP_HOST + ":" + remote.replace("\\", "/")
-    p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
+    p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
                        capture_output=True, timeout=300)
     if p.returncode != 0:
         raise RuntimeError("заливка %s → %s по scp: код %d: %s" % (local, remote, p.returncode,

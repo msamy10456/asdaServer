@@ -49,10 +49,10 @@ import subprocess
 import sys
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2_LOCAL = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-V2_SHARE = "//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2"
-BOT = r"@@ASTORY_DEV_ROOT@@\AstoryAdminCenter\DiscordBot"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "Administrator@127.0.0.1"]
+V2_LOCAL = r"D:\ASDA\Working_ASDA\v2"
+V2_SHARE = "//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2"
+BOT = r"D:\game\Newfolder2\AstoryAdminCenter\DiscordBot"
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 from stack_layout import PROCS, EXPECT, TOTAL_PROCS, GS_FOLDERS, TWINS, CRITICAL_FILES   # ★ 26.10: единый состав стойки (канал 2)
@@ -601,7 +601,7 @@ def release_lock(path=LOCK_FILE):
         pass
 
 
-ACTIVITY_FILE = r"@@ASTORY_SERVER_ROOT@@\stack_activity.txt"         # ★ ревизия 77 В-2: отметка для domains/notify.py (служба панели читает её на сервере)
+ACTIVITY_FILE = r"D:\ASDA\stack_activity.txt"         # ★ ревизия 77 В-2: отметка для domains/notify.py (служба панели читает её на сервере)
 ACTIVITY_RUN_MIN, ACTIVITY_DONE_MIN, ACTIVITY_STOP_MIN = 45, 15, 720
 
 

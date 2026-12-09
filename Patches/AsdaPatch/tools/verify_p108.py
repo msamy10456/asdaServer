@@ -40,7 +40,7 @@ from srv_paths import ROOT as SRV         # корень зеркала стой
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
 SRC = os.environ.get("ASDA_P108_SRC") or os.path.join(HERE, "..", "src", "patches", "p108_dungeon_relog_entry.cpp")   # копия исходника вне дерева
 PATCH_DIR = os.environ.get("ASDA_P108_PATCHES") or os.path.join(HERE, "..", "src", "patches")                       # исходники прочих патчей
-STOCK = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img\gs_stock.exe"
+STOCK = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img\gs_stock.exe"
 FUNC, FUNC_END = 0x5245D0, 0x525EB0       # DisConnectUser … PortalDisConnectUser
 SITE, BACK = 0x5257A0, 0x5257AA
 SITES = {   # va → байты (те же, что сверяет P108_DungeonRelogEntry)

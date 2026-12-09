@@ -3,9 +3,9 @@
 * **Дата:** 19.11.2026
 * **Статус:** ✅ выложено 19.11.2026 (служба панели и SQL AsdaAdmin). **Таблицы стойки в этой волне НЕ менялись**, рестартов не было:
   весь путь проверен на тестовом наборе (создать → проверить → утвердить → сухой прогон сервера → сухой прогон клиента → отменить).
-* **Процесс / путь:** не игровой процесс. SQL Server @@ASTORY_SERVER_HOSTNAME@@\SQLEXPRESS, база `AsdaAdmin`: новые таблицы `adm.changeset`,
-  `adm.changeset_item`. Служба панели `@@ASTORY_SERVER_ROOT@@\AdminCenter` (код). Будущая серверная половина набора меняет таблицы
-  `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\<GameServer | Indun_GameServer | Ch2_GameServer>\ItemTable_Info\` — только выкладчиком набора.
+* **Процесс / путь:** не игровой процесс. SQL Server DESKTOP-JR1PC97\SQLEXPRESS, база `AsdaAdmin`: новые таблицы `adm.changeset`,
+  `adm.changeset_item`. Служба панели `D:\ASDA\AdminCenter` (код). Будущая серверная половина набора меняет таблицы
+  `D:\ASDA\Working_ASDA\v2\<GameServer | Indun_GameServer | Ch2_GameServer>\ItemTable_Info\` — только выкладчиком набора.
 * **Тип:** SQL (таблицы панели) + код службы + выкладчик `Server/Patches/AsdaPatch/tools/deploy_changeset.py`.
 
 ## Что
@@ -13,7 +13,7 @@
 |---|---|
 | Позиции | `price` (item_table ток.26 ×3 GS + клиент item_list.Price/DataHex +0xA4), `sell.allow` / `sell.deny` (SellItemTable ×3, у Indun — свой файл), `shop6000.add` (клиент: хвост `PremiumShopBin_tail_panel.json`), `npcshop.add` / `npcshop.hide` (клиент: `js<npc>.spd`, `npc_shop_hidden.csv`), `booster.weights` (GachaItemRateTable, клиент booster_list), `package.set` (PackageItem_Table, клиент packagetable), `gacha.price` (PrimiumGaChaPriceTable + premium_gatya_data), `gacha.pool` (PrimiumGaChaTable) |
 | Проверки | повтор загрузчиков и гейтов: шапка SellItemTable, порядок индексов пула гачи, слот < числа цен, строка бустера = позиция ток.39, стопка ≤ 32 767 по количеству и весу, нестопочный ×1, функциональный ×1, вес набора ≤ 5 000 (предупреждение), P98/P16, ShopBuyFlag (CharItemBuy), ток.24 (CharChargeShopBuy), цена клиента = ток.26, решение владельца п.4 (код премиум-витрины в лавку NPC и наоборот — отказ), «все GameServer одинаково», паритет Ch2, стенд шлюза (`Reports/premium_circle_bike/gift_check.py` процессом до/после), шансы бустера точно + прогон 100 000 открытий (LCG MSVC, как у GS) |
-| Выкладчик | `deploy_changeset.py` — тонкая обёртка `deploy_premium_boxes.py` (тот же код: md5 базы → тройной бэкап `.bak_<tag>` + `v2\_backup\<tag>` + `@@ASTORY_DEV_ROOT@@\_backup\<дата>_cs<№>` → заливка через временный файл → сверка → `--rollback`). Манифест — из `ASDA_CHANGESET_MANIFEST`; только 6 таблиц `ItemTable_Info` во всех GS |
+| Выкладчик | `deploy_changeset.py` — тонкая обёртка `deploy_premium_boxes.py` (тот же код: md5 базы → тройной бэкап `.bak_<tag>` + `v2\_backup\<tag>` + `D:\game\Newfolder2\_backup\<дата>_cs<№>` → заливка через временный файл → сверка → `--rollback`). Манифест — из `ASDA_CHANGESET_MANIFEST`; только 6 таблиц `ItemTable_Info` во всех GS |
 
 ## Зачем
 План `Docs/Port/plan/ADMIN_TOOL_PLAN.md` §3.4, §4.Г, §5 (А3); разбор `Reports/admin_center/research_a3_shops.md`.
@@ -28,10 +28,10 @@
 `--unsynced-ok`. Строка сюда и в changelog дописывается автоматически.
 
 ## Бэкап
-Изменений существующих объектов нет (новые таблицы AsdaAdmin, новый код). Бэкап правленных файлов кода — `@@ASTORY_DEV_ROOT@@\_backup\2026-11-19_a3\`.
+Изменений существующих объектов нет (новые таблицы AsdaAdmin, новый код). Бэкап правленных файлов кода — `D:\game\Newfolder2\_backup\2026-11-19_a3\`.
 
 ## Откат (пошагово)
-2. Код службы — вернуть из `@@ASTORY_SERVER_ROOT@@\AdminCenter\_backup\<метка>` (выкладка панели делает его сама).
+2. Код службы — вернуть из `D:\ASDA\AdminCenter\_backup\<метка>` (выкладка панели делает его сама).
 3. Выложенный набор (когда будет): `asda_admin.py changeset server-rollback N --confirm-restart` (из `.bak_<tag>` тем же рестартом с объявлением).
 
 ## Рестарт
@@ -62,7 +62,7 @@
 * **`restart_stack.py` (общий инструмент стойки):** новый режим `--start-only` — только запуск целиком остановленной стойки (число
   процессов обязано быть прочитано по SSH и равно 0, иначе код 7 и ничего не делает); без объявления, остановки, выкладки и
   предпроверки паритета. Шаг 3 (остановка) вынесен в функцию `stop_all()` без изменения. Бэкап прежнего —
-  `@@ASTORY_DEV_ROOT@@\_backup\2026-11-19_a3_r31\AstoryServer\Patches\AsdaPatch\tools\restart_stack.py`. Обычный режим не изменился.
+  `D:\game\Newfolder2\_backup\2026-11-19_a3_r31\AstoryServer\Patches\AsdaPatch\tools\restart_stack.py`. Обычный режим не изменился.
 * Панель поднимает стойку только `--start-only` и только после остановки, сделанной её рестартом; неполная или лежавшая до нас
   стойка — только сообщение. Частичная выкладка при остановленной стойке сначала доводится до базы.
 * Откат после продаж: учитываются премиум (GP7PurchaseLog, UTC) и лавки NPC (joylog1.dbo.BuyNPC*, окно с запасом).

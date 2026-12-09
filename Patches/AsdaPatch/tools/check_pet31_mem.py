@@ -11,7 +11,7 @@ import base64
 import subprocess
 import sys
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "Administrator@127.0.0.1"]
 
 PS = r'''
 Add-Type -TypeDefinition @"

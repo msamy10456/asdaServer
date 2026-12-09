@@ -5,7 +5,7 @@ import struct, sys
 from unicorn import *
 from unicorn.x86_const import *
 
-EXE = sys.argv[1] if len(sys.argv) > 1 else r'\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe'
+EXE = sys.argv[1] if len(sys.argv) > 1 else r'\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe'
 data = open(EXE, 'rb').read()
 TEXT = data[0x1000:0x1000+0x64000]
 

@@ -2,7 +2,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 """build_titles_p88.py — staging серверных данных под P88 (звания 187–205, задача владельца 26.10.2026).
 
-Что делает (ТОЛЬКО staging, живой сервер только читается — по SSH, шару \\\\@@ASTORY_SERVER_HOSTNAME@@ не трогаем):
+Что делает (ТОЛЬКО staging, живой сервер только читается — по SSH, шару \\\\DESKTOP-JR1PC97 не трогаем):
   1. забирает по scp живые ConfigSet/FameInfo.txt из GameServer и Indun_GameServer (они побайтно одинаковы);
   2. правит у 18 строк (187…203, 205; 204 не трогается) четыре поля, заменяя ЧИСЛО внутри поля
      (табы, пробел после очков, CRLF и счётчик-заголовок сохраняются):
@@ -22,9 +22,9 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
-V2 = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2"
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"
+SSH_HOST = "Administrator@127.0.0.1"
+V2 = "D:/ASDA/Working_ASDA/v2"
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "Patches", "AsdaPatch", "tools")))
 import stack_layout   # noqa: E402  ★ 26.10.2026: единый состав стойки (канал 2: Ch2_GameServer)
 FOLDERS = stack_layout.GS_FOLDERS   # было ["GameServer", "Indun_GameServer"]

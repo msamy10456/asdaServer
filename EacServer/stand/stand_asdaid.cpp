@@ -27,7 +27,7 @@ namespace
         Resp r;
         SOCKET s = Connect(g_port, 5000);
         if (s == INVALID_SOCKET) return r;
-        std::string req = method + " " + path + " HTTP/1.1\r\nHost: @@ASTORY_AUTH_HOST@@\r\n";
+        std::string req = method + " " + path + " HTTP/1.1\r\nHost: 127.0.0.1\r\n";
         if (!ctype.empty()) req += "Content-Type: " + ctype + "\r\n";
         if (!xff.empty()) req += "X-Forwarded-For: " + xff + "\r\n";
         req += extraHdr;
@@ -90,7 +90,7 @@ namespace
         if (!Eac::Jwt::Verify(key, kid, token, h, c, &err)) { printf("    JWT: %s\n", err.c_str()); return false; }
         std::string iss, aud, sub;
         const Eac::Json::Value *iat = c.Get("iat"), *nbf = c.Get("nbf"), *exp = c.Get("exp");
-        if (!c.GetString("iss", iss) || iss != "https://@@ASTORY_AUTH_HOST@@" || !c.GetString("aud", aud) || aud != "astory-eac" ||
+        if (!c.GetString("iss", iss) || iss != "https://127.0.0.1" || !c.GetString("aud", aud) || aud != "astory-eac" ||
             !c.GetString("sub", sub) || sub != wantSub || !c.GetString("jti", jti) || jti.size() < 16 || !iat || !nbf || !exp) return false;
         long long i = atoll(iat->raw.c_str()), n = atoll(nbf->raw.c_str()), e = atoll(exp->raw.c_str());
         time_t now = time(nullptr);
@@ -124,7 +124,7 @@ int main()
         Check(LoadJwks(pk, kid1), "JWKS: один ключ RSA/sig/RS256, e=AQAB, 2048 бит, kid = b64url(SHA-256(n||e))[0..16]");
         {
             Resp r = Http("GET", "/.well-known/openid-configuration", "", "", "");
-            Check(r.code == 200 && r.body == "{\"issuer\":\"https://@@ASTORY_AUTH_HOST@@\",\"jwks_uri\":\"https://@@ASTORY_AUTH_HOST@@/.well-known/jwks.json\","
+            Check(r.code == 200 && r.body == "{\"issuer\":\"https://127.0.0.1\",\"jwks_uri\":\"https://127.0.0.1/.well-known/jwks.json\","
                                               "\"id_token_signing_alg_values_supported\":[\"RS256\"]}", "openid-configuration точно по контракту");
             Check(r.raw.find("Content-Type: application/json") != std::string::npos, "Content-Type: application/json");
         }

@@ -2,7 +2,7 @@
 
 - **Дата:** 2026-08-03
 - **Статус:** ✅ ПРИМЕНЁН (ожидает рестарта стойки для вступления в силу)
-- **Процесс / файл:** `NpcServer` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe`
+- **Процесс / файл:** `NpcServer` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe`
 - **Тип:** бинарный патч (правка ТОЛЬКО в данных — таблица имён импорта; код не тронут)
 - **Отчёт-основание:** `Reports/npcserver_ai_patch_options.md`, ЧАСТЬ 2 → §2.5 (диагноз) и «Дешёвые варианты» → **(В) В1**
 
@@ -34,7 +34,7 @@ MD5: `47BF1839632BBA0B109F26AFEE0C2434` → **`465D7EC05CD96D98FCD174AE19D64CFD`
 
 ## Проверки, выполненные ПЕРЕД правкой
 
-1. **Экспорт подтверждён на самом сервере:** `\\@@ASTORY_SERVER_HOSTNAME@@\c$\Windows\SysWOW64\kernel32.dll` (machine `014C`, 1603 экспорта) — `SetLastError` присутствует. Проверен именно 32-битный kernel32, т.к. `NpcServer.exe` — x86.
+1. **Экспорт подтверждён на самом сервере:** `\\DESKTOP-JR1PC97\c$\Windows\SysWOW64\kernel32.dll` (machine `014C`, 1603 экспорта) — `SetLastError` присутствует. Проверен именно 32-битный kernel32, т.к. `NpcServer.exe` — x86.
 2. **Все 19 call-сайтов `OutputDebugStringA`** просмотрены в декомпиле (`RE/ida/npc_work/NpcServer.exe.c`, строки 3222, 4054, 4150, 4606, 4626, 4669, 4867, 5237, 5293, 6305, 6327, 6546, 14189, 14380, 16788, 17157, 55212, 55244, 55257). **Нигде** `GetLastError`/`WSAGetLastError` не читается ПОСЛЕ вызова так, чтобы значение было значимым: во всех сетевых местах код ошибки захватывается в `eax` ДО вызова логгера и передаётся в него по значению (`sub_406C50("...ErrorNo.%d", ...)`). Все `GetLastError` (строки 6118-6138, 10071-10424, 18916, 19968) — стартовые пути файлового I/O и FTP-дампа, читают ошибку сразу после провалившегося API.
    > Побочный эффект: осмысленный отладочный вывод (`SkillStart/SkillEnd`, `Disconnect gameserver`, `Preparation Accept Socket`, статистика A*) **пропадает** из DbgView. Файловые логи (`Error_Log\*`, `sub_408DC0`) НЕ затронуты — они пишутся отдельно.
 3. **Нет `IMAGE_DIRECTORY_ENTRY_BOUND_IMPORT`** → нет залоченных адресов, перепривязка не нужна.
@@ -50,13 +50,13 @@ MD5: `47BF1839632BBA0B109F26AFEE0C2434` → **`465D7EC05CD96D98FCD174AE19D64CFD`
 
 ## Бэкап
 
-`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe.preboost_20260803`
+`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe.preboost_20260803`
 (байт-в-байт оригинал, MD5 `47BF1839632BBA0B109F26AFEE0C2434`).
 
 ## Как ОТКАТИТЬ
 
 1. `stop_servers.bat` (или дождаться остановленной стойки).
-2. `copy /Y "@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\NpcServer\NpcServer.exe.preboost_20260803" "@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\NpcServer\NpcServer.exe"`
+2. `copy /Y "D:\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe.preboost_20260803" "D:\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe"`
 3. `start.bat`.
 
 Альтернатива без бэкапа — записать обратно 22 байта по смещению `0x7AA9C`:

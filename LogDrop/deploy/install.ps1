@@ -4,9 +4,9 @@
 #   Системные изменения (все — в README, раздел «Откат»): служба AsdaLogDrop (NT SERVICE\AsdaLogDrop, отложенный автозапуск,
 #   перезапуск при сбое, sidtype restricted, только SeChangeNotifyPrivilege), ACL на LogDrop (только Administrators, SYSTEM,
 #   служба; снимок прежних ACL — service\acl_before_*.txt), SQL-вход logdrop_ro (пароль — secrets\, sql_login.ps1) + SELECT(Us_id). Брандмауэр не трогается.
-param([string]$Stage = '@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_tmp_logdrop_stage')
+param([string]$Stage = 'D:\ASDA\Working_ASDA\v2\_tmp_logdrop_stage')
 $ErrorActionPreference = 'Stop'
-$V2   = '@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2'
+$V2   = 'D:\ASDA\Working_ASDA\v2'
 $Root = Join-Path $V2 'LogDrop'
 $Svc  = Join-Path $Root 'service'
 $Logs = Join-Path $Svc 'logs'

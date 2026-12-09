@@ -29,7 +29,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))                                 # AsdaPatch\tools
 RELAY_GIFT = os.path.normpath(os.path.join(HERE, "..", "..", "RelayGift", "patch_relay_gift.py"))   # байтовый патч
 STACK_LAYOUT = os.path.join(HERE, "stack_layout.py")                              # реестр EXE_MD5
-BACKUP_ROOT = r"@@ASTORY_DEV_ROOT@@\_backup"                                               # локальные бэкапы до правки
+BACKUP_ROOT = r"D:\game\Newfolder2\_backup"                                               # локальные бэкапы до правки
 EXE_KEYS = [r"RelayServer\RelayServer.exe", r"Indun_RelayServer\RelayServer.exe", r"Ch2_RelayServer\RelayServer.exe"]
 
 

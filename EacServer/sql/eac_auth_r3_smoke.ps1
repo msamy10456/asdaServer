@@ -1,5 +1,5 @@
 ﻿# Copyright (c) 2026 @sitxovski (Discord)
-# eac_auth_r3_smoke.ps1 — проверка ред. 3 (UPEacAuthStatus, UPEacAuthFail) на сервере (16.10.2026). Запуск на @@ASTORY_SERVER_HOSTNAME@@ от администратора:
+# eac_auth_r3_smoke.ps1 — проверка ред. 3 (UPEacAuthStatus, UPEacAuthFail) на сервере (16.10.2026). Запуск на DESKTOP-JR1PC97 от администратора:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File eac_auth_r3_smoke.ps1
 # 1) живой вызов под eac_auth: только безопасные случаи (несуществующие учётки/логины, чтение статуса реальной учётки);
 #    у eac_auth нет прямых прав; Us_member/BlockList (включая us_pwfail/us_pwfail_at) не изменились; подписи на месте,
@@ -9,7 +9,7 @@
 $ErrorActionPreference = 'Stop'
 $pass = 0; $fail = 0
 function Check($ok, $what) { if ($ok) { $script:pass++; "  [ OK ] $what" } else { $script:fail++; "  [FAIL] $what" } }
-$pw = ([IO.File]::ReadAllText('@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\EacServer\secrets\sql_eac_auth.txt')).Trim()
+$pw = ([IO.File]::ReadAllText('D:\ASDA\Working_ASDA\v2\EacServer\secrets\sql_eac_auth.txt')).Trim()
 function AdminConn { $c = New-Object System.Data.SqlClient.SqlConnection 'Server=.\SQLEXPRESS;Database=Joy1;Integrated Security=SSPI'; $c.Open(); $c }
 function EacConn {
   $b = New-Object System.Data.SqlClient.SqlConnectionStringBuilder

@@ -37,7 +37,7 @@ from srv_paths import ROOT as SRV         # корень зеркала стой
 
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
 SRC = os.environ.get("ASDA_P106_SRC") or os.path.join(HERE, "..", "src", "patches", "p106_friend_accept_notify.cpp")   # ASDA_P106_SRC — копия исходника вне дерева
-STOCK = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img\gs_stock.exe"
+STOCK = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img\gs_stock.exe"
 FUNC, FUNC_END = 0x406370, 0x40662D
 SITE = 0x406520
 COND = "0FB645CC83F801740D0FB64DCC83F9030F85E7000000"      # условие стока (22 б)

@@ -5,9 +5,9 @@
   "retention_days": 180,
   "two_sources_from_step": 3,
   "max_file_mb": 200,
-  "share_root": "//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2",
-  "block_script": "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Docs/SQL/ac0_block_user.sql",
-  "unblock_script": "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Docs/SQL/ac0_unblock_user.sql",
+  "share_root": "//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2",
+  "block_script": "D:/game/Newfolder2/AstoryServer/Docs/SQL/ac0_block_user.sql",
+  "unblock_script": "D:/game/Newfolder2/AstoryServer/Docs/SQL/ac0_unblock_user.sql",
   "ladder": [
     {"step": 0, "code": "observe",     "name": "Наблюдение",              "hours": null, "exec": "none",
      "mechanism": "только журнал дел"},

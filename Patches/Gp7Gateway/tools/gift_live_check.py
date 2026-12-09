@@ -15,11 +15,11 @@ import subprocess
 import sys
 import tempfile
 
-KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"                       # ключ SSH к dev-серверу
-HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"                             # dev-сервер (Tailscale)
+KEY = r"C:\Users\Salah\.ssh\astory_server"                       # ключ SSH к dev-серверу
+HOST = "Administrator@127.0.0.1"                             # dev-сервер (Tailscale)
 SSH = ["ssh", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", HOST]   # общая команда SSH
-REMOTE = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2/_backup/cashgift_live_check"    # папка для временного SQL-файла на сервере
-GP7_DIR = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\gp7-server"                   # папка шлюза (журналы gp7-*.log)
+REMOTE = "D:/ASDA/Working_ASDA/v2/_backup/cashgift_live_check"    # папка для временного SQL-файла на сервере
+GP7_DIR = r"D:\ASDA\Working_ASDA\v2\gp7-server"                   # папка шлюза (журналы gp7-*.log)
 KINDS = {158: "оплачен, 5076 ушёл", 159: "получатель принял, DB 2134", 160: "отказ получателя → REFUND",
          161: "GP7 отказал в HOLD", 162: "hold без исхода / рассинхрон", 163: "P101 выкл./настройка исправлена"}  # реестр ac-journal-p53.md §9
 KIND_CASE = ("CASE WHEN event_kind LIKE N'P101: подарок оплачен%' THEN 158 WHEN event_kind LIKE N'P101: подарок принят%' THEN 159 WHEN event_kind LIKE N'P101: отказ получателя%' THEN 160 WHEN event_kind LIKE N'P101: отказ в оплате%' THEN 161 WHEN event_kind LIKE N'P101: подарок без исхода%' THEN 162 WHEN event_kind LIKE N'P101: подарок выключен%' THEN 163 ELSE 0 END")  # подпись вида → номер (тексты AcJournal.cpp:354-359)

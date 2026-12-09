@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 # ★ ревизия 49: сборка после исправлений С-1 / Н-3 (явное состояние на первом такте входа, поколение слота); b8d52267 — НЕ выкладывать
 BUILT_DLL = os.path.join(HERE, "p128_data", "AsdaPatch_v85p128r49_e0d08ba5.dll")   # закреплённая сборка: out\ перепишет следующая
 WANT_DLL = "e0d08ba5a4ee855451a9e8530d73710c"                       # AsdaPatch v85 = v84 + P128 (значок события всем), ред. р49
@@ -39,7 +39,7 @@ GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"                         # площа
 GS_FOLDERS = stack_layout.GS_FOLDERS
 SUFFIX = ".bak_20261121_p128"
 SRV_BACKUP = V2 + r"\_backup\2026-11-21_p128"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-21_p128/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-21_p128/server/v2"
 RUN_DIR = os.path.join(HERE, "run_p128_deploy")
 LOG = os.path.join(RUN_DIR, "deploy.log")
 BUSY = [d + r"\GameServer.exe" for d in GS_FOLDERS] + [d + r"\AsdaPatch.dll" for d in GS_FOLDERS]

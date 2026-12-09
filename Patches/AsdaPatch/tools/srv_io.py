@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
-# srv_io.py — чтение и запись файлов dev-стойки ТОЛЬКО по SSH (26.10.2026, channel2; правило владельца 22.10: шару \\@@ASTORY_SERVER_HOSTNAME@@
-#   не трогать — висит без таймаута). Общая точка для скриптов данных, которые раньше читали/писали \\@@ASTORY_SERVER_HOSTNAME@@ напрямую
+# srv_io.py — чтение и запись файлов dev-стойки ТОЛЬКО по SSH (26.10.2026, channel2; правило владельца 22.10: шару \\DESKTOP-JR1PC97
+#   не трогать — висит без таймаута). Общая точка для скриптов данных, которые раньше читали/писали \\DESKTOP-JR1PC97 напрямую
 #   (build_fishbooks, build_hunt_signs/make_diff, apply_npc_boards, server_item_tail_extend).
 #   • read_live(rel)  — байты файла v2\<rel> через кэш srv_mirror (по SSH, FileShare.ReadWrite, сверка md5; свежесть —
 #                       по размеру и времени файла на сервере). Только чтение сервера.
@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 import srv_mirror   # noqa: E402  кэш по SSH (только чтение)
 from deploy_p90 import ps, q, rmd5, rbusy, rcopy, rupload, rdel, rread   # noqa: E402  общие функции SSH
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 
 
 class SrvIoError(RuntimeError):

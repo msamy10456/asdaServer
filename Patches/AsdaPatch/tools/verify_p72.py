@@ -34,7 +34,7 @@ except Exception:
 HERE = os.path.dirname(os.path.abspath(__file__))
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
 MAP = os.path.splitext(DLL)[0] + ".map"
-from srv_paths import ROOT as SRV_ROOT   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\@@ASTORY_SERVER_HOSTNAME@@ только ASDA_USE_SMB=1
+from srv_paths import ROOT as SRV_ROOT   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\DESKTOP-JR1PC97 только ASDA_USE_SMB=1
 V2 = SRV_ROOT + "/v2/"
 GS_IMAGES = [
     ("сток", SRV_ROOT + "/AsdaStory/GameServer/GameServer.exe_before_mine_patch.exe", "4e20f0ad0b13a54454405eed31ffe447"),
@@ -277,7 +277,7 @@ def run_timer(patched):
     uc = mk()
     if patched:
         uc.mem_write(SITE_TIMER, bytes.fromhex(SITE_TIMER_NEW))
-    NOW = 0x9000_0000                      # такт ≥ 2^31 (как на @@ASTORY_SERVER_HOSTNAME@@)
+    NOW = 0x9000_0000                      # такт ≥ 2^31 (как на DESKTOP-JR1PC97)
     # заглушки: GetTickCount (IAT 0x583028), sub_4BE060 (thiscall, ret 4), sub_5329A0 (cdecl), memset (cdecl)
     uc.mem_write(SCR + 0x00, b"\xB8" + struct.pack("<I", NOW) + b"\xC3")                 # GetTickCount
     uc.mem_write(SCR + 0x10, b"\xB8" + struct.pack("<I", POOL) + b"\xC2\x04\x00")        # sub_4BE060 → всегда слот

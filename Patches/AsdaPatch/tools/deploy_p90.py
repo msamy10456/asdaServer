@@ -20,7 +20,7 @@
 #   2. Процессы не держат файлы. Занят — код 2.
 #   3. DLL на стойке не из PREVS, уже WANT или разные в двух папках — СТОП, код 8.
 #   4. Бэкап DLL и ConfigSet\patches.ini: рядом <файл>.bak_20261026_p90, на сервере v2\_backup\2026-10-26_p90\<папка>\...,
-#      локально @@ASTORY_DEV_ROOT@@\_backup\2026-10-26_exprate\server\v2\<папка>\...; сверка md5; существующий бэкап не перезаписывается.
+#      локально D:\game\Newfolder2\_backup\2026-10-26_exprate\server\v2\<папка>\...; сверка md5; существующий бэкап не перезаписывается.
 #   5. Заливка по scp во временный <папка>\AddonNPC.dll.p90_upload (md5), копия поверх живой, сверка.
 # Откат (--rollback; при остановленных процессах): только поверх WANT — DLL из <файл>.bak_20261026_p90 (bf7be252).
 #   Быстрое выключение БЕЗ замены DLL: [N20_PartyShareClamp] Enabled=0 и/или [N10_NormalAttackHateDamage] Enabled=0 (сток:
@@ -36,9 +36,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stack_layout   # ★ 26.10.2026: единый состав стойки (канал 2: Ch2_*) — Reports/channel2/PLAN.md §5
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AddonNPC/out/AddonNPC.dll"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT = "D:/game/Newfolder2/AstoryServer/Patches/AddonNPC/out/AddonNPC.dll"
 WANT = "4e916d04a8872bd5d1c05976aa236c5d"                       # AddonNPC N01…N19 r2 + N10 ред. 2 + N20 (Config 11)
 PREVS = {"bf7be2526191cccc68c5cac06af2b358": "N01…N19 r2 (живая с 26.10 13:28, Config 10; N10 ред. 1 с дефектом)"}   # допустимые DLL стойки под заменой
 EXE_MD5 = {"NpcServer": "c02486d62e803e98eb6fb4fa98d1fcd6",      # живой NpcServer.exe (импорт AddonNPC); площадки N10/N20 сверены по нему
@@ -46,8 +46,8 @@ EXE_MD5 = {"NpcServer": "c02486d62e803e98eb6fb4fa98d1fcd6",      # живой Np
            "Ch2_NpcServer": stack_layout.EXE_MD5[r"Ch2_NpcServer\NpcServer.exe"]}   # 26.10: копия поля + имена таймеров Ch2_*
 SUFFIX = ".bak_20261026_p90"
 SRV_BACKUP = V2 + r"\_backup\2026-10-26_p90"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-26_exprate/server/v2"
-LOG = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/run_p90_20261026_deploy/deploy.log"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-26_exprate/server/v2"
+LOG = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/run_p90_20261026_deploy/deploy.log"
 FOLDERS = stack_layout.NPC_FOLDERS   # было ["NpcServer", "Indun_NpcServer"] (26.10: + Ch2_NpcServer)
 
 # Общие функции PowerShell на сервере: md5 / «занят» / чтение — через FileStream с совместным доступом (не висит на открытых файлах).
@@ -122,8 +122,8 @@ def rcopy(src, dst):
 
 def rupload(local, remote):
     """Залить локальный файл на сервер по scp (тот же ключ; путь стойки H:\\... → H:/...). Сверку md5 делает вызывающий."""
-    dst = "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")
-    p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
+    dst = "Administrator@127.0.0.1:" + remote.replace("\\", "/")
+    p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
                        capture_output=True, timeout=300)
     if p.returncode != 0:
         raise RuntimeError("заливка %s → %s по scp: код %d: %s" % (local, remote, p.returncode,

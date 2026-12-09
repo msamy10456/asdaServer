@@ -9,10 +9,10 @@
 Новый server.js отвечает 0x15 на пинг и 0x0B на приветствие 0x0A (buildAliveResponse); config.answerAlivePing = false —
 прежнее эхо без отката файла.
 
-Что меняет на сервере (@@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\gp7-server): только server.js ← AstoryServer\\Patches\\Gp7Gateway\\server.js.
+Что меняет на сервере (D:\\ASDA\\Working_ASDA\\v2\\gp7-server): только server.js ← AstoryServer\\Patches\\Gp7Gateway\\server.js.
 SQL, config.json и стойка не трогаются. CLI перезапускает ТОЛЬКО node gp7-server (общие функции — deploy_gp7_gift.py:
 ожидание sqlcmd в полёте, остановка, запуск как start.bat). GameServer переподключается к шлюзу сам (таймер 5 с).
-Только SSH/scp (шару \\\\@@ASTORY_SERVER_HOSTNAME@@ не трогает). Папки GameServer — из AstoryServer\\Patches\\AsdaPatch\\tools\\stack_layout.py.
+Только SSH/scp (шару \\\\DESKTOP-JR1PC97 не трогает). Папки GameServer — из AstoryServer\\Patches\\AsdaPatch\\tools\\stack_layout.py.
 
     python deploy_gp7_alive.py                  — СУХОЙ ПРОГОН (по умолчанию): md5, дифф, node --check, стенд alive_stand.js
     python deploy_gp7_alive.py --apply          — бэкап живого server.js в v2\\_backup\\gp7_alive_20261105, выкладка с
@@ -41,10 +41,10 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))                                  # Gp7Gateway\
 TOOLS = os.path.normpath(os.path.join(HERE, "..", "AsdaPatch", "tools"))            # stack_layout.py
 NAME = "server.js"                                                                  # единственный выкладываемый файл
-BAK_DIR = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\gp7_alive_20261105"                     # бэкап живого server.js
-STAGE = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\gp7-server\server.new_20261105_alive.js"           # временное имя на сервере (.js — для node --check)
+BAK_DIR = r"D:\ASDA\Working_ASDA\v2\_backup\gp7_alive_20261105"                     # бэкап живого server.js
+STAGE = r"D:\ASDA\Working_ASDA\v2\gp7-server\server.new_20261105_alive.js"           # временное имя на сервере (.js — для node --check)
 TASK = "AsdaGp7Restart_alive"                                                       # одноразовая задача планировщика запуска
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"                                                     # корень стойки
+V2 = r"D:\ASDA\Working_ASDA\v2"                                                     # корень стойки
 REMOTE = V2 + "\\gp7-server\\" + NAME                                               # живой server.js
 # Живой server.js на момент подготовки (05.11.2026 ~13:00, md5 снят по SSH; = локальный до правки, выкладка 02.11 09:47).
 EXPECTED_LIVE_MD5 = "0327AA69AD853E13DA958EDA39CC06B4"

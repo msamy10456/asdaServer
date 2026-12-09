@@ -18,7 +18,7 @@
 # Режимы:
 #   (без ключей)       СУХОЙ ПРОГОН: скачать живые exe по SSH/scp в _live_copies\<папка>\, применить к копиям
 #                      (<имя>.exe остаётся живым оригиналом, рядом <имя>.patched.exe), показать md5. Сервер не меняется.
-#   --file <путь>      пропатчить локальный файл НА МЕСТЕ (бэкап до правки — @@ASTORY_DEV_ROOT@@\_backup\<дата>_cashgift_relay\<путь>);
+#   --file <путь>      пропатчить локальный файл НА МЕСТЕ (бэкап до правки — D:\game\Newfolder2\_backup\<дата>_cashgift_relay\<путь>);
 #                      --out <путь> — записать результат в другой файл, исходный не трогать. Вид (реле/CM) — по md5.
 #   --remote           выкладка на живой dev: стойка ОБЯЗАНА быть остановлена (ни одного процесса стойки, иначе отказ);
 #                      бэкап v2\_backup\cashgift_relay_<дата>\<папка>\<exe>, scp во временное имя, сверка md5, замена,
@@ -44,13 +44,13 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))                                 # AstoryServer\Patches\RelayGift
 LIVE_COPIES = os.path.join(HERE, "_live_copies")                                  # копии живых exe для сухого прогона
-BACKUP_ROOT = r"@@ASTORY_DEV_ROOT@@\_backup"                                               # локальные бэкапы до правки
-KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"                                         # ключ SSH к dev-серверу
-HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"                                              # dev-сервер (Tailscale)
+BACKUP_ROOT = r"D:\game\Newfolder2\_backup"                                               # локальные бэкапы до правки
+KEY = r"C:\Users\Salah\.ssh\astory_server"                                         # ключ SSH к dev-серверу
+HOST = "Administrator@127.0.0.1"                                              # dev-сервер (Tailscale)
 SSH = ["ssh", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", HOST]  # базовая команда SSH
 SCP = ["scp", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15"]        # базовая команда scp
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"                                                    # стойка (Windows-путь на сервере)
-V2_SCP = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2"                                                 # тот же путь для scp
+V2 = r"D:\ASDA\Working_ASDA\v2"                                                    # стойка (Windows-путь на сервере)
+V2_SCP = "D:/ASDA/Working_ASDA/v2"                                                 # тот же путь для scp
 
 # Процессы стойки (как stack_layout.PROCS): при --remote/--rollback ни одного не должно быть.
 STACK_PROCS = ["ChannelManager", "DBManager", "OperationServer", "OverlapCheckServer", "RelayServer", "ItemRelayServer",
@@ -216,7 +216,7 @@ def require_stack_stopped(log):
 
 
 def local_backup(path, date):
-    """Копия файла до правки → @@ASTORY_DEV_ROOT_ESC@@\\_backup\\<дата>_cashgift_relay\\<путь без диска>."""
+    """Копия файла до правки → D:\\game\\Newfolder2\\_backup\\<дата>_cashgift_relay\\<путь без диска>."""
     drive, tail = os.path.splitdrive(os.path.abspath(path))
     dst = os.path.join(BACKUP_ROOT, "%s_cashgift_relay" % date, drive.rstrip(":") + tail)
     os.makedirs(os.path.dirname(dst), exist_ok=True)

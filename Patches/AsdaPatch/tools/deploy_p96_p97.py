@@ -27,9 +27,9 @@ import stack_layout
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5
 from deploy_p91 import decode_log
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-AP_DLL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
-DB_DLL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/DBPatch/out/DBPatch.dll"
+V2 = r"D:\ASDA\Working_ASDA\v2"
+AP_DLL = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
+DB_DLL = "D:/game/Newfolder2/AstoryServer/Patches/DBPatch/out/DBPatch.dll"
 
 WANT_AP = "a8480800f903d4f5452df45d1a2b730b"  # AsdaPatch v56 (P01…P97)
 WANT_DB = "740562a4b82cb616751a320acf60450e"  # DBPatch v10 (+ P96_DbShellRows)
@@ -39,7 +39,7 @@ GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"
 GS_FOLDERS = stack_layout.GS_FOLDERS
 SUFFIX = ".bak_20261030_p96p97"
 SRV_BACKUP = V2 + r"\_backup\2026-10-30_p96p97"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-30_p96_p97/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-30_p96_p97/server/v2"
 LOG = os.path.join(HERE, "run_p96p97_20261030_deploy", "deploy.log")
 
 

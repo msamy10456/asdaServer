@@ -92,7 +92,7 @@ DLL при установке сама читает первые числа `Con
 1. Остановить `GameServer` и `Indun_GameServer` (DLL занята процессом — подмена на ходу невозможна).
 2. В обеих папках (`v2\GameServer\`, `v2\Indun_GameServer\`) переименовать текущую
    `AsdaPatch.dll` → `AsdaPatch.dll.bak_pre_p29_20260911` и положить новую из
-   `@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll` (MD5 `2e9001ba…`).
+   `D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll` (MD5 `2e9001ba…`).
    `GameServer.exe` и `patches.ini` НЕ трогать — секцию `[P29_LevelCap]` DLL допишет сама.
 3. Запустить процессы. Проверка: `Log\Log_Patch\PatchLog_<дата>.txt` — строки `P29: … -> 0x64`
    (7 штук) и `[OK] P29_LevelCap`; в `patches.ini` `Version=13`.
@@ -132,4 +132,4 @@ DLL при установке сама читает первые числа `Con
   (71+ без поля боя); `BattleField_LevelRevision.txt` 1..99 (для 100 поиск даёт 100).
 - DLL v49 — `out/AsdaPatch.dll` 854 016 б, MD5 `bb20de130f3de09ffdd067d7c6667757`. Выкладка/откат —
   `tools/deploy_p29r2.py` (сухой прогон по умолчанию; `--apply` / `--rollback` при остановленных GS/Indun).
-  Бэкапы исходников — `@@ASTORY_DEV_ROOT@@\_backup\2026-10-21_levelcaps\`.
+  Бэкапы исходников — `D:\game\Newfolder2\_backup\2026-10-21_levelcaps\`.

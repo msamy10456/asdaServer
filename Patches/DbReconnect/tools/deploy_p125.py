@@ -3,10 +3,10 @@
 # deploy_p125.py — ВЫКЛАДКА / ОТКАТ / ПРОВЕРКА «P125_DbReconnect — повторное подключение к SQL Server после обрыва связи»
 #   (15.11.2026, сессия srv-db-reconnect) на dev-стойку: LoginManager\LoginPatch.dll (Version 10) и DBManager\DBPatch.dll (Version 11).
 #   Образец — DBPatch/tools/deploy_p96_db.py (функции работы со стойкой взяты оттуда без изменений): ВСЕ операции — по SSH
-#   (PowerShell, FileStream с совместным доступом) и scp; шару \\@@ASTORY_SERVER_HOSTNAME@@ не трогаем.
+#   (PowerShell, FileStream с совместным доступом) и scp; шару \\DESKTOP-JR1PC97 не трогаем.
 #   Документ: AstoryServer/Docs/_Common/db-reconnect-p125.md. Отчёт: Reports/login_db_reconnect/REPORT.md.
 #   ★ Реальная выкладка и перезапуск стойки — ТОЛЬКО координатор по слову владельца. По умолчанию — сухой прогон (только чтение по SSH).
-#       py -3.13 @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/restart_stack.py --deploy @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/DbReconnect/tools/deploy_p125.py
+#       py -3.13 D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/restart_stack.py --deploy D:/game/Newfolder2/AstoryServer/Patches/DbReconnect/tools/deploy_p125.py
 #     после старта: py -3.13 deploy_p125.py --check («[OK] P125_DbReconnect» в PatchLog LoginManager и DBManager, ошибок 0).
 #
 # Выкладка (--apply; только при ОСТАНОВЛЕННЫХ LoginManager и DBManager) — по каждой из двух папок:
@@ -15,7 +15,7 @@
 #   2. exe / dll заняты (процесс работает) — код 2, ничего не тронуто (проверяются ОБЕ папки до первой записи).
 #   3. На стойке DLL ≠ ожидаемой PREV — СТОП, код 8 (ничего не тронуто).
 #   4. Бэкап DLL и ini (DLL допишет [P125_DbReconnect] и поднимет Version): рядом <файл>.bak_20261115_p125,
-#      на сервере v2\_backup\2026-11-15_db_reconnect\..., локально @@ASTORY_DEV_ROOT@@\_backup\2026-11-15_db_reconnect\server\v2\...; сверка md5.
+#      на сервере v2\_backup\2026-11-15_db_reconnect\..., локально D:\game\Newfolder2\_backup\2026-11-15_db_reconnect\server\v2\...; сверка md5.
 #   5. Заливает DLL по scp во временный <dll>.p125_upload (сверка md5), копирует поверх живой, сверяет md5. В конце — «ГОТОВО».
 # Откат (--rollback; при остановленных процессах): DLL из <dll>.bak_20261115_p125 (сверка md5 = PREV). Прежняя DLL сама вернёт Version.
 #   Быстрый откат без замены DLL: в ConfigSet\patches.ini (LoginManager) и ConfigSet\dbpatch.ini (DBManager) [P125_DbReconnect] Enabled=0
@@ -29,12 +29,12 @@ import subprocess
 import sys
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-PATCHES = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+V2 = r"D:\ASDA\Working_ASDA\v2"
+PATCHES = "D:/game/Newfolder2/AstoryServer/Patches"
 SUFFIX = ".bak_20261115_p125"
 SRV_BACKUP = V2 + r"\_backup\2026-11-15_db_reconnect"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-15_db_reconnect/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-15_db_reconnect/server/v2"
 LOG = PATCHES + "/DbReconnect/tools/run_p125_20261115/deploy.log"
 
 # Две цели выкладки. want — md5 собранной DLL с P125; prev — DLL, ожидаемая на стойке; exe — живой образ, по которому сверены площадки.
@@ -120,8 +120,8 @@ def rcopy(src, dst):
 
 def rupload(local, remote):
     """Залить локальный файл на сервер по scp (тот же ключ; путь стойки H:\\... → H:/...). Сверку md5 делает вызывающий."""
-    dst = "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")
-    p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
+    dst = "Administrator@127.0.0.1:" + remote.replace("\\", "/")
+    p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
                        capture_output=True, timeout=300)
     if p.returncode != 0:
         raise RuntimeError("заливка %s → %s по scp: код %d: %s" % (local, remote, p.returncode,

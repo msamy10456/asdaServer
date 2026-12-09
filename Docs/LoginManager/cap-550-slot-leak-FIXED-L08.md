@@ -22,4 +22,4 @@
 Декремент счётчика в failed-ветках `ClearListenArrayIndex`, ИЛИ дроп `0.0.0.0`-коннектов до аллокации слота, ИЛИ поднять cap 550. Пока — временно лечится рестартом LoginManager.
 
 ## Связанное
-Реверс: `@@ASTORY_DEV_ROOT@@\RE\ida\login_work\LoginManager.c` (~стр. 940–1065). MEMANTO `loginmanager-550-slot-leak`.
+Реверс: `D:\game\Newfolder2\RE\ida\login_work\LoginManager.c` (~стр. 940–1065). MEMANTO `loginmanager-550-slot-leak`.

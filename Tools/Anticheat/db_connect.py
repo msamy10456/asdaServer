@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
-"""db_connect.py - подключение к dev-БД (SQL Server @@ASTORY_SERVER_VPN_IP@@) ТОЛЬКО ДЛЯ ЧТЕНИЯ.
+"""db_connect.py - подключение к dev-БД (SQL Server 127.0.0.1) ТОЛЬКО ДЛЯ ЧТЕНИЯ.
 
 Основа - помощник dbq.py. Пароль (GAMEPASS) читается из PasswordSQL.txt на сервере ПО SSH (с 24.10.2026;
-шара \\@@ASTORY_SERVER_HOSTNAME@@ висит без таймаута — правило владельца 22.10) и нигде не печатается и не сохраняется в
+шара \\DESKTOP-JR1PC97 висит без таймаута — правило владельца 22.10) и нигде не печатается и не сохраняется в
 репозиторий; в процессе кэшируется на время жизни модуля. Любой запрос проходит через assert_select_only(): допускаются
 только SELECT / WITH / DECLARE / SET NOCOUNT; слова INSERT/UPDATE/DELETE/DROP/ALTER/CREATE/TRUNCATE/
 EXEC/MERGE/GRANT вне строковых литералов и комментариев - отказ.
@@ -18,11 +18,11 @@ import re
 import subprocess
 import sys
 
-DEFAULT_PWFILE = "ssh:@@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\PasswordSQL.txt"   # «ssh:» — читать на сервере по SSH
-DEFAULT_SERVER = "@@ASTORY_SERVER_VPN_IP@@,1433"
+DEFAULT_PWFILE = "ssh:D:\\ASDA\\Working_ASDA\\v2\\PasswordSQL.txt"   # «ssh:» — читать на сервере по SSH
+DEFAULT_SERVER = "127.0.0.1,1433"
 DEFAULT_UID = "devgsaccount"
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"                              # dev-сервер @@ASTORY_SERVER_HOSTNAME@@ (адрес с 24.10.2026)
-SSH_KEY = os.path.join(os.environ.get("USERPROFILE", ""), ".ssh", "@@ASTORY_SSH_KEY_NAME@@")
+SSH_HOST = "Administrator@127.0.0.1"                              # dev-сервер DESKTOP-JR1PC97 (адрес с 24.10.2026)
+SSH_KEY = os.path.join(os.environ.get("USERPROFILE", ""), ".ssh", "astory_server")
 SSH_TIMEOUT_S = 20                                                    # предел чтения пароля по SSH
 _pw_cache = {}                                                        # путь → пароль (только в памяти процесса)
 

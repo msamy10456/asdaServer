@@ -3,8 +3,8 @@
 **Дата:** 2026-08-27
 **Статус:** ✅ реализовано в `AsdaPatch.dll`, собрано, статически проверено — 🟡 **ждёт подмены DLL на живом** (владельцем, вручную)
 **Процесс:** `GameServer`
-**Полный путь образа:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
-**Файл, который реально меняется:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
+**Полный путь образа:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
+**Файл, который реально меняется:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
 **Тип:** патч в DLL (правки применяются В ПАМЯТИ; `GameServer.exe` на диске НЕ трогается)
 **Исходник:** `AstoryServer\Patches\AsdaPatch\src\patches\p19_auction_record_bounds.cpp`
 **Реестр:** `AstoryServer\Patches\AsdaPatch\src\patches\Registry.cpp`, секция ini `[P19_AuctionRecordBounds]`
@@ -16,7 +16,7 @@
 
 1. Каждый дефект перечитан заново в `RE\ida\server_work\GameServer.c` — отчёту на слово не верили.
 2. Каждый дефект перечитан **в дизассемблере ЖИВОГО образа**
-   `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
+   `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
    (локальная копия только для чтения; MD5 на 2026-08-27 — `E7B4AC38E8328AAA847BBD9BF261BB01`,
    1 740 800 б; в таблице импорта уже есть `AsdaPatch.dll`).
 3. **Полный побайтовый диф** живого образа с нашим эталоном декомпила
@@ -218,9 +218,9 @@ FF 25 <ptr>            jmp   [ptr] -> GameServer 0x0051E635   ; site+5
   P19), плюс уже имевшиеся `AsdaPatch.dll.prev_20260813` и `AsdaPatch.dll.prev_20260827`.
 - Образ `GameServer.exe` **не изменяется вовсе** — бэкап образа для этого патча не требуется.
   Довсяческий сток по-прежнему лежит в
-  `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\AsdaStory\GameServer\GameServer.exe_before_mine_patch.exe`.
+  `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\AsdaStory\GameServer\GameServer.exe_before_mine_patch.exe`.
 - Перед подменой живой DLL владельцу следует скопировать текущую
-  `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
+  `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
   в `AsdaPatch.dll.bak_pre_p19_20260827`.
 
 ---

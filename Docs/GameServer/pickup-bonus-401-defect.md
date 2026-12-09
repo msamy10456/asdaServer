@@ -27,7 +27,7 @@
 (списания относительные). В «Экономике» админ-центра такой бонус ушёл бы в «неучтённое».
 
 ## Достижимость
-Все три живые копии `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\{GameServer,Ch2_GameServer,Indun_GameServer}\ItemTable_Info\SowelCombine.txt`
+Все три живые копии `D:\ASDA\Working_ASDA\v2\{GameServer,Ch2_GameServer,Indun_GameServer}\ItemTable_Info\SowelCombine.txt`
 (10 786 101 б, 10.11.2026): id 401 в токенах 51/53 — 0 строк; в `Donors/GameServer_stock` и `live_orig` — тоже 0. Риск появится, только
 если 401 впишут в SowelCombine (например, при заполнении бонусов премиум-вещей, как 07.11 для 53/93).
 

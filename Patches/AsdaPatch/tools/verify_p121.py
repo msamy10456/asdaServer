@@ -37,7 +37,7 @@ SRC = os.path.join(HERE, "..", "src", "patches", "p121_char_rename_guard.cpp")
 if not os.path.exists(SRC):   # до сборки v74 (P118) исходник выведен из src\patches\*.cpp
     SRC = SRC + ".wait_v74"
 PATCH_DIR = os.path.join(HERE, "..", "src", "patches")
-STOCK = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img\gs_stock.exe"
+STOCK = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img\gs_stock.exe"
 FUNC, SITE, BACK, REFUSE, DEFAULT = 0x4ED780, 0x4EDEB3, 0x4EDEB9, 0x4EF0C3, 0x4EE5A1
 IDX_TBL, JMP_TBL = 0x4EF17C, 0x4EF14C
 OK = 0

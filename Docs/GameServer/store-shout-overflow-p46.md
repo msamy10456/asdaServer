@@ -4,7 +4,7 @@
 |---|---|
 | **Дата** | 2026-10-08 |
 | **Статус** | ✅ собран и статически проверен (`verify_p46.py` + `verify_dll.py` — «ВСЁ СОШЛОСЬ»); **ждёт подмены DLL на живом** |
-| **Процесс** | `GameServer` + `Indun_GameServer` (`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2`) — бинарь побайтно один (`e7b4ac38…`) |
+| **Процесс** | `GameServer` + `Indun_GameServer` (`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2`) — бинарь побайтно один (`e7b4ac38…`) |
 | **Тип** | патч в НАШЕЙ DLL (`AsdaPatch.dll`, патч **P46**), `GameServer.exe` на диске не меняется |
 | **Флаг** | `ConfigSet\patches.ini` → `[P46_StoreShoutOverflow] Enabled=1` |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p46_store_shout_overflow.cpp` |

@@ -12,7 +12,7 @@
 #     старта GameServer); после старта: python deploy_water_swim.py --check-started
 # Выкладка (--apply; стойка ОСТАНОВЛЕНА): сверка md5 базы в каждой папке (GameServer, Indun_GameServer, Ch2_GameServer —
 #   stack_layout) → бэкап (<файл>.bak_20261028_swim рядом, v2\_backup\2026-10-28_water_swim\…,
-#   @@ASTORY_DEV_ROOT@@\_backup\2026-10-28_water_swim\server\v2\…) → заливка через временный файл со сверкой md5.
+#   D:\game\Newfolder2\_backup\2026-10-28_water_swim\server\v2\…) → заливка через временный файл со сверкой md5.
 #   Файл, уже равный новому, пропускается; чужой md5 — СТОП, код 8, ничего не тронуто.
 # Откат (--rollback; стойка остановлена): каждый файл, который сейчас = новый, — из <файл>.bak_20261028_swim.
 import os
@@ -50,7 +50,7 @@ BUSY = stack_layout.expand_list(BUSY)
 # Свои пути бэкапа и журнала — подменяются в общем модуле до вызова backup_one/put.
 base.SUFFIX = ".bak_20261028_swim"
 base.SRV_BACKUP = V2 + r"\_backup\2026-10-28_water_swim"
-base.LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-28_water_swim/server/v2"
+base.LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-28_water_swim/server/v2"
 base.LOG = os.path.join(HERE, "run_water_swim_20261028_deploy", "deploy.log")
 log, flush = base.log, base.flush
 

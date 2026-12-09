@@ -12,7 +12,7 @@
 #     после старта (только чтение): python deploy_booster_shop.py --check-started
 #   Сухой прогон (по умолчанию): сверка md5 базы на стойке и локальных новых файлов, ничего не пишет.
 #   Выкладка (--apply; GameServer ОСТАНОВЛЕНЫ): md5 базы = manifest «base» (уже «new» — пропуск; чужой — СТОП, код 8)
-#     → бэкап (<файл>.bak_<tag>, v2\_backup\<tag>\…, @@ASTORY_DEV_ROOT@@\_backup\<дата>_<группа>\server\v2\…) → заливка через
+#     → бэкап (<файл>.bak_<tag>, v2\_backup\<tag>\…, D:\game\Newfolder2\_backup\<дата>_<группа>\server\v2\…) → заливка через
 #     временный файл со сверкой md5. Общие функции бэкапа/заливки — из deploy_premium_boxes (тот же порядок).
 #   Откат (--rollback; GameServer остановлены): каждый файл, который сейчас = «new», — из <файл>.bak_<tag> (= «base»).
 import json

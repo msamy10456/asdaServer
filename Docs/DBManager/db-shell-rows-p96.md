@@ -4,10 +4,10 @@
 |---|---|
 | Дата | 2026-10-30 (задача владельца 29.10 «инвентарь ×2»: сумка 30 → 60, вес ×2) |
 | Статус | **собрано, проверено, НЕ выложено** (DLL); SQL — **проверено стендом в транзакции с откатом, НЕ применено** |
-| Процессы | `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\DBManager\DBManager.exe` (MD5 `3d05c835…`, с импортом `DBPatch.dll`); SQL Server `Joy1`, `AsdaStoryOp` |
+| Процессы | `D:\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` (MD5 `3d05c835…`, с импортом `DBPatch.dll`); SQL Server `Joy1`, `AsdaStoryOp` |
 | Тип | ① бинарный в памяти — `DBPatch.dll`, 4 imm8 по сигнатуре (без трамплина); ② SQL: 2 функции, 1 таблица-метка, 2 таблицы снимка, ALTER 7 процедур, UPDATE MaxWeight, служебная `Posx` |
 | Секция ini | `ConfigSet\dbpatch.ini` → `[P96_DbShellRows]`, `Enabled` (по умолчанию `1`; `0` = сток, 30 строк); `Config::kVersion` 9 → **10** |
-| Артефакт | `AstoryServer/Patches/DBPatch/out/DBPatch.dll` MD5 **`740562a4b82cb616751a320acf60450e`**, 255 488 б (живая v9+P85 `9376a6bf…`, 246 272 б — бэкап `@@ASTORY_DEV_ROOT@@\_backup\2026-10-29_inventory_x2\AstoryServer\Patches\DBPatch\out\`) |
+| Артефакт | `AstoryServer/Patches/DBPatch/out/DBPatch.dll` MD5 **`740562a4b82cb616751a320acf60450e`**, 255 488 б (живая v9+P85 `9376a6bf…`, 246 272 б — бэкап `D:\game\Newfolder2\_backup\2026-10-29_inventory_x2\AstoryServer\Patches\DBPatch\out\`) |
 | Протокол | не меняется: пачки 2040 (Userindex + ≤ 8 записей × 57 б), конец 2041; при 60 строках пачек 8 вместо 4 |
 | Рестарт | да — DBManager (вся стойка одним окном, PLAN §5) |
 | Пара | AsdaPatch `P96_InventoryX2` + `P96_WeightU16` (GameServer/Indun/Ch2), клиент (`asda.Inven.ShellX2`, `asda.Weight.Unsigned`) — **выкладывать вместе** |
@@ -55,7 +55,7 @@
 
 ## Выкладка / откат (DBManager)
 
-* Выкладка — **только координатор**, одним окном с AsdaPatch P96 и SQL: `python @@ASTORY_DEV_ROOT@@\AstoryServer\Patches\DBPatch\tools\deploy_p96_db.py`
+* Выкладка — **только координатор**, одним окном с AsdaPatch P96 и SQL: `python D:\game\Newfolder2\AstoryServer\Patches\DBPatch\tools\deploy_p96_db.py`
   (сухой прогон 30.10 00:14 — «готово»: живая `9376a6bf…`, DBManager.exe `3d05c835…`; DBManager работал — к `--apply` остановить),
   `--apply` (бэкапы `.bak_20261030_p96`, `v2\_backup\2026-10-30_inventory_x2\`, локально `_backup\2026-10-29_inventory_x2\server\v2\`),
   после старта `--check` («[OK] P96_DbShellRows», строка «P96db: 0x00422E61/…»). Можно звать из `restart_stack.py --deploy <полный путь>`.

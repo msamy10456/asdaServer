@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 import stack_layout                                   # единый состав стойки
 from deploy_p90 import rread, rmd5                    # общие функции SSH (только чтение)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"                       # корень стойки
+V2 = r"D:\ASDA\Working_ASDA\v2"                       # корень стойки
 STEPS = ["deploy_p112.py", "deploy_n24.py", "deploy_monster_ai_quests.py"]   # порядок выкладки
 CHECKED = ["deploy_p112.py", "deploy_n24.py"]         # у этих есть --check-started
 DEFAULT_LIMIT = "10"                                  # умолчание SpreadLimit обеих DLL

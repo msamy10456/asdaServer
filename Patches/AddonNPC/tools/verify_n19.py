@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AddonNPC.dll")
 MAP = os.path.splitext(DLL)[0] + ".map"
 SRC = os.path.join(HERE, "..", "src", "patches")
-NPC_C = r"@@ASTORY_DEV_ROOT@@\RE\ida\npc_work\NpcServer.exe.c"
+NPC_C = r"D:\game\Newfolder2\RE\ida\npc_work\NpcServer.exe.c"
 sys.path.append(os.path.join(HERE, "..", "..", "AsdaPatch", "tools"))
 from srv_paths import ROOT as SRV_ROOT   # корень стойки — локальное зеркало по SSH (srv_mirror.py)
 V2 = SRV_ROOT + "/v2/"

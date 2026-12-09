@@ -35,8 +35,8 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))                                 # Gp7Gateway\
 # ★ ревизия 53: вторая выкладка. Первая (22.11 01:04) сохранила исходный 8EFA8A9F в v2\_backup\gp7_unconfirmed_20261122.
-BAK_DIR = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\gp7_unconfirmed_r53_20261122"         # бэкап живого server.js этой выкладки
-STAGE = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\gp7-server\server.new_20261122_unconfirmed_r53.js"   # временное имя на сервере (.js — для node --check)
+BAK_DIR = r"D:\ASDA\Working_ASDA\v2\_backup\gp7_unconfirmed_r53_20261122"         # бэкап живого server.js этой выкладки
+STAGE = r"D:\ASDA\Working_ASDA\v2\gp7-server\server.new_20261122_unconfirmed_r53.js"   # временное имя на сервере (.js — для node --check)
 TASK = "AsdaGp7Restart_unconfirmed"                                                # одноразовая задача планировщика запуска
 # Живой server.js на момент подготовки (md5 по SSH 22.11 — первая выкладка этой правки; до неё 8EFA8A9F, ping fix 05.11).
 EXPECTED_LIVE_MD5 = "0EB1766A9B10AD0E17BECF5230EE4181"
@@ -55,7 +55,7 @@ def _alive():
     return a
 
 
-V2_TABLES = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\GameServer\ItemTable_Info" + "\\"   # папка таблиц GameServer на сервере
+V2_TABLES = r"D:\ASDA\Working_ASDA\v2\GameServer\ItemTable_Info" + "\\"   # папка таблиц GameServer на сервере
 LIVE_TABLES = ("PrimiumGaChaTable.txt", "Function_Table.txt", "item_table.txt")   # таблицы GameServer для LV-прогона стенда (только чтение)
 
 

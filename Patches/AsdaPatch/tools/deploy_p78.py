@@ -2,7 +2,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # deploy_p78.py — ВЫКЛАДКА / ОТКАТ / ПРОВЕРКА DBPatch Version 9 «P78 — строки «поделиться» соулмейта при портале 2089» (23.10.2026)
 #   на dev-стойку. Образец — deploy_p77.py: ВСЕ операции с файлами стойки — по SSH (PowerShell, FileStream с FileShare.ReadWrite,
-#   предел времени на команду) и scp; шару \\@@ASTORY_SERVER_HOSTNAME@@ не трогаем. DBPatch v9 = живая v8 2cdd080b (acdb, 15.10) + P78.
+#   предел времени на команду) и scp; шару \\DESKTOP-JR1PC97 не трогаем. DBPatch v9 = живая v8 2cdd080b (acdb, 15.10) + P78.
 #   Документ: AstoryServer/Docs/DBManager/soulmate-share-slots-p78.md. Пара P78-SQL (dbo.UPSoulMateShare) ПРИМЕНЕНА 23.10.2026 ~10:08
 #   и от этой выкладки не зависит (рестарта не требовала).
 #   ★ Рестарт DBManager — ТОЛЬКО координатор, со стойкой и объявлением: python restart_stack.py --deploy deploy_p78.py
@@ -13,7 +13,7 @@
 #   2. DBManager.exe / DBPatch.dll заняты (процесс работает) — код 2, ничего не тронуто.
 #   3. На стойке DBPatch.dll ≠ ожидаемой v8 (PREV) — СТОП, код 8.
 #   4. Бэкап DBPatch.dll и ConfigSet\dbpatch.ini (DLL допишет [P78_SoulmateSharePortal], Version 8→9): рядом <файл>.bak_20261023_p78,
-#      на сервере v2\_backup\2026-10-23_sm_share\..., локально @@ASTORY_DEV_ROOT@@\_backup\2026-10-23_sm_share\server\v2\...; сверка md5.
+#      на сервере v2\_backup\2026-10-23_sm_share\..., локально D:\game\Newfolder2\_backup\2026-10-23_sm_share\server\v2\...; сверка md5.
 #   5. Заливает DLL по scp во временный DBPatch.dll.p78_upload (сверка md5), копирует поверх живой, сверяет md5.
 # Откат (--rollback; при остановленном DBManager): только поверх v9; DLL из DBPatch.dll.bak_20261023_p78 (сверка md5 = PREV).
 #   v8 сама вернёт Version=8; секция P78 в ini останется и будет проигнорирована.
@@ -28,15 +28,15 @@ import subprocess
 import sys
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/DBPatch/out/DBPatch.dll"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT = "D:/game/Newfolder2/AstoryServer/Patches/DBPatch/out/DBPatch.dll"
 WANT = "f5eb5826b121586bac2a5ef72e6e46f8"                                               # DBPatch Version 9 (P78)
 PREV = "2cdd080bbd3c7130f4633f06e35823d1"                       # живая DBPatch Version 8 (acdb, 15.10) — ожидаемая на стойке
 SUFFIX = ".bak_20261023_p78"
 SRV_BACKUP = V2 + r"\_backup\2026-10-23_sm_share"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-23_sm_share/server/v2"
-LOG = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/run_p78_20261023/deploy.log"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-23_sm_share/server/v2"
+LOG = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/run_p78_20261023/deploy.log"
 FOLDER = "DBManager"
 EXE_MD5 = "3d05c835b3f953bcde375ef8f13f3104"   # живой DBManager.exe (таблица импорта DBPatch); площадки P78 сверены по нему
 
@@ -109,8 +109,8 @@ def rcopy(src, dst):
 
 def rupload(local, remote):
     """Залить локальный файл на сервер по scp (тот же ключ; путь стойки H:\\... → H:/...). Сверку md5 делает вызывающий."""
-    dst = "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")
-    p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
+    dst = "Administrator@127.0.0.1:" + remote.replace("\\", "/")
+    p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
                        capture_output=True, timeout=300)
     if p.returncode != 0:
         raise RuntimeError("заливка %s → %s по scp: код %d: %s" % (local, remote, p.returncode,

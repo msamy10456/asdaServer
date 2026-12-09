@@ -337,8 +337,10 @@ if (Test-Path $ldIni) {
     if ($line) { $ldFile = $line.Matches[0].Groups[1].Value.Trim() }
 }
 New-Item -ItemType Directory -Force (Split-Path $ldFile) | Out-Null
-Set-Acl-Tight (Split-Path $ldFile) @("*${ldSid}:(OI)(CI)R") -Dir
-Write-Secret $ldFile $ldPw @("*$ldSid")
+$ldExtraDir = if ($SkipServices) { @() } else { @("*${ldSid}:(OI)(CI)R") }
+$ldExtraFile = if ($SkipServices) { @() } else { @("*$ldSid") }
+Set-Acl-Tight (Split-Path $ldFile) $ldExtraDir -Dir
+Write-Secret $ldFile $ldPw $ldExtraFile
 Remove-Variable ldPw
 Write-Host "login logdrop_ro ready (password: $ldFile, Administrators + SYSTEM + NT SERVICE\AsdaLogDrop read)"
 

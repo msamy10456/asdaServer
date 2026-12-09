@@ -2,7 +2,7 @@
 
 - **Дата:** 2026-08-03
 - **Статус:** ✅ ПРИМЕНЁН (ожидает рестарта стойки)
-- **Процесс / файл:** `Indun_NpcServer` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe`
+- **Процесс / файл:** `Indun_NpcServer` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe`
 - **Тип:** бинарный патч (правка строковых литералов в `.rdata`, код не тронут)
 - **Отчёт-основание:** `Reports/npcserver_ai_patch_options.md` → «Дешёвые варианты» → (Б) **Б4**
 
@@ -49,7 +49,7 @@
 
 ## Бэкап
 
-`\\@@ASTORY_SERVER_HOSTNAME@@\...\v2\Indun_NpcServer\NpcServer.exe.preboost_20260803` (оригинал, MD5 `47BF1839632BBA0B109F26AFEE0C2434`).
+`\\DESKTOP-JR1PC97\...\v2\Indun_NpcServer\NpcServer.exe.preboost_20260803` (оригинал, MD5 `47BF1839632BBA0B109F26AFEE0C2434`).
 Итоговый MD5 файла после В1 + этой правки: `4EBE81875921176AD26CECE802458669`.
 
 ## Как ОТКАТИТЬ

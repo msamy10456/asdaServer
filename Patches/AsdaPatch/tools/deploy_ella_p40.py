@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import rmd5, rbusy, rread, rcopy, rupload   # общие функции SSH (без побочных эффектов)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 INI_REL = r"ConfigSet\patches.ini"
 OLD = "Crystals=46:7,0,1;49:3;50:7,3,6,2;51:6,0;52:2,0;53:3,0,16;55:3;201:7"
 NEW = OLD + ";107:5"

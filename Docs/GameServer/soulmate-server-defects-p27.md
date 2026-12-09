@@ -4,7 +4,7 @@
 |---|---|
 | Дата | 2026-08-30 |
 | Статус | ✅ собран и проверен, **НЕ установлен** (DLL на живой сервер не ставилась) |
-| Процесс | `GameServer.exe` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` |
+| Процесс | `GameServer.exe` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` |
 | Тип | бинарный, **в памяти** (наша `AsdaPatch.dll`, две площадки по 6 байт) |
 | Секция ini | `[P27_SoulmateServerDefects]` в `<GameServer>\ConfigSet\patches.ini` |
 | Ключи | `Enabled`, `CastTimerClamp`, `SkillTableBounds` |

@@ -6,7 +6,7 @@
 //  ЭТО НАША ПРАВКА, а не перенос чужой.
 //
 //  ★★★ ВАЖНО ПРО ЭТАЛОН. Обе площадки сверены с ЖИВЫМ образом
-//  (`\\@@ASTORY_SERVER_HOSTNAME@@\...\Working_ASDA\v2\GameServer\GameServer.exe`, MD5
+//  (`\\DESKTOP-JR1PC97\...\Working_ASDA\v2\GameServer\GameServer.exe`, MD5
 //  E7B4AC38E8328AAA847BBD9BF261BB01) — байт в байт совпадают с нашим
 //  `RE/ida/server_work/GameServer.exe`. Это существенно: у того же отчёта
 //  дефект «С1 — MD5 пакетов не проверяется» ОПРОВЕРГНУТ ровно этой сверкой

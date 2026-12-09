@@ -9,7 +9,7 @@
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p72_hidden_wipe_disarm.cpp`; общие точки — `P69_ResolveSession`, `P47_PeerIpv4`, `P48_SendHackBlock` |
 | **Проверки** | `tools/verify_p72.py` (pefile/capstone/unicorn), `tools/stand_p72/` (реальный процесс с DLL); логи `Reports/anticheat/wP72_logs/` |
 | **Отчёт** | `Reports/anticheat/wave_P72_20261015.md`; разбор закладки `Reports/anticheat/re_itemkeeping_hidden.md` |
-| **Бэкап** | `@@ASTORY_DEV_ROOT@@\_backup\2026-10-15_p72\` (исходники до правки, доки) |
+| **Бэкап** | `D:\game\Newfolder2\_backup\2026-10-15_p72\` (исходники до правки, доки) |
 
 ## 1. Что закрывается
 Стоковый GameServer (сток 4e20f0ad, живой = Indun e7b4ac38 — все площадки побайтно одинаковы) содержит **закладку**: пять штатных действий

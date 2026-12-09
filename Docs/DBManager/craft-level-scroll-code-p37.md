@@ -4,7 +4,7 @@
 |---|---|
 | Дата | 2026-09-27 |
 | Статус | 🟡 **СОБРАН, НЕ УСТАНОВЛЕН.** `verify_dll.py`: «ВСЁ СОШЛОСЬ» (живой DBManager, сток DBManager-Original, живые GameServer/Indun — по 200 площадок, расхождений 0) |
-| Процесс | `DBManager.exe` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` (MD5 `3D05C835…`, уже с инъекцией импорта `DBPatch.dll`) |
+| Процесс | `DBManager.exe` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` (MD5 `3D05C835…`, уже с инъекцией импорта `DBPatch.dll`) |
 | Тип | бинарный, **в памяти** (наша `DBPatch.dll`, 3 площадки по 7 б, чистая замена байт, без трамплина) |
 | Секция ini | `ConfigSet\dbpatch.ini` → `[P37_CraftLevelScrollCode]`, ключ `Enabled` (по умолчанию `1`) |
 | Версия конфига | `Config::kVersion` 5 → **6** (шаблон берёт число из той же константы) |

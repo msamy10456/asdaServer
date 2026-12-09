@@ -2,13 +2,13 @@
 
 * **Дата:** 16.11.2026
 * **Статус:** ✅ выложено 16.11.2026 ~19:40, действует. Права asda_ops 21/21. Живой самотест 126/0: предмет переставлен логином asda_ops у персонажа 1/10 и возвращён откатом через журнал.
-* **Процесс / путь:** не игровой процесс. SQL Server @@ASTORY_SERVER_HOSTNAME@@\SQLEXPRESS: новый логин `asda_ops`, пользователи `asda_ops` в Joy1 и AsdaStoryOp. Служба панели `@@ASTORY_SERVER_ROOT@@\AdminCenter` (код).
+* **Процесс / путь:** не игровой процесс. SQL Server DESKTOP-JR1PC97\SQLEXPRESS: новый логин `asda_ops`, пользователи `asda_ops` в Joy1 и AsdaStoryOp. Служба панели `D:\ASDA\AdminCenter` (код).
 * **Тип:** SQL (логин и права) + код службы.
 
 ## Что
 | Что | Значение |
 |---|---|
-| Логин | `asda_ops` (SQL, CHECK_POLICY ON, НЕ sysadmin). Пароль — ключ `OPS_PASSWORD` в `@@ASTORY_SERVER_ROOT@@\AdminCenter\secrets\asda_admin.ini`, доступ к файлу только у Administrators и SYSTEM |
+| Логин | `asda_ops` (SQL, CHECK_POLICY ON, НЕ sysadmin). Пароль — ключ `OPS_PASSWORD` в `D:\ASDA\AdminCenter\secrets\asda_admin.ini`, доступ к файлу только у Administrators и SYSTEM |
 | AsdaStoryOp | SELECT `dbo.Us_member` (проверка «не в игре»); DENY запись/EXECUTE/ALTER |
 | Код | `domains/items.py` — операция `items.move` (переставить / надеть / снять), `domains/srvtables.py` — живые таблицы предметов сервера |
 

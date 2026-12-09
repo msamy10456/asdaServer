@@ -4,7 +4,7 @@
 // Аудит: Reports/anticheat/audit_signed_tick_20261015.md (§3.1 строки 3, 15, 16; §4 п. 2–4; §5).
 // Отчёт волны: Reports/anticheat/wave_N18_20261015.md. Образец — N17 (n17_mob_action_timer.cpp).
 //
-// Такт = GetTickCount = аптайм ХОСТА @@ASTORY_SERVER_HOSTNAME@@ (рестарт серверов его не сбрасывает). С 04.10.2026 он ≥ 2^31: как знаковое
+// Такт = GetTickCount = аптайм ХОСТА DESKTOP-JR1PC97 (рестарт серверов его не сбрасывает). С 04.10.2026 он ≥ 2^31: как знаковое
 // число он отрицателен, и всё, что сток сравнивает знаково с тактом, «ломается». Три логики (кроме N17):
 //
 //  Г1. НАВЫКИ СОУЛМЕЙТА ПО ИГРОКУ / ПО МОНСТРУ (ProcessSoulmateSkillDamageToUserStart sub_415DE0, …ToMonsterStart

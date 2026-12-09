@@ -169,7 +169,7 @@ jmp 0x42AB66
 
 ```
 stop_servers.bat
-cd  \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
+cd  \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
 del GameServer.exe
 copy /Y GameServer.exe.patched_6616_v2_20260804 GameServer.exe
 cd ..

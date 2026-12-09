@@ -13,7 +13,7 @@
 #   уровень ниже»: яруса L70 в стоке нет -> «Редкий [60]/[40]»).
 #
 # Сервер читает SowelCombine.txt один раз при старте, поэтому выкладка идёт только через перезапуск стойки с объявлением:
-#     python restart_stack.py --deploy @@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\tools\deploy_p124.py
+#     python restart_stack.py --deploy D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\tools\deploy_p124.py
 # Площадки — stack_layout.GS_FOLDERS. Без --apply — сухой прогон. --rollback — вернуть live_in.
 # Защита: запись только если на КАЖДОЙ площадке лежит ожидаемый исходный файл (md5 ORIG), иначе отказ (пересобрать).
 # Уже выданные экземпляры (Joy1.dbo.Item) этим скриптом не меняются: отдельный SQL
@@ -61,7 +61,7 @@ def main():
         return 0
     stamp = time.strftime("%Y%m%d_%H%M")
     suffix = (".bak_p124_rollback_" if rollback else ".bak_p124_") + stamp
-    srv_bak = "@@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\_backup\\p124_" + stamp
+    srv_bak = "D:\\ASDA\\Working_ASDA\\v2\\_backup\\p124_" + stamp
     for gs in stack_layout.GS_FOLDERS:
         print("площадка %s:" % gs)
         srv_io.put_live(gs + "/" + REL, dst, suffix, srv_bak, os.path.join(DATA, "live_backup_" + stamp))

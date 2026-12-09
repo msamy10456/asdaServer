@@ -4,7 +4,7 @@
 |---|---|
 | **Дата** | 2026-08-05 |
 | **Статус** | ✅ собран и статически проверен; **ждёт подмены DLL на живом** |
-| **Процесс** | `GameServer` (`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer`) |
+| **Процесс** | `GameServer` (`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer`) |
 | **Тип** | патч в НАШЕЙ DLL (`AsdaPatch.dll`, патч **P14**), `GameServer.exe` на диске не меняется |
 | **Флаг** | `ConfigSet\patches.ini` → `[P14_ChatMessageLength] Enabled=1` |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p14_chat_message_length.cpp` |
@@ -156,7 +156,7 @@
 
 ## 4. ПОТОЛОК 199 БАЙТ — откуда взялся (не выдумано)
 
-Текст едет дальше в **RelayServer** (`\\@@ASTORY_SERVER_HOSTNAME@@\...\v2\RelayServer\RelayServer.exe`), там
+Текст едет дальше в **RelayServer** (`\\DESKTOP-JR1PC97\...\v2\RelayServer\RelayServer.exe`), там
 сняты дизассемблером реальные ограничения:
 
 | путь | обработчик RelayServer | буфер | проверка длины |
@@ -264,9 +264,9 @@ copy /Y AsdaPatch.dll AsdaPatch.dll.bak_pre_p14_20260805
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
 copy /Y AsdaPatch.dll AsdaPatch.dll.bak_pre_p14_20260805
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
 
 cd ..
 start.bat

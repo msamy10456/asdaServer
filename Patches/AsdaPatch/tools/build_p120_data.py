@@ -30,7 +30,7 @@ import stack_layout   # единый состав стойки
 OUT = os.path.join(HERE, "p120_data")
 FILES = os.path.join(OUT, "files")
 MIRROR = os.path.join(HERE, "_srv_mirror", "v2")
-DONOR = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude\map\mine"
+DONOR = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude\map\mine"
 NAME = "^MineWar^"            # имя карты 23 в MapInfo.txt (оригинал, не меняем)
 MAP = 23
 DONOR_MD5 = {"mine.SIM": "7095c685e3493451c1c67bd5167577a9", "mine.BIN": "90d8b55309cd2ac35d3591931571bb7f"}

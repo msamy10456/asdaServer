@@ -18,7 +18,7 @@ import csv
 import os
 import sys
 
-CSV = "@@ASTORY_DEV_ROOT_FWD@@/AstoryClient/RawAssets/Data/ItemDB/item_list.csv"   # клиентский item_list (грейд)
+CSV = "D:/game/Newfolder2/AstoryClient/RawAssets/Data/ItemDB/item_list.csv"   # клиентский item_list (грейд)
 FILES = {3: "title_hero_p88.txt", 4: "title_legend_p88.txt"}                 # грейд → имя файла
 
 

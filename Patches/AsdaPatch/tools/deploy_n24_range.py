@@ -25,9 +25,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stack_layout   # ★ 26.10.2026: единый состав стойки (канал 2: Ch2_*) — Reports/channel2/PLAN.md §5
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AddonNPC/tools/n24r_data/AddonNPC_n24r_9b1b2991.dll"   # закреплённая сборка (out/ может пересобраться)
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT = "D:/game/Newfolder2/AstoryServer/Patches/AddonNPC/tools/n24r_data/AddonNPC_n24r_9b1b2991.dll"   # закреплённая сборка (out/ может пересобраться)
 WANT = "9b1b2991925ad79859faa68ba1b9e4a5"                       # AddonNPC N01…N24 + дальность отряда (Config 16)
 PREVS = {"621f44f86eac2c86bb688491d9cfc67f": "N01…N24 (живая с 06.11, Config 15)"}   # допустимые DLL стойки под заменой
 EXE_MD5 = {"NpcServer": "c02486d62e803e98eb6fb4fa98d1fcd6",      # живой NpcServer.exe (импорт AddonNPC); площадки N24 сверены по нему
@@ -35,8 +35,8 @@ EXE_MD5 = {"NpcServer": "c02486d62e803e98eb6fb4fa98d1fcd6",      # живой Np
            "Ch2_NpcServer": stack_layout.EXE_MD5[r"Ch2_NpcServer\NpcServer.exe"]}   # 26.10: копия поля + имена таймеров Ch2_*
 SUFFIX = ".bak_20261109_n24r"
 SRV_BACKUP = V2 + r"\_backup\2026-11-09_n24r"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-09_n24r/server/v2"
-LOG = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/run_n24r_20261109_deploy/deploy.log"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-09_n24r/server/v2"
+LOG = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/run_n24r_20261109_deploy/deploy.log"
 FOLDERS = stack_layout.NPC_FOLDERS   # NpcServer, Indun_NpcServer, Ch2_NpcServer — только отсюда
 
 # Общие функции PowerShell на сервере: md5 / «занят» / чтение — через FileStream с совместным доступом (не висит на открытых файлах).
@@ -110,8 +110,8 @@ def rcopy(src, dst):
 
 def rupload(local, remote):
     """Залить локальный файл на сервер по scp (тот же ключ; путь стойки H:\\... → H:/...). Сверку md5 делает вызывающий."""
-    dst = "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")
-    p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
+    dst = "Administrator@127.0.0.1:" + remote.replace("\\", "/")
+    p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
                        capture_output=True, timeout=300)
     if p.returncode != 0:
         raise RuntimeError("заливка %s → %s по scp: код %d: %s" % (local, remote, p.returncode,

@@ -27,7 +27,7 @@ sys.path.insert(0, HERE)
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 # ★ ревизия 65: сборка после Н-2 (SQLSTATE в PatchLog, «база недоступна» при обрыве после ошибки «не связь») и М-1 (HYT00 — SELECT 1,
 #   живое соединение не переоткрывается); 729dbc32 / cd69bc46 / 04335753 — НЕ выкладывать
 BUILT_DLL = os.path.join(HERE, "p129_data", "AsdaPatch_v86p129r65_0a5e3bd0.dll")   # закреплённая сборка: out\ перепишет следующая
@@ -53,12 +53,12 @@ SUFFIX = ".bak_20261122_p129"
 SRV_BACKUP = V2 + r"\_backup\2026-11-22_p129"
 SRV_TMP = V2 + r"\_backup\2026-11-22_p129\chat_01_migrate.sql"
 SRV_TMP_RB = V2 + r"\_backup\2026-11-22_p129\chat_99_rollback.sql"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-22_p129/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-22_p129/server/v2"
 RUN_DIR = os.path.join(HERE, "run_p129_deploy")
 LOG = os.path.join(RUN_DIR, "deploy.log")
 BUSY = [d + r"\GameServer.exe" for d in GS_FOLDERS] + [d + r"\AsdaPatch.dll" for d in GS_FOLDERS]
 WANT_OBJECTS = {"U": 2, "P": 4, "V": 2}                            # chat.*: таблицы / процедуры / представления
-PANEL_SQL = r"@@ASTORY_SERVER_ROOT@@\AdminCenter\sql\adminc_24_chat.sql"
+PANEL_SQL = r"D:\ASDA\AdminCenter\sql\adminc_24_chat.sql"
 
 
 def log(lines, line):

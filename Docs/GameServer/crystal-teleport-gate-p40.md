@@ -5,12 +5,12 @@
 | Дата | 2026-09-27 |
 | Решение | координатор 27.09 по закону «дефекты оригинала исправляем» (вопрос В4 из `Reports/owner_0927/world_transitions.md`) |
 | Статус | 🟡 **СОБРАН, НЕ УСТАНОВЛЕН.** `verify_dll.py` — «ВСЁ СОШЛОСЬ» (живой GameServer и живой Indun — по 204 площадки, расхождений 0; пересечений площадок 0) |
-| Процесс | `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` **и** `...\v2\Indun_GameServer\GameServer.exe` |
+| Процесс | `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` **и** `...\v2\Indun_GameServer\GameServer.exe` |
 | Тип | бинарный, в памяти (наша `AsdaPatch.dll`); бинарь сервера НЕ меняется |
 | Площадок | **1** (10 б, `jmp` + 5 `nop`) |
 | Секция ini | `[P40_CrystalTeleportGate]` в `<процесс>\ConfigSet\patches.ini` |
 | Исходник | `AstoryServer/Patches/AsdaPatch/src/patches/p40_crystal_teleport_gate.cpp` |
-| Артефакт | `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll` — MD5 `AB9944C8C03B7D5F028383BA62C6C999`, 354 816 б (все патчи AsdaPatch по P36, P31/P32 и P40). Прежняя (= живая по координатору, P31/P32, `Version` 20, MD5 `3800523058A2FBDF9434FD249C89764B`) — `out/AsdaPatch.dll.pre_p40_20260927` и `@@ASTORY_DEV_ROOT@@\_backup\2026-09-27_p40\_re\tools\AsdaPatch\out\` |
+| Артефакт | `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll` — MD5 `AB9944C8C03B7D5F028383BA62C6C999`, 354 816 б (все патчи AsdaPatch по P36, P31/P32 и P40). Прежняя (= живая по координатору, P31/P32, `Version` 20, MD5 `3800523058A2FBDF9434FD249C89764B`) — `out/AsdaPatch.dll.pre_p40_20260927` и `D:\game\Newfolder2\_backup\2026-09-27_p40\_re\tools\AsdaPatch\out\` |
 | Рестарт | да: `GameServer` и `Indun_GameServer` |
 | Протокол | **НЕ меняется** (отказ — стоковый 5055 длиной 53 из стокового буфера того же обработчика) |
 | Отчёт | `Reports/owner_0927/p40_crystal.md` |
@@ -137,7 +137,7 @@
   запишет `[General] Version=20` и поставит свои патчи; секцию `[P40_…]` можно оставить — старая DLL её не читает.
   ★ Если `patches.ini` не пишется — прежняя DLL, увидев `Version=21`, не поставит **ни одного** патча; тогда перед стартом вручную `Version=20`.
 
-## 11. Изменённые файлы (бэкап — `@@ASTORY_DEV_ROOT@@\_backup\2026-09-27_p40\_re\tools\AsdaPatch\`, размеры сверены)
+## 11. Изменённые файлы (бэкап — `D:\game\Newfolder2\_backup\2026-09-27_p40\_re\tools\AsdaPatch\`, размеры сверены)
 
 | Файл | до → после, б |
 |---|---|

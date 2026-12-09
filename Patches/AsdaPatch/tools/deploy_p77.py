@@ -2,7 +2,7 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # deploy_p77.py — ВЫКЛАДКА / ОТКАТ AsdaPatch v50 «P77 — 4009 в точку сервера при молчаливой остановке хода» (22.10.2026)
 #   на dev-стойку. Порядок и проверки — как deploy_p29r2.py / deploy_p76.py; ★ отличие: ВСЕ операции с файлами стойки — по SSH
-#   (PowerShell, FileStream с FileShare.ReadWrite, предел времени на каждую команду), а не по сетевой папке \\@@ASTORY_SERVER_HOSTNAME@@: чтение по SMB
+#   (PowerShell, FileStream с FileShare.ReadWrite, предел времени на каждую команду), а не по сетевой папке \\DESKTOP-JR1PC97: чтение по SMB
 #   файлов, открытых сервером, висло часами (грабля 22.10). AsdaPatch v50 = живая v49 bb20de13 (P29 ред. 2) + P77.
 #   Документ: AstoryServer/Docs/GameServer/move-sync-stop-point-p77.md; отчёт Reports/p77_move_sync_point/REPORT.md.
 #   ★ Выкладка и рестарт — ТОЛЬКО координатор (restart_stack.py --deploy deploy_p77.py --expect P77_MoveSyncStopPoint).
@@ -12,7 +12,7 @@
 #   2. Проверяет, что процессы не держат файлы (GameServer.exe и AsdaPatch.dll открываются на запись без совместного доступа). Занят — код 2.
 #   3. На стойке DLL ≠ ожидаемой v49 (PREV) в ЛЮБОЙ из папок — СТОП, код 8: ничего не затирается (сначала проверка обеих).
 #   4. Бэкап каждой заменяемой DLL и patches.ini (DLL допишет [P77_MoveSyncStopPoint], Version 49→50): рядом <файл>.bak_20261022_p77,
-#      на сервере v2\_backup\2026-10-22_p77\<папка>\..., локально @@ASTORY_DEV_ROOT@@\_backup\2026-10-22_p77\server\v2\<папка>\...;
+#      на сервере v2\_backup\2026-10-22_p77\<папка>\..., локально D:\game\Newfolder2\_backup\2026-10-22_p77\server\v2\<папка>\...;
 #      сверка размера и md5; существующий бэкап не перезаписывается (сверяется).
 #   5. Заливает DLL по scp во временный <папка>\AsdaPatch.dll.p77_upload (сверка md5), копирует поверх живой, сверяет md5 выложенной.
 # Откат (--rollback; тоже при остановленных процессах): только поверх v50 (обе папки проверяются до записи);
@@ -26,15 +26,15 @@ import subprocess
 import sys
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
 WANT = "1a7484687613429ee175543c0b22ff05"                                               # v50 (P77)
 PREV = "bb20de130f3de09ffdd067d7c6667757"                       # живая v49 (P29 ред. 2) — ожидаемая на стойке
 SUFFIX = ".bak_20261022_p77"
 SRV_BACKUP = V2 + r"\_backup\2026-10-22_p77"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-22_p77/server/v2"
-LOG = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/run_p77_20261022/deploy.log"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-22_p77/server/v2"
+LOG = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/run_p77_20261022/deploy.log"
 FOLDERS = ["GameServer", "Indun_GameServer"]
 
 # Общие функции PowerShell на сервере: md5 / «занят» / чтение — через FileStream с совместным доступом (не висит на открытых файлах).
@@ -106,8 +106,8 @@ def rcopy(src, dst):
 
 def rupload(local, remote):
     """Залить локальный файл на сервер по scp (тот же ключ; путь стойки H:\\... → H:/...). Сверку md5 делает вызывающий."""
-    dst = "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")
-    p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
+    dst = "Administrator@127.0.0.1:" + remote.replace("\\", "/")
+    p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
                        capture_output=True, timeout=300)
     if p.returncode != 0:
         raise RuntimeError("заливка %s → %s по scp: код %d: %s" % (local, remote, p.returncode,

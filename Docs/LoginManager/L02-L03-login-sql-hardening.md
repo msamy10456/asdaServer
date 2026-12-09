@@ -2,7 +2,7 @@
 
 - **Дата:** 12.10.2026
 - **Статус:** ✅ выложено 12.10 12:45, первый старт 12:53 — Applied
-- **Процесс:** LoginManager — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
+- **Процесс:** LoginManager — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
 - **Тип:** код-врезки в памяти через `LoginPatch.dll` (замена `call` + детур); `.text` на диске не меняется
 - **Загрузчик:** [loginpatch-dll-loader.md](loginpatch-dll-loader.md); предыдущий патч — [L01](L01-login-log-mask.md)
 

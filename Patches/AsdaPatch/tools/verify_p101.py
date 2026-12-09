@@ -42,12 +42,12 @@ def main():
     dll = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
     mapf = os.path.splitext(dll)[0] + ".map"
     src = os.path.join(HERE, "..", "src")
-    gsc = r"@@ASTORY_DEV_ROOT@@\RE\ida\server_work\GameServer.c"
-    imgd = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img"
+    gsc = r"D:\game\Newfolder2\RE\ida\server_work\GameServer.c"
+    imgd = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img"
     live_md5 = "e7b4ac38e8328aaa847bbd9bf261bb01"
     images = [("сток GameServer", os.path.join(imgd, "gs_stock.exe"), "4e20f0ad0b13a54454405eed31ffe447")] + \
              [("живой " + d, os.path.join(SRV, "v2", d, "GameServer.exe"), live_md5) for d in stack_layout.GS_FOLDERS]
-    jdoc = r"@@ASTORY_DEV_ROOT@@\AstoryServer\Docs\GameServer\ac-journal-p53.md"
+    jdoc = r"D:\game\Newfolder2\AstoryServer\Docs\GameServer\ac-journal-p53.md"
     H = bytes.fromhex
     bad = [0]
 

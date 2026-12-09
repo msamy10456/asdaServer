@@ -2,11 +2,11 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 """Выкладка исправления шлюза премиум-покупок gp7 «корзина: списана сумма всех, выдана одна» (25.10.2026).
 
-Что меняет: @@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\gp7-server\\server.js ← AstoryServer\\Patches\\Gp7Gateway\\server.js
+Что меняет: D:\\ASDA\\Working_ASDA\\v2\\gp7-server\\server.js ← AstoryServer\\Patches\\Gp7Gateway\\server.js
 (новая проверка isCartTotalPrice: для кода item_table присланная GameServer-ом цена должна быть ценой ОДНОЙ штуки,
 иначе status 0 «cart-total-mismatch», без списания; ключ config.rejectCartTotal, false = как раньше).
 
-Только SSH/scp (шару \\\\@@ASTORY_SERVER_HOSTNAME@@ не трогает). Сам НИЧЕГО не перезапускает: новый server.js подхватится при следующем
+Только SSH/scp (шару \\\\DESKTOP-JR1PC97 не трогает). Сам НИЧЕГО не перезапускает: новый server.js подхватится при следующем
 запуске node gp7-server (полная стойка — restart_stack_p76.py с объявлением; правило stack-restart-with-announce).
 
     python deploy_gp7_cart.py            — проверка (по умолчанию): хэши живого и нового файла, ничего не пишет
@@ -18,9 +18,9 @@ import os
 import subprocess
 import sys
 
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
-SRV_DIR = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\gp7-server"
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"
+SSH_HOST = "Administrator@127.0.0.1"
+SRV_DIR = r"D:\ASDA\Working_ASDA\v2\gp7-server"
 SRV_FILE = SRV_DIR + r"\server.js"
 SRV_BAK = SRV_DIR + r"\server.js.bak_20261025_cart"
 SRV_NEW = SRV_DIR + r"\server.new_20261025_cart.js"   # расширение .js обязательно: пакет type=module, node --check иначе падает

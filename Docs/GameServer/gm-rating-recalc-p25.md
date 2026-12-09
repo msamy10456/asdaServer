@@ -4,7 +4,7 @@
 |---|---|
 | Дата | 2026-08-30 |
 | Статус | **собран, статически проверен, НЕ установлен** (DLL подменяет владелец) |
-| Процесс | `GameServer.exe` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` |
+| Процесс | `GameServer.exe` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` |
 | Тип | правка **в памяти** через `AsdaPatch.dll` (образ `.exe` не меняется) |
 | Исходник | `AstoryServer/Patches/AsdaPatch/src/patches/p25_gm_rating_recalc.cpp` |
 | DLL | `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll` — MD5 `D49541FF 67AD5D66 FB322254 372CBA30`, 232 960 б |
@@ -278,7 +278,7 @@ payload (8 байт):
 ```
 
 **Диф с ЖИВЫМ образом:** секция `.text` живого
-`\\@@ASTORY_SERVER_HOSTNAME@@\...\v2\GameServer\GameServer.exe` (MD5 `E7B4AC38E8328AAA847BBD9BF261BB01`)
+`\\DESKTOP-JR1PC97\...\v2\GameServer\GameServer.exe` (MD5 `E7B4AC38E8328AAA847BBD9BF261BB01`)
 **побайтово совпадает** со стоком `GameServer.exe_before_mine_patch.exe`
 (MD5 `4E20F0AD0B13A54454405EED31FFE447`) — 0 отличий; расхождение MD5 файлов объясняется
 только инъекцией таблицы импорта. Все четыре наших адреса в живом образе идентичны стоку.

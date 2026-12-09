@@ -1,6 +1,6 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 # Одноразовая вставка P125 в исходники LoginPatch и DBPatch (15.11.2026, сессия srv-db-reconnect).
-# Бэкап до правки: @@ASTORY_DEV_ROOT@@\_backup\2026-11-15_db_reconnect\. Повторный запуск ничего не меняет.
+# Бэкап до правки: D:\game\Newfolder2\_backup\2026-11-15_db_reconnect\. Повторный запуск ничего не меняет.
 import io, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

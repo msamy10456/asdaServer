@@ -5,7 +5,7 @@
 | **Дата** | 2026-08-23 |
 | **Статус** | 🟡 **подготовлено, НЕ применено** — шара только на чтение, подменяет владелец |
 | **Процесс** | `NpcServer` **и** `Indun_NpcServer` |
-| **Файл** | `\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\NpcServer\Quest\ConditionTable.Bin`<br>`\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\Quest\ConditionTable.Bin` |
+| **Файл** | `\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\NpcServer\Quest\ConditionTable.Bin`<br>`\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\Quest\ConditionTable.Bin` |
 | **Тип** | правка ДАННЫХ (исполняемый образ не трогается) |
 | **Рестарт** | ДА — таблица читается один раз при старте (`sub_421360`) |
 | **Разбор** | [`Reports/quest_level_gate.md`](../../../reports/quest_level_gate.md) |
@@ -105,8 +105,8 @@ AstoryServer/Docs/NpcServer/out/ConditionTable.Bin        — ГОТОВЫЙ ф�
 ## КАК ПРИМЕНИТЬ (выполняет владелец)
 
 ```cmd
-set V=\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2
-set SRC=@@ASTORY_DEV_ROOT@@\AstoryServer\Docs\NpcServer\out\ConditionTable.Bin
+set V=\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2
+set SRC=D:\game\Newfolder2\AstoryServer\Docs\NpcServer\out\ConditionTable.Bin
 
 rem 1) БЭКАП обеих копий
 copy "%V%\NpcServer\Quest\ConditionTable.Bin"       "%V%\NpcServer\Quest\ConditionTable.Bin.bak_levelcap_20260823"

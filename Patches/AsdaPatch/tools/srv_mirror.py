@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
 # srv_mirror.py — локальное зеркало файлов dev-стойки для инструментов серверных патчей, снимаемое по SSH (22.10.2026).
-#   Зачем: сетевая папка \\@@ASTORY_SERVER_HOSTNAME@@ висла целиком (листинг, чтение файлов работающих процессов — часами, без таймаута),
+#   Зачем: сетевая папка \\DESKTOP-JR1PC97 висла целиком (листинг, чтение файлов работающих процессов — часами, без таймаута),
 #   а verify_* / run_checks.py читали образы и таблицы с неё. Теперь они читают зеркало (корень — srv_paths.py).
 #   ★ ТОЛЬКО ЧТЕНИЕ сервера: ни одной команды записи на стойку. Чтение — PowerShell на сервере (-EncodedCommand),
 #     IO.FileStream(path, Open, Read, FileShare.ReadWrite) — не висит на файлах, открытых сервером; передача — base64 в stdout.
@@ -9,7 +9,7 @@
 #     по тем же байтам, что переданы, и сверяется после записи локально (размер + md5).
 #   ★ Кэш: _srv_mirror/_manifest.json (размер, LastWriteTimeUtc, md5 на момент снятия). Неизменное (размер и время на
 #     сервере = манифесту, локальная копия цела по md5) не перекачивается.
-# Структура: tools/_srv_mirror/<путь относительно @@ASTORY_SERVER_ROOT@@\Working_ASDA> (например, v2/GameServer/GameServer.exe).
+# Структура: tools/_srv_mirror/<путь относительно D:\ASDA\Working_ASDA> (например, v2/GameServer/GameServer.exe).
 # Список FILES — всё, что читают инструменты (verify_* AsdaPatch/AsdaSecure/AddonNPC, run_checks.py, inject_import*.py,
 #   сухой прогон data_levelcaps_20261022.py). Новый читаемый файл — добавить сюда.
 # Запуск: python srv_mirror.py            — обновить зеркало (только изменившееся);
@@ -25,10 +25,10 @@ import subprocess
 import sys
 import time
 
-KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
+KEY = r"C:\Users\Salah\.ssh\astory_server"
+HOST = "Administrator@127.0.0.1"
 SSH = ["ssh", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", HOST]
-REMOTE_ROOT = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA"                                     # корень стойки (здесь — только чтение)
+REMOTE_ROOT = r"D:\ASDA\Working_ASDA"                                     # корень стойки (здесь — только чтение)
 MIRROR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_srv_mirror")
 MANIFEST = os.path.join(MIRROR, "_manifest.json")
 T_STAT = 90                                                               # предел опроса метаданных, с

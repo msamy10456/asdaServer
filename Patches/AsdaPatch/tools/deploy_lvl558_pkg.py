@@ -30,9 +30,9 @@ TAG = "20261102_lvl558pkg"                            # суффикс бэка�
 REL = "ItemTable_Info\\PackageItem_Table.txt"         # файл правки в каждой папке GameServer
 ROW, OLD, NEW = 4572, (490, 1), (558, 1)              # строка пакета коробки 76405: позиция 0 (код, кол-во)
 BOX = 76405                                           # коробка витрины 558 (premium_item_map.json)
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
-SRV_ROOT = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2"
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"
+SSH_HOST = "Administrator@127.0.0.1"
+SRV_ROOT = "D:/ASDA/Working_ASDA/v2"
 
 
 def md5(path):
@@ -109,7 +109,7 @@ def main():
         return 0
     # Дальше — общий путь deploy_premium_boxes (сухой прогон / --apply / --rollback / --check-started) по своему манифесту.
     DPB.MANIFEST = os.path.join(DATA, "manifest.json")
-    DPB.LOCAL_BACKUP_ROOT = "@@ASTORY_DEV_ROOT_FWD@@/_backup"
+    DPB.LOCAL_BACKUP_ROOT = "D:/game/Newfolder2/_backup"
     return DPB.main()
 
 

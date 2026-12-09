@@ -12,7 +12,7 @@
   ★ **Ред. 2 (ревизия 43, §8):** добавлен второй гейт — вход в мир с выбора персонажа. ★ **Ред. 3 (ревизия 43б, §9):** гейт на соединении 0,
   режим 2 решается до смены личности по обеим учёткам, сбои гейта видны панели, защита smoke безусловная. SQL и DLL — в одном окне, в общем
   рестарте конца волны.
-* **Процесс / путь:** `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\LoginManager\LoginManager.exe` (md5 `51db86b2…`, один процесс — каналов у LoginManager нет) +
+* **Процесс / путь:** `D:\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe` (md5 `51db86b2…`, один процесс — каналов у LoginManager нет) +
   `LoginPatch.dll`; база `Joy1` (процедура `dbo.UPUserLogin`, новые `adm.LoginMaintenance`, `adm.LoginMaintenanceSet`).
 * **Тип:** SQL (ALTER процедуры по живому тексту + таблица + процедура) + DLL-врезка (1 call). **НАША ПРАВКА** (у стока такого режима нет).
 

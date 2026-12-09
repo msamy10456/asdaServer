@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
-# ★ УСТАРЕЛО (22.10.2026): работает через сетевую папку \\@@ASTORY_SERVER_HOSTNAME@@, которая висит. Выкладка — только по SSH по образцу
+# ★ УСТАРЕЛО (22.10.2026): работает через сетевую папку \\DESKTOP-JR1PC97, которая висит. Выкладка — только по SSH по образцу
 #   deploy_p77.py (restart_stack.py --deploy ...). Без ASDA_USE_SMB=1 скрипт сразу отказывается (код 3), не висит.
 # restart_stack_p76.py — перезапуск dev-стойки с выкладкой P76 (слово владельца 21.10.2026: «можешь сам перезапускать сервера,
 # полной стойкой; перед перезапуском — сообщение ботом в канал testing-info всем @BetaTester на EN/AR/RU, что сервер будет
@@ -19,12 +19,12 @@ import subprocess
 import sys
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "Administrator@@@ASTORY_SERVER_LAN_IP@@"]
-V2_LOCAL = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-from srv_paths import ROOT as SRV_ROOT, require_smb   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\@@ASTORY_SERVER_HOSTNAME@@ только ASDA_USE_SMB=1
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "Administrator@127.0.0.1"]
+V2_LOCAL = r"D:\ASDA\Working_ASDA\v2"
+from srv_paths import ROOT as SRV_ROOT, require_smb   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\DESKTOP-JR1PC97 только ASDA_USE_SMB=1
 require_smb(__file__)   # ★ 22.10.2026: устарело — только ASDA_USE_SMB=1
 V2_SHARE = SRV_ROOT + "/v2"
-BOT = r"@@ASTORY_DEV_ROOT@@\AstoryAdminCenter\DiscordBot"
+BOT = r"D:\game\Newfolder2\AstoryAdminCenter\DiscordBot"
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 PROCS = ["ChannelManager", "DBManager", "OperationServer", "OverlapCheckServer", "RelayServer", "ItemRelayServer",
          "LoginManager", "NpcServer", "GameServer"]

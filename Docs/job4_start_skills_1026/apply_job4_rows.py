@@ -16,7 +16,7 @@
 #   --rollback    только поверх NEW_MD5: вернуть <файл>.bak_20261026_job4rows (md5 = LIVE_MD5); печатает «ГОТОВО».
 #   --check       md5 живых файлов.
 # Бэкап (до записи, существующий не перезаписывается): рядом <файл>.bak_20261026_job4rows; на сервере
-#   v2\_backup\2026-10-26_job4rows\<папка>\SkillTable_Info\; локально @@ASTORY_DEV_ROOT@@\_backup\2026-10-26_job4rows\server\v2\<папка>\SkillTable_Info\
+#   v2\_backup\2026-10-26_job4rows\<папка>\SkillTable_Info\; локально D:\game\Newfolder2\_backup\2026-10-26_job4rows\server\v2\<папка>\SkillTable_Info\
 #   (скачан по scp, сверка md5 и размера). Уже выданные навыки откат не снимает (они в CharSkill персонажа).
 import base64
 import hashlib
@@ -25,11 +25,11 @@ import subprocess
 import sys
 import time
 
-KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
+KEY = r"C:\Users\Salah\.ssh\astory_server"
+HOST = "Administrator@127.0.0.1"
 SSH = ["ssh", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", HOST]
 SCP = ["scp", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "Patches", "AsdaPatch", "tools")))
 import stack_layout   # noqa: E402  ★ 26.10.2026: единый состав стойки (канал 2: Ch2_GameServer)
@@ -39,7 +39,7 @@ LIVE_MD5 = "8e0cd3a44563ab0162505b6a924fc848"      # сток / живой: 12 �
 NEW_MD5 = "8fa64c2394d3c684a3b684553f270fcc"       # staging: + 6 17 28 (build_job4_rows.py)
 SUFFIX = ".bak_20261026_job4rows"
 SRV_BACKUP = V2 + r"\_backup\2026-10-26_job4rows"
-LOCAL_BACKUP = r"@@ASTORY_DEV_ROOT@@\_backup\2026-10-26_job4rows\server\v2"
+LOCAL_BACKUP = r"D:\game\Newfolder2\_backup\2026-10-26_job4rows\server\v2"
 LOG = os.path.join(HERE, "apply.log")
 
 PS_LIB = r"""

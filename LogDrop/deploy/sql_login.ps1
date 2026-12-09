@@ -3,7 +3,7 @@
 #   Пароль — 40 случайных символов, генерируется здесь, пишется только в LogDrop\service\secrets\sql_logdrop_ro.txt
 #   (ACL: Administrators, SYSTEM, NT SERVICE\AsdaLogDrop — чтение) и передаётся в SQL параметром (не в командной строке).
 $ErrorActionPreference = 'Stop'
-$Sec  = '@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\LogDrop\service\secrets'
+$Sec  = 'D:\ASDA\Working_ASDA\v2\LogDrop\service\secrets'
 $File = Join-Path $Sec 'sql_logdrop_ro.txt'
 $Acct = 'NT SERVICE\AsdaLogDrop'
 

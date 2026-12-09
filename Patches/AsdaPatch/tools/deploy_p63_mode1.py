@@ -32,7 +32,7 @@ sys.path.insert(0, HERE)
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import rmd5, rbusy, rread, rcopy, rupload, rdel, md5, ps, q   # общие функции SSH (без побочных эффектов)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"                          # корень стойки
+V2 = r"D:\ASDA\Working_ASDA\v2"                          # корень стойки
 GS_FOLDERS = stack_layout.GS_FOLDERS                     # все GameServer, включая Indun и канал 2
 INI_REL = r"ConfigSet\patches.ini"                       # конфиг AsdaPatch
 SECTION = "P63_InFlightLock"                             # секция P63 (Config.cpp)
@@ -42,7 +42,7 @@ MODE1_TEXT = "ОТКАЗ/ПОДАВЛЕНИЕ"                          # её �
 P63_LOG_NEEDLE = "P63 InFlightLock:"                     # префикс строк P63 в Log_Item (sub_569DF0, LogChannel 1)
 SUFFIX = ".bak_20261105_p63mode1"                        # бэкап рядом с файлом
 SRV_BACKUP = V2 + r"\_backup\2026-11-05_p63mode1"        # бэкап на сервере
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-05_p63mode1/server/v2"   # локальный бэкап
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-05_p63mode1/server/v2"   # локальный бэкап
 RUN_DIR = os.path.join(HERE, "run_p63mode1_20261105")    # рабочая папка (файлы ini, журнал)
 LOG = os.path.join(RUN_DIR, "deploy.log")                # журнал выкладки (дописывается)
 DEFAULT_MAX_EVENTS = 10                                  # порог всплеска строк P63 после старта (честный путь даёт 0)

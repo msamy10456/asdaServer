@@ -39,12 +39,12 @@ import sys
 import tempfile
 import uuid
 
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"                       # ключ dev-сервера
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"                             # dev-сервер (Tailscale)
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"                       # ключ dev-сервера
+SSH_HOST = "Administrator@127.0.0.1"                             # dev-сервер (Tailscale)
 SRV_SQL = r"localhost\SQLEXPRESS"                                     # экземпляр SQL на сервере (как config.json gp7)
 SRV_TMP = r"C:\Users\Administrator\AppData\Local\Temp"                # куда кладётся временный .sql
 HERE = os.path.dirname(os.path.abspath(__file__))                     # Gp7Gateway\tools
-PORT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))   # @@ASTORY_DEV_ROOT@@\port
+PORT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))   # D:\game\Newfolder2\port
 OUT_DIR = os.path.join(PORT, "Reports", "cash_gift", "reconcile")     # CSV по умолчанию
 NAMES_DIR = os.path.join(PORT, "AstoryClient", "RawAssets", "Data", "ItemDB")   # клиентские таблицы названий (как AstoryAdminCenter/tools/Admin/asda_give.py)
 ACTIONS = {"commit": 2, "refund": 3}                                  # действие → @action GP7_GiftSettle

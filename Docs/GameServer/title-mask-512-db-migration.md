@@ -3,7 +3,7 @@
 |---|---|
 | **Дата** | 2026-08-30 |
 | **Статус** | SQL-часть **готова к запуску**; патч `DBManager` — **специфицирован, НЕ СОБРАН** (см. §5) |
-| **База** | `Joy1` на инстансе `@@ASTORY_SERVER_HOSTNAME@@\SQLEXPRESS` (DSN `joy1`, пользователь `devgsaccount` — из `DBManager\DBMng.ini`) |
+| **База** | `Joy1` на инстансе `DESKTOP-JR1PC97\SQLEXPRESS` (DSN `joy1`, пользователь `devgsaccount` — из `DBManager\DBMng.ini`) |
 | **Связанное** | `title-mask-512-p21.md` (патч GameServer), `Reports/title_mask_512.md` (отчёт) |
 
 был не нужен: она **только создаёт новые объекты** и не трогает ни одной существующей таблицы,
@@ -15,7 +15,7 @@
 
 ### 1.1 Что удалось снять из ЖИВОГО `DBManager.exe` (и чем доказано)
 
-Живой образ: `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe`,
+Живой образ: `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe`,
 MD5 `294C4E03 32E2EED3 05B77855 A7004A34`, 536 576 б.
 ⚠ В `INDEX.md` записан прежний MD5 `B8F3A5EC…` — он **устарел** (образ пропатчен 24.08 под
 `_Common/sql-codepage-1256.md`); строка хешей обновлена.

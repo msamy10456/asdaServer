@@ -26,7 +26,7 @@ sys.path.insert(0, HERE)
 import stack_layout                                                         # единый состав стойки
 from deploy_p90 import ps, q, md5                                           # общие функции SSH
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"                                             # корень стойки
+V2 = r"D:\ASDA\Working_ASDA\v2"                                             # корень стойки
 NAME = "MonsterSkillCondition.mst"                                          # имя файла таблицы
 DATA = os.path.normpath(os.path.join(HERE, "..", "..", "NpcData", "2026-11-06_loaderwalk_melee"))   # база и новый файл
 LOCAL_BASE = os.path.join(DATA, "base", NAME)                               # сверенная копия базы
@@ -34,7 +34,7 @@ LOCAL_NEW = os.path.join(DATA, NAME)                                        # н
 SUFFIX = ".bak_20261106_loaderwalk"                                         # бэкап рядом с файлом
 SRV_BACKUP = V2 + r"\_backup\2026-11-06_loaderwalk_melee"                   # бэкап на сервере
 STAGE = SRV_BACKUP + r"\stage"                                              # залитый новый файл
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-06_loaderwalk_melee/server/v2"  # локальный бэкап
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-06_loaderwalk_melee/server/v2"  # локальный бэкап
 LOG = os.path.join(HERE, "run_loaderwalk_melee_20261106", "deploy.log")     # журнал выкладки
 BASE_MD5 = "7297cf09b8a5bd1daa09ac2371a2d1b1"                               # база всех шести копий
 NEW_MD5 = "416985be5af26eb18a2f5a1bdfcfbc62"                                                     # новый файл
@@ -153,8 +153,8 @@ def backup(todo, lines):
 def upload(todo, lines):
     """Новый файл → stage по scp → сверка md5 → копия на место → сверка."""
     ps("New-Item -ItemType Directory -Force -Path %s | Out-Null; Write-Output OK" % q(STAGE))
-    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", LOCAL_NEW,
-                        "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + STAGE.replace("\\", "/") + "/"], capture_output=True, text=True, timeout=300)
+    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", LOCAL_NEW,
+                        "Administrator@127.0.0.1:" + STAGE.replace("\\", "/") + "/"], capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
         raise RuntimeError("scp в stage: %s" % r.stderr.strip())
     staged = STAGE + "\\" + NAME

@@ -6,7 +6,7 @@
 #   сухие проходимые для мобов клетки (NpcServer .SIM v2) с сухой окрестностью 3×3. Файл один для GameServer\MonsterData_Info и
 #   NpcServer\Monster (+ Indun, Ch2). Данные — tools/data_water_swim/Rein_svr/Rein.svr. Отчёт: Reports/water_swim/REPORT.md.
 #   ★ Выкладка: python restart_stack.py --deploy deploy_rein_svr.py --expect P56_CombatLimits; после — --check-started.
-# Бэкап: <файл>.bak_20261029_reinsvr рядом, v2\_backup\2026-10-29_rein_svr\…, @@ASTORY_DEV_ROOT@@\_backup\2026-10-28_water_swim\server_reinsvr\v2\…
+# Бэкап: <файл>.bak_20261029_reinsvr рядом, v2\_backup\2026-10-29_rein_svr\…, D:\game\Newfolder2\_backup\2026-10-28_water_swim\server_reinsvr\v2\…
 # Откат (--rollback; стойка остановлена): из .bak_20261029_reinsvr.
 import os
 import sys
@@ -33,7 +33,7 @@ BUSY = stack_layout.expand_list(BUSY)
 # Свои пути бэкапа и журнала — подменяются в общем модуле до вызова backup_one/put.
 base.SUFFIX = ".bak_20261029_reinsvr"
 base.SRV_BACKUP = V2 + r"\_backup\2026-10-29_rein_svr"
-base.LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-28_water_swim/server_reinsvr/v2"
+base.LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-28_water_swim/server_reinsvr/v2"
 base.LOG = os.path.join(HERE, "run_rein_svr_20261029_deploy", "deploy.log")
 log, flush = base.log, base.flush
 

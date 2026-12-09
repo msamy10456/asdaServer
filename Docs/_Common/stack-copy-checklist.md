@@ -1,7 +1,7 @@
 # Чек-лист: новая копия папок стойки (канал, второй экземпляр процесса)
 
 - **Дата:** 2026-10-26 (по итогам включения второго полевого канала, `Reports/channel2/REPORT.md`)
-- **Где применимо:** любая новая папка-копия GameServer / NpcServer / RelayServer на @@ASTORY_SERVER_HOSTNAME@@ (`@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2`).
+- **Где применимо:** любая новая папка-копия GameServer / NpcServer / RelayServer на DESKTOP-JR1PC97 (`D:\ASDA\Working_ASDA\v2`).
 - **Единый состав стойки:** `AstoryServer/Patches/AsdaPatch/tools/stack_layout.py` — новую папку добавлять ТОЛЬКО туда
   (GS_FOLDERS / NPC_FOLDERS / RELAY_FOLDERS, TWINS, EXE_MD5, CHANNEL_FILES, FIREWALL_EXES); все инструменты берут его.
 

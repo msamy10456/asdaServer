@@ -28,8 +28,8 @@ sys.path.insert(0, HERE)
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH (без побочных эффектов)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT_DLL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/p100echo_data/AsdaPatch_v62_f2476bf0.dll"   # закреплённая v62: out\ перепишет следующая сборка
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT_DLL = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/p100echo_data/AsdaPatch_v62_f2476bf0.dll"   # закреплённая v62: out\ перепишет следующая сборка
 WANT_DLL = "f2476bf06b944e972052c9f044ceadbf"                    # AsdaPatch v62 (P01…P103 + P100 EchoAllCodes; P106 скомпилирован, НЕ зарегистрирован)
 PREV_DLL = {"7cb74110c30cab90658bfd47319d0520": "AsdaPatch v60 P01…P103 (deploy_p103)"}
 NOT_YET = {"8bbc83f5dfcb38ea8e3333440a4d04a7": "AsdaPatch v59 P01…P102 — P103 ещё не выложен"}
@@ -42,7 +42,7 @@ GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"
 GS_FOLDERS = stack_layout.GS_FOLDERS
 SUFFIX = ".bak_20261105_p100echo"
 SRV_BACKUP = V2 + r"\_backup\2026-11-05_p100echo"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-05_p100-echo/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-05_p100-echo/server/v2"
 RUN_DIR = os.path.join(HERE, "run_p100echo_20261105_deploy")
 LOG = os.path.join(RUN_DIR, "deploy.log")
 BUSY = [d + r"\GameServer.exe" for d in GS_FOLDERS] + [d + r"\AsdaPatch.dll" for d in GS_FOLDERS]

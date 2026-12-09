@@ -3,9 +3,9 @@
 - **Дата:** до 2026-07-24 (бинарь `LoginManager.exe` от 24.07.2026 15:37; точная дата патча в логах не зафиксирована — обнаружен побайтовым дифом 2026-08-03).
 - **Статус:** ⛔ **ОТКАЧЕНО 12.10.2026** (все площадки → сток, плюс 5-я @0x406F1D; см. [debypass-auth-restore.md](debypass-auth-restore.md)). Ниже — исторический разбор.
 - **Процесс:** LoginManager.
-- **Файл:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe` (MD5 `DFC9C7A560E289D744CB6F85FE7B2A3B`, 245760 б). Запускается из `start.bat` (`cd LoginManager & start LoginManager.exe`).
+- **Файл:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe` (MD5 `DFC9C7A560E289D744CB6F85FE7B2A3B`, 245760 б). Запускается из `start.bat` (`cd LoginManager & start LoginManager.exe`).
 - **Тип:** бинарный патч (4 точки; ImageBase 0x400000).
-- **Бэкап (оригинал):** ~~`LoginManager\1LoginManager.exe` (MD5 `C81906EF…`)~~ — на шаре больше нет (12.10 там `LoginManager.exe1` = `dfc9c7a5`, тоже с обходом). Чистый сток — `@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_orig_copy\LoginManager.exe.orig` (MD5 `b617925b…`); живой образ отличался от него **5** правками (4 ниже + 0x406F1D, см. дополнение).
+- **Бэкап (оригинал):** ~~`LoginManager\1LoginManager.exe` (MD5 `C81906EF…`)~~ — на шаре больше нет (12.10 там `LoginManager.exe1` = `dfc9c7a5`, тоже с обходом). Чистый сток — `D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_orig_copy\LoginManager.exe.orig` (MD5 `b617925b…`); живой образ отличался от него **5** правками (4 ниже + 0x406F1D, см. дополнение).
 
 ## ЧТО изменено (было → стало)
 
@@ -62,7 +62,7 @@ copy /Y "...\LoginManager\1LoginManager.exe" "...\LoginManager\LoginManager.exe"
 - **Рестарт:** LoginManager (минимум). Правки бинаря = рестарт процесса обязателен.
 - **Риск:** снятие secret-проверок ослабляет валидацию сессии — приемлемо только на закрытом/приватном сервере. Если вернуть оригинал `1LoginManager.exe`, UE-порт снова не залогинится, пока порт не начнёт слать корректный секрет/IP.
 - **НЕ связано** с cap 550 (`SetEmpty_ListenArray@0x403160`) — тот баг исправлен 27.10.2026 патчем L08 в LoginPatch.dll, см. `cap-550-slot-leak-FIXED-L08.md` и `L08-listen-array-leak.md`.
-- Реверс-эталон: `@@ASTORY_DEV_ROOT@@\RE\ida\login_work\LoginManager.c` (`sub_406C20` ~стр.2405, `sub_40D0A0` ~стр.4819, `sub_40D310` ~стр.4879).
+- Реверс-эталон: `D:\game\Newfolder2\RE\ida\login_work\LoginManager.c` (`sub_406C20` ~стр.2405, `sub_40D0A0` ~стр.4819, `sub_40D310` ~стр.4879).
 
 > ★ Дополнение 12.10.2026: побайтная сверка с чистым стоком (`LoginManager.exe.orig`, md5 `b617925b…`) показала
 > **пятую** правку обхода в этом же образе — `0x406F1D` `75 69`→`EB 69` (пропуск отказа после `sub_4060E0`

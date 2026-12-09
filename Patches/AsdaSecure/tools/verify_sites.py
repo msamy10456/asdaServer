@@ -13,10 +13,10 @@ except Exception: pass
 
 import os   # ★ 22.10.2026: для пути к srv_paths.py
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "AsdaPatch", "tools"))   # ★ 22.10.2026: srv_paths.py
-from srv_paths import ROOT as SRV_ROOT   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\@@ASTORY_SERVER_HOSTNAME@@ только ASDA_USE_SMB=1
+from srv_paths import ROOT as SRV_ROOT   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\DESKTOP-JR1PC97 только ASDA_USE_SMB=1
 V2 = SRV_ROOT + "/v2/"
-LM_STOCK  = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude_orig_copy\LoginManager.exe.orig"
-LM_DEPLOY = r"@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\LoginPatch\out\LoginManager.exe.loginpatch.exe"
+LM_STOCK  = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude_orig_copy\LoginManager.exe.orig"
+LM_DEPLOY = r"D:\game\Newfolder2\AstoryServer\Patches\LoginPatch\out\LoginManager.exe.loginpatch.exe"
 LM_LIVE   = V2 + "LoginManager/LoginManager.exe"
 GS_STOCK  = SRV_ROOT + "/AsdaStory/GameServer/GameServer.exe_before_mine_patch.exe"
 GS_LIVE   = V2 + "GameServer/GameServer.exe"

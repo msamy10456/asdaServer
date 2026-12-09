@@ -8,7 +8,7 @@
 #     после старта (только чтение): python deploy_pet31.py --check-started
 #   Сухой прогон (по умолчанию): сверка md5 базы на стойке и локальных новых файлов, ничего не пишет.
 # Выкладка (--apply; GameServer ОСТАНОВЛЕНЫ): md5 базы каждого файла = manifest «base» (уже «new» — пропуск; чужой — СТОП, код 8)
-#   → бэкап (<файл>.bak_<tag> рядом, v2\_backup\<tag>\…, @@ASTORY_DEV_ROOT@@\_backup6-10-29_pet31\server2\…) → заливка через
+#   → бэкап (<файл>.bak_<tag> рядом, v2\_backup\<tag>\…, D:\game\Newfolder2\_backup6-10-29_pet31\server2\…) → заливка через
 #   временный файл со сверкой md5.
 # Откат (--rollback; GameServer остановлены): каждый файл, который сейчас = «new», — из <файл>.bak_<tag> (= «base»).
 import json
@@ -21,9 +21,9 @@ sys.path.insert(0, HERE)
 import stack_layout                                                    # единый состав стойки (3 GameServer)
 from deploy_p90 import rmd5, rbusy, rcopy, rupload, rdel, rread, md5    # общие функции SSH (без побочных эффектов)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 MANIFEST = os.path.join(HERE, "data_pet31", "manifest.json")   # путь → local / base / new (строит генератор)
-LOCAL_BACKUP_ROOT = "@@ASTORY_DEV_ROOT_FWD@@/_backup"                              # локальные бэкапы: <корень>/<дата>_<группа>/server/v2
+LOCAL_BACKUP_ROOT = "D:/game/Newfolder2/_backup"                              # локальные бэкапы: <корень>/<дата>_<группа>/server/v2
 BUSY = [d + r"\GameServer.exe" for d in stack_layout.GS_FOLDERS]       # процессы, которые держат таблицы
 
 
@@ -42,7 +42,7 @@ def flush(lines, tag):
 
 
 def local_backup_dir(tag):
-    """@@ASTORY_DEV_ROOT_FWD@@/_backup/<ГГГГ-ММ-ДД>_<группа>/server/v2 из метки 20261029_pet31."""
+    """D:/game/Newfolder2/_backup/<ГГГГ-ММ-ДД>_<группа>/server/v2 из метки 20261029_pet31."""
     d, _, g = tag.partition("_")
     return "%s/%s-%s-%s_%s/server/v2" % (LOCAL_BACKUP_ROOT, d[:4], d[4:6], d[6:8], g or "pet31")
 

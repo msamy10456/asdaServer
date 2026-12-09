@@ -32,7 +32,7 @@ from srv_paths import ROOT as SRV         # корень зеркала стой
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
 SRC_DIR = os.path.join(HERE, "..", "src")
 SRC = os.path.join(SRC_DIR, "patches", "p123_gm_map_jump.cpp")
-STOCK = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img\gs_stock.exe"
+STOCK = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img\gs_stock.exe"
 FUNC, FUNC_END, SITE, BACK = 0x54EF50, 0x54F401, 0x54EF50, 0x54EF59
 OK = 0
 BAD = 0

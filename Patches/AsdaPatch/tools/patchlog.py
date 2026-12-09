@@ -19,7 +19,7 @@
 #     ссылкой на ожидаемый патч (раздел или «P98:»); PID шапки не среди работающих процессов этой папки (журнал — от
 #     прежнего запуска, новый процесс не писал);
 #   • только сведения: [ВЫКЛ] прочих патчей (диагностика, выключенная по умолчанию), ошибки прочих патчей после итога.
-# Чтение (read_folder): ТОЛЬКО по SSH (правило 22.10: шару \\@@ASTORY_SERVER_HOSTNAME@@ не трогать), FileStream с FileShare.ReadWrite (файл держит
+# Чтение (read_folder): ТОЛЬКО по SSH (правило 22.10: шару \\DESKTOP-JR1PC97 не трогать), FileStream с FileShare.ReadWrite (файл держит
 #   работающий процесс), один вызов PowerShell с пределом времени; читается не больше MAX_BYTES с конца файла.
 # Без побочных эффектов при импорте (памятка tools-no-import-side-effects). Только чтение сервера.
 import base64
@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 MAX_BYTES = 16 * 1024 * 1024        # предел чтения с конца файла (суточный журнал GameServer 31.10 — ~0,2 МБ)
 TIMEOUT = 120                       # предел времени одного чтения по SSH, с
 

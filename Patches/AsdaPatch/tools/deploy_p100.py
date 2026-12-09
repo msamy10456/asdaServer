@@ -43,10 +43,10 @@ sys.path.insert(0, HERE)
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH (без побочных эффектов)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 # ★ 02.11: ЗАКРЕПЛЁННАЯ сборка v57 (копия из out\ до сборки P101 поверх неё): out\ теперь занимает v58 (P101), а этот шаг
 #   выкладывает именно v57 — P101 ставит свой deploy_p101.py следом.
-BUILT_DLL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/p100_data/AsdaPatch_v57_2013e099.dll"
+BUILT_DLL = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/p100_data/AsdaPatch_v57_2013e099.dll"
 WANT_DLL = "2013e099d35dbed5f2ea755e53e03a52"                    # AsdaPatch v57 (P01…P99) + P100 (ревизия 2, 02.11; черновики 985eac7d, e3cc5013 не выкладывались)
 PREV_DLL = {"a6e7c425b33f8353b23e4ece69b26157": "AsdaPatch v56 P01…P99 (deploy_p99)"}
 NOT_YET = {"e41618f8d974501f683062c0cd627da3": "AsdaPatch v56 P01…P98 — P99 ещё не выложен",
@@ -63,7 +63,7 @@ GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"
 GS_FOLDERS = stack_layout.GS_FOLDERS
 SUFFIX = ".bak_20261101_p100"
 SRV_BACKUP = V2 + r"\_backup\2026-11-01_p100"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-01_p100/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-01_p100/server/v2"
 RUN_DIR = os.path.join(HERE, "run_p100_20261101_deploy")
 LOG = os.path.join(RUN_DIR, "deploy.log")
 BUSY = [d + r"\GameServer.exe" for d in GS_FOLDERS] + [d + r"\AsdaPatch.dll" for d in GS_FOLDERS]

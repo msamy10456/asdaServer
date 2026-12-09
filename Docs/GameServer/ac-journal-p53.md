@@ -8,7 +8,7 @@
 | **Тип** | DLL: фоновый писатель + 11 площадок `call rel32` в GameServer (зеркало штатных проверок) + вызовы из P47/P48/P50; 4 площадки в NpcServer (N13, `../NpcServer/ac-journal-n13.md`) |
 | **Исходники** | общий модуль `AstoryServer/Patches/AsdaPatch/src/AcJournal.{h,cpp}`; `AsdaPatch/src/patches/p53_ac_journal_gs.cpp`; `DBPatch/src/p53_ac_journal_db.cpp`; `AddonNPC/src/patches/n13_ac_journal_npc.cpp`; события P47/P48 — `p47_identity_operator_gate.cpp`, `p48_kick_autoblock.cpp`; P50 — `DBPatch/src/p50_identity_check.cpp` |
 | **Отчёт** | `Reports/anticheat/wave_A3_dbjournal.md`; логи стендов `Reports/anticheat/wA3_logs/` |
-| **Бэкап исходников** | `@@ASTORY_DEV_ROOT@@\_backup\2026-10-12_acdb\` |
+| **Бэкап исходников** | `D:\game\Newfolder2\_backup\2026-10-12_acdb\` |
 
 Решение владельца 12.10: «делать красиво, чтобы все данные были легкодоступные и легкочитаемые; делить по таблицам по
 видам нарушений». Файловые логи серверов пишутся **как раньше** — журнал в базе их дублирует, а не заменяет.

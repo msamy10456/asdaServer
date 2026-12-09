@@ -18,11 +18,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SQL_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "Reports", "joylog_missing", "side", "sql"))
-LOCAL_BAK = r"@@ASTORY_DEV_ROOT@@\_backup\2026-11-02_joylog_missing"
-KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
+LOCAL_BAK = r"D:\game\Newfolder2\_backup\2026-11-02_joylog_missing"
+KEY = r"C:\Users\Salah\.ssh\astory_server"
+HOST = "Administrator@127.0.0.1"
 SSH = ["ssh", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", HOST]
-REMOTE = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2/_backup/jl_presm_sql_20261102"
+REMOTE = "D:/ASDA/Working_ASDA/v2/_backup/jl_presm_sql_20261102"
 
 
 def ps(cmd, timeout=600):

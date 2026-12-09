@@ -7,7 +7,7 @@
 //  Отчёт-источник: Reports/npc_exchange_win_13000.md §9.6, дефекты S3 и S4.
 //  ВСЁ ПЕРЕПРОВЕРЕНО ЗАНОВО по декомпилу RE/ida/server_work/GameServer.c И по
 //  дизассемблеру ЖИВОГО образа
-//  \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe —
+//  \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe —
 //  обе площадки и обе ветки отказа совпали в живом и в нашем образе байт в байт.
 //
 //  ── ОБЩИЙ МЕХАНИЗМ ОБОИХ ДЕФЕКТОВ ───────────────────────────────────────────

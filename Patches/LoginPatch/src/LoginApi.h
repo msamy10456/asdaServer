@@ -6,7 +6,7 @@
 // верный способ записать байты не туда.
 //
 // ⚠ Значения выверены на ЖИВОМ образе LoginManager.exe md5 12dcd9f14359610dcc045b7317102e81
-//   (245 760 б, \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\LoginManager, сверено 12.10.2026).
+//   (245 760 б, \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\LoginManager, сверено 12.10.2026).
 //   Это НЕ чистый сток: в нём уже стоят 4 байтовые правки обхода авторизации
 //   (AstoryServer/Docs/LoginManager/auth-ip-secret-bypass.md). Базой берём именно его,
 //   чтобы не потерять действующие правки.

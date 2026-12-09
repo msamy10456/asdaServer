@@ -1061,6 +1061,10 @@ bool P128_Applied();
 //   (P47_OperatorGate зовёт P129_ChatGate ЧЕТВЁРТЫМ, после P55/P64/P69; 0 — обработчик не вызывать) и площадки крика предметом.
 //   P129_GateWanted — P47 ставит стаб 0x42AB4F и при OperatorGmFlag=0, если P129 включён (читает ini сам).
 PatchResult P129_ChatLog();
+PatchResult P130_PkSystem();
+extern "C" void __stdcall P130_OnLogon(int kind, int userNum, BYTE* user, int userIndex);
+extern "C" void __stdcall P130_OnConnFlag(int slot, int flag);
+extern "C" void __stdcall P130_OnUserTick(void* mgr, int userNum, BYTE* user);
 bool P129_GateWanted();
 int  P129_ChatGate(void* mgr, int opcode, int userNum, const BYTE* pkt);
 bool P129_ShoutGateWanted();               // P121 ставит площадку 0x4EDEB3 и при Enabled=0, если P129 включён с ShoutItemHook

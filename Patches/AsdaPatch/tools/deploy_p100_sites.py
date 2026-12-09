@@ -23,7 +23,7 @@ sys.path.insert(0, HERE)
 SECTION = "[P100_ChargeStack]"
 OLD, NEW = "-1", "-32769"            # было / стало (0xFFFFFFFF → 0xFFFF7FFF)
 TAG = "p100sites_20261102"
-SRV_BACKUP = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\\" + TAG
+SRV_BACKUP = r"D:\ASDA\Working_ASDA\v2\_backup\\" + TAG
 LOCAL_BACKUP = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "RE", "dumps", "p100_sites_backup"))
 
 

@@ -3,12 +3,12 @@
 """Выкладка шлюза gp7 с подарком P101_CashGift (01.11.2026): server.js (команда 0x52 → 0x53) и install_gp7_balance.sql
 (dbo.GP7GiftLog, dbo.GP7_GiftHold, dbo.GP7_GiftSettle). Образец — deploy_gp7_cart.py.
 
-Что меняет на сервере (@@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\gp7-server):
+Что меняет на сервере (D:\\ASDA\\Working_ASDA\\v2\\gp7-server):
   - server.js               ← AstoryServer\\Patches\\Gp7Gateway\\server.js
   - install_gp7_balance.sql ← AstoryServer\\Patches\\Gp7Gateway\\install_gp7_balance.sql
 Установщик SQL выполняет сам server.js при старте (installSqlSchema). Он идемпотентен: таблица создаётся один раз,
 процедуры — CREATE OR ALTER. При ошибке SQL шлюз не стартует (SQL_MIGRATION_ERROR) — тогда откат.
-Только SSH/scp (шару \\\\@@ASTORY_SERVER_HOSTNAME@@ не трогает). Перезапускается ТОЛЬКО node gp7-server: задача планировщика в
+Только SSH/scp (шару \\\\DESKTOP-JR1PC97 не трогает). Перезапускается ТОЛЬКО node gp7-server: задача планировщика в
 интерактивной сессии Administrator, как restart_stack.py; остальная стойка не трогается.
 ★ 02.11 (ревизия Б1): шлюз запускается ТОЙ ЖЕ командой, что в start.bat (cmd /c node "<полный путь>\\server.js"), поэтому его
 видит фильтр restart_stack.py «*gp7-server*»; процесс ищется ещё и по слушающему порту 15022 (как гасит start.bat).
@@ -36,10 +36,10 @@ import sys
 import tempfile
 import time
 
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"                         # ключ dev-сервера
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"                               # dev-сервер (Tailscale)
-SRV_DIR = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\gp7-server"                         # каталог шлюза на сервере
-BAK_DIR = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\cashgift_gp7_20261101"      # бэкап живых файлов
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"                         # ключ dev-сервера
+SSH_HOST = "Administrator@127.0.0.1"                               # dev-сервер (Tailscale)
+SRV_DIR = r"D:\ASDA\Working_ASDA\v2\gp7-server"                         # каталог шлюза на сервере
+BAK_DIR = r"D:\ASDA\Working_ASDA\v2\_backup\cashgift_gp7_20261101"      # бэкап живых файлов
 TASK = "AsdaGp7Restart_cashgift"                                        # одноразовая задача планировщика для запуска шлюза
 SRV_TMP = r"C:\Users\Administrator\AppData\Local\Temp"                # временный сценарий запуска на сервере
 GP7_PORT = 15022                                                        # порт шлюза (живой config.json "port")

@@ -1,7 +1,7 @@
 # AsdaLogDrop — приём запечатанных журналов клиента (19.10.2026)
 
-Служба Windows на dev-сервере @@ASTORY_SERVER_HOSTNAME@@: принимает от лаунчера `POST https://@@ASTORY_DOMAIN@@/api/v1/ingest` (через Caddy) и
-складывает файлы AsdaLogSeal (`.alog`/`.acrash`) в `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\LogDrop\`. Протокол — `Reports/release_logs_2026-10-19/00_SPEC.md`
+Служба Windows на dev-сервере DESKTOP-JR1PC97: принимает от лаунчера `POST https://localhost/api/v1/ingest` (через Caddy) и
+складывает файлы AsdaLogSeal (`.alog`/`.acrash`) в `D:\ASDA\Working_ASDA\v2\LogDrop\`. Протокол — `Reports/release_logs_2026-10-19/00_SPEC.md`
 (часть B и «★ Дополнение»), отчёт — `Reports/release_logs_2026-10-19/B_server.md`, ревизия — `REVIEW_security.md` (В1–В3, В6, М1–М5).
 
 > ⚠ **Логин заявлен клиентом и ничем не доказан.** Любой может прислать журнал «от имени» существующей учётки (ключ шифрования
@@ -11,7 +11,7 @@
 
 ## Схема
 ```
-лаунчер ──TLS──> Caddy @@ASTORY_DOMAIN@@:443  (@ingest: только POST /api/v1/ingest, request_body max_size 4160KiB)
+лаунчер ──TLS──> Caddy localhost:443  (@ingest: только POST /api/v1/ingest, request_body max_size 4160KiB)
                    └─ reverse_proxy 127.0.0.1:8446 ──> AsdaLogDrop.exe (служба AsdaLogDrop, NT SERVICE\AsdaLogDrop, sidtype restricted)
                                                          ├─ строгий разбор конверта и контейнера (без расшифровки)
                                                          ├─ SQL logdrop_ro (только SELECT Us_member.Us_id, кэш 10 мин)
@@ -24,7 +24,7 @@
   даже где у Users есть создание файлов. `LogDrop\service\` для службы — только чтение/запуск; `service\secrets\` — только чтение.
 - ACL `LogDrop` — без наследования от `v2`: только Administrators, SYSTEM и служба. У Users нет ни чтения (шара `H:\` открыта
   Everyone на чтение — NTFS этой папки её закрывает), ни создания папок (нельзя заранее подложить папку учётки или джанкшен).
-  Инструмент владельца (`FetchAndDecrypt`) ходит по шаре от `@@ASTORY_SERVER_HOSTNAME@@\Administrator` — доступ сохранён (проверено).
+  Инструмент владельца (`FetchAndDecrypt`) ходит по шаре от `DESKTOP-JR1PC97\Administrator` — доступ сохранён (проверено).
 - SQL: вход **`logdrop_ro`** по паролю (под restricted SID Windows-вход SSPI не работает — «Cannot generate SSPI context»);
   пароль — 44 случайных символа, создаёт `sql_login.ps1` на сервере, лежит только в `service\secrets\sql_logdrop_ro.txt`
   (ACL: Administrators, SYSTEM — полный; служба — чтение), в командной строке и журналах не появляется. Право — `SELECT` только
@@ -94,7 +94,7 @@ IP, install, заявленный логин и его статус (`ok`/`not_f
 
 ## Развёртывание / обновление
 1. `build.bat` (локально) → `out\AsdaLogDrop.exe`; `python tests\test_logdrop.py` — 101 проверка + фаззинг (должно быть «провалов 0»).
-2. Скопировать в `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_tmp_logdrop_stage\`: `out\AsdaLogDrop.exe`, `README.md` и из `deploy\` — `LogDrop.ini`,
+2. Скопировать в `D:\ASDA\Working_ASDA\v2\_tmp_logdrop_stage\`: `out\AsdaLogDrop.exe`, `README.md` и из `deploy\` — `LogDrop.ini`,
    и сверять хэш: `copy` через ssh+cmd однажды молча не сработал).
 3. На сервере: `powershell -ExecutionPolicy Bypass -File <stage>\install.ps1` — служба (создать/обновить, sidtype restricted),
    ACL (снимок прежних — `service\acl_before_review.txt`), SQL-вход `logdrop_ro` и права, запуск. Первая версия каждого файла — `*.bak_20261019_logdrop`.
@@ -102,7 +102,7 @@ IP, install, заявленный логин и его статус (`ok`/`not_f
    `caddy reload --config Caddyfile --adapter caddyfile` (admin 127.0.0.1:2019, без разрыва соединений).
 5. `.ps1` — в UTF-8 **с BOM** (PowerShell 5.1 иначе читает кириллицу как ANSI); caddy из PowerShell — через `cmd /c … 2>nul`.
 
-## Откат (`@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\LogDrop\service\rollback.ps1`, от администратора; журналы остаются)
+## Откат (`D:\ASDA\Working_ASDA\v2\LogDrop\service\rollback.ps1`, от администратора; журналы остаются)
 - `-ReviewOnly` — только правки по ревизии: Caddyfile ← `.bak_20261019_review` (8MiB), exe/ini ← первая версия, sidtype unrestricted,
 - `-TimeoutsOnly` — только сроки Caddy (read_body 5s, write 10s): Caddyfile ← `.bak_20261019_readbody`.
   ACL ← снимок, права службы сняты, `sc delete`.

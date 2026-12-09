@@ -9,7 +9,7 @@
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p74_hp_sector_sync.cpp` |
 | **Проверки** | `tools/verify_p74.py` (pefile/capstone/unicorn), `tools/stand_p74/` (реальный процесс с DLL), регресс `tools/run_checks.py` (лог `tools/run_p74_20261017/`) |
 | **Проект** | `Reports/combat_sync_2026-10-17/03_DESIGN.md` §6, `04_REVIEW.md` п.8 |
-| **Бэкап** | локально `@@ASTORY_DEV_ROOT@@\_backup\2026-10-17_patch_4058\` (исходники до правки, INDEX.md, прежняя DLL `8f164b64`); `out\AsdaPatch.dll.pre_p74_20261017`; на сервере — §6 |
+| **Бэкап** | локально `D:\game\Newfolder2\_backup\2026-10-17_patch_4058\` (исходники до правки, INDEX.md, прежняя DLL `8f164b64`); `out\AsdaPatch.dll.pre_p74_20261017`; на сервере — §6 |
 
 ## 1. Дефект (сток)
 Снимок HP игрока **4058** (17 б): `+0 i16 userNum, +2 i32 maxHp, +6 i32 curHp, +10 u8 тип, +11 i16 навык, +13 i32 «второе» HP`
@@ -100,7 +100,7 @@ PatchLog: строки установки обеих площадок и стр�
 - `tools/deploy_p74.py --apply` (журнал `tools/run_p74_20261017/deploy.log`): обе `AsdaPatch.dll` `8f164b64` → `5fe6dddc` (md5 сверен после копирования).
   Бэкапы DLL и `ConfigSet\patches.ini` (199 914 б, md5 `c80c8424…`), каждый — со сверкой размера и md5:
   рядом `*.bak_20261017_p74`; на сервере `v2\_backup\2026-10-17_patch_4058\{GameServer,Indun_GameServer}\…`; локально
-  `@@ASTORY_DEV_ROOT@@\_backup\2026-10-17_patch_4058\server\v2\…`.
+  `D:\game\Newfolder2\_backup\2026-10-17_patch_4058\server\v2\…`.
 - Запуск — как 16.10: `start.bat` одноразовой задачей планировщика `/RU Administrator /IT` в интерактивную сессию 2 (`AsdaStart_p74`,
   после запуска удалена). Поднялись все 12 процессов; 15601 (GameServer) и 15651 (Indun) слушают.
   `[OK] P74_HpSectorSync`, «применено 58, пропущено 2, ошибок 0», строк MISMATCH/[!!] — 0; P73 мост подключён, P53 журнал подключён.
@@ -157,7 +157,7 @@ PatchLog: строки установки обеих площадок и стр�
 - `tools/deploy_p74.py --apply` (журнал `tools/run_p74v2_20261017/deploy.log`): обе `AsdaPatch.dll` `5fe6dddc` → `093e16e2` (md5 сверен после
   копирования). Бэкапы DLL (`5fe6dddc…`, 825 344 б) и `ConfigSet\patches.ini` (203 736 б, md5 `370885dc…`) со сверкой размера и md5: рядом
   `*.bak_20261017_p74v2`; на сервере `v2\_backup\2026-10-17_patch_4058_v2\{GameServer,Indun_GameServer}\…`; локально
-  `@@ASTORY_DEV_ROOT@@\_backup\2026-10-17_patch_4058_v2\server\v2\…` (исходники до правки — там же, `port\…`).
+  `D:\game\Newfolder2\_backup\2026-10-17_patch_4058_v2\server\v2\…` (исходники до правки — там же, `port\…`).
 - Запуск — как в ред. 1: `start.bat` одноразовой задачей `/RU Administrator /IT` (`AsdaStart_p74v2`, после запуска удалена). Поднялись все
   процессы стойки; 15601 (GameServer PID 11080) и 15651 (Indun PID 12364) слушают.
   «тихой копией (тип 0, навык -1)», прореживание 0 мс; `[OK] P74_HpSectorSync`, «применено 58, пропущено 2, ошибок 0»; MISMATCH/[!!] — 0.

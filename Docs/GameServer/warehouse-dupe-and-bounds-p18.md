@@ -3,8 +3,8 @@
 **Дата:** 2026-08-27
 **Статус:** ✅ реализовано в `AsdaPatch.dll`, собрано, статически проверено — 🟡 **ждёт подмены DLL на живом** (владельцем, вручную)
 **Процесс:** `GameServer`
-**Полный путь образа:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
-**Файл, который реально меняется:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
+**Полный путь образа:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
+**Файл, который реально меняется:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
 **Тип:** патч в DLL (правки применяются В ПАМЯТИ; `GameServer.exe` на диске НЕ трогается)
 **Исходник:** `AstoryServer\Patches\AsdaPatch\src\patches\p18_warehouse_dupe_and_bounds.cpp`
 **Реестр:** `AstoryServer\Patches\AsdaPatch\src\patches\Registry.cpp`, секция ini `[P18_WarehouseDupeAndBounds]`
@@ -16,12 +16,12 @@
 
 1. Каждый дефект перечитан заново в `RE\ida\server_work\GameServer.c` — отчёту на слово не верили.
 2. Каждый подтверждённый дефект перечитан **в дизассемблере ЖИВОГО образа**
-   `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
+   `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
    (локальная копия только для чтения; MD5 живого на 2026-08-27 — `E7B4AC38E8328AAA847BBD9BF261BB01`,
    1 740 800 б, в таблице импорта уже есть `AsdaPatch.dll`).
 3. Все **14 патч-площадок** побайтово совпали в трёх образах:
    живой ↔ наш эталон декомпила (`68BA5176…`) ↔ довсяческий сток
-   `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\AsdaStory\GameServer\GameServer.exe_before_mine_patch.exe`
+   `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\AsdaStory\GameServer\GameServer.exe_before_mine_patch.exe`
    (2024-12-15). Расхождений — **0**.
    ★ Побочный вывод: живой образ отличается от нашего эталона всего в **218 байтах**
    (заголовок PE + вставленный дескриптор импорта `AsdaPatch.dll` + площадки прежних
@@ -248,8 +248,8 @@ FixMoveSilentReject=1      ; D15 — шесть немых `return 0` -> шта�
 ## 6. Сборка и статическая проверка (сервер не запускался)
 
 ```
-@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\build.bat        ->  out\AsdaPatch.dll
-@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\tools\verify_dll.py
+D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\build.bat        ->  out\AsdaPatch.dll
+D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\tools\verify_dll.py
 ```
 * Сборка: **успешно** (`p18_warehouse_dupe_and_bounds.cpp` скомпилирован, линковка без ошибок).
 * `verify_dll.py` расширен разделом P18 (2 трамплина по сигнатуре + трамплин D4 по паре
@@ -276,7 +276,7 @@ FixMoveSilentReject=1      ; D15 — шесть немых `return 0` -> шта�
 * **Локально (сделано):** `AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll.prev_20260827` — копия
   предыдущей сборки, снятая до пересборки с P18.
 * **На живом (сделать владельцу ДО подмены):** скопировать текущий
-  `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
+  `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
   в `AsdaPatch.dll.bak_pre_p18_20260827` (MD5 должен быть `44AB0602…`).
 * `GameServer.exe` бэкапить не нужно — он не изменяется.
 * `ConfigSet\patches.ini` DLL правит бережно (только дописывает недостающее), но копию

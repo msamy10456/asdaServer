@@ -4,7 +4,7 @@
 |---|---|
 | **Дата** | 2026-08-05 |
 | **Статус** | ✅ собран и статически проверен; **ждёт подмены DLL на живом** |
-| **Процесс** | `GameServer` (`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer`) |
+| **Процесс** | `GameServer` (`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer`) |
 | **Тип** | патч в НАШЕЙ DLL (`AsdaPatch.dll`, патч **P13**), `.text` exe не трогается |
 | **Флаг** | `ConfigSet\patches.ini` → `[P13_ChatWideChannels6560] Enabled=1` |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p13_chat_wide_channels_6560.cpp` |
@@ -229,9 +229,9 @@ copy /Y AsdaPatch.dll AsdaPatch.dll.bak_pre_p13_20260805
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
 copy /Y AsdaPatch.dll AsdaPatch.dll.bak_pre_p13_20260805
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
 
 cd ..
 start.bat

@@ -30,8 +30,8 @@ MANIFEST = os.path.join(DATA, "manifest.json")
 TAG = "20261029_pet31"
 PET_REL = "PetData_Info\\PetInfo_Table.txt"
 AUX = ("ItemTable_Info\\item_table.txt", "ItemTable_Info\\SowelCombine.txt", "PetData_Info\\PetIncubateRate_Table.txt")
-CLIENT_CSV = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\ItemDB\pettable.csv"
-CLIENT_EN = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Text\L10N\en\DT_Loc_pettable_en.csv"
+CLIENT_CSV = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\ItemDB\pettable.csv"
+CLIENT_EN = r"D:\game\Newfolder2\AstoryClient\RawAssets\Text\L10N\en\DT_Loc_pettable_en.csv"
 PET_ID = 31
 EGG = 76338                                               # «Snow Lion Egg»: item_table ток.9 = 31, ток.17 = 109
 ITEM_FIRST = 20551                                        # первый код item_table (sub_532A90)

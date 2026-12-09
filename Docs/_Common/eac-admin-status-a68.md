@@ -4,7 +4,7 @@
 |---|---|
 | **Дата** | 22.11.2026 |
 | **Статус** | ✅ выложено 22.11.2026 14:15 (рестарт службы при 0 игроков в игре), проверка `--check` — всё сошлось |
-| **Процесс** | служба `AsdaEacServer` — `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\EacServer\AsdaEacServer.exe` (+ `EacServer.ini`, `secrets\admin_status.key`); копия секрета у службы панели — `@@ASTORY_SERVER_ROOT@@\AdminCenter\secrets\eac_status.key` |
+| **Процесс** | служба `AsdaEacServer` — `D:\ASDA\Working_ASDA\v2\EacServer\AsdaEacServer.exe` (+ `EacServer.ini`, `secrets\admin_status.key`); копия секрета у службы панели — `D:\ASDA\AdminCenter\secrets\eac_status.key` |
 | **Тип** | доп. процесс: новая сборка exe + ключи ini + файл секрета |
 | **Исходники** | `AstoryServer/EacServer/src/AdminStatus.{h,cpp}` (точка), `src/Core.cpp` (история событий учётки, снимок), `src/Config.{h,cpp}` (`[AdminStatus]`), `src/Main.cpp` (запуск), стенд `stand/stand_status.cpp` |
 | **Выкладка** | `AstoryServer/EacServer/tools/deploy_eac_a68.py` (сухой прогон по умолчанию; `--apply`, `--check`, `--rollback`); закреплённая сборка `tools/a68_data/AsdaEacServer_a68_a6903cd7.exe` (+ `.pdb`) |
@@ -42,11 +42,11 @@
 - Вывод: рестарт службы не выкидывает игроков и ложных KICK не даёт; но вида объявления «рестарт EAC» у `announce_restart.py` нет
   (только restart / stop стойки) — выкладчик рестартует **только при 0 соединений** на 15001 / 15601 / 15621 / 15651.
 - Выкладка 22.11 14:15:10: соединений игроков 0, игровых сессий P73 0; мосты трёх GameServer переподключились в 14:15:11
-  (PatchLog `[P73] … HELLO v2`), `/status` лаунчера (на сервере и `https://@@ASTORY_AUTH_HOST@@/status`) — online.
+  (PatchLog `[P73] … HELLO v2`), `/status` лаунчера (на сервере и `https://127.0.0.1/status`) — online.
 
 ## Бэкап и откат
-- Бэкап: `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\2026-11-22_a68_eac\{AsdaEacServer.exe, EacServer.ini}` (exe md5 `154d3d27…`, ini `b80789f0…`),
-  рядом с exe — `AsdaEacServer.exe.bak_20261122_a68`; локально `@@ASTORY_DEV_ROOT@@\_backup\2026-11-22_a68_eac\server\v2\EacServer\`.
+- Бэкап: `D:\ASDA\Working_ASDA\v2\_backup\2026-11-22_a68_eac\{AsdaEacServer.exe, EacServer.ini}` (exe md5 `154d3d27…`, ini `b80789f0…`),
+  рядом с exe — `AsdaEacServer.exe.bak_20261122_a68`; локально `D:\game\Newfolder2\_backup\2026-11-22_a68_eac\server\v2\EacServer\`.
 - Откат: `python deploy_eac_a68.py --rollback` (только при 0 игроков) — прежний exe из бэкапа, рестарт службы; секция `[AdminStatus]` и
   секрет остаются (прежний exe их не читает). Выключить точку без отката exe — `[AdminStatus] Enabled=0` и рестарт службы.
 - Рестарт: службы `AsdaEacServer` (не стойки).

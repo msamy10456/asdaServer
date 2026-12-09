@@ -18,7 +18,7 @@
 #      пропускается («уже выключено»), если не 0/1 — СТОП. Новый файл = старый с заменой ОДНОЙ строки (остальные строки сверяются
 #      побайтно после обратного декодирования).
 #   4. Бэкап patches.ini: рядом <файл>.bak_20261105_p105, на сервере v2\_backup\2026-11-05_p105\<папка>\ConfigSet\patches.ini,
-#      локально @@ASTORY_DEV_ROOT@@\_backup\2026-11-05_exp\server\v2\<папка>\ConfigSet\patches.ini; сверка md5; существующий не перезаписывается.
+#      локально D:\game\Newfolder2\_backup\2026-11-05_exp\server\v2\<папка>\ConfigSet\patches.ini; сверка md5; существующий не перезаписывается.
 #   5. Заливка по scp во временный patches.ini.p105_upload (md5), копия поверх, сверка md5.
 # Откат (--rollback; при остановленных процессах): обратная правка той же строки Enabled=0 → Enabled=1 (с теми же проверками и
 #   бэкапом <файл>.bak_20261105_p105r). ⚠ Откат ВОЗВРАЩАЕТ дефект (двойной учёт урона обычной атаки).
@@ -36,15 +36,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stack_layout   # единый состав стойки (канал 2: Ch2_*)
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+V2 = r"D:\ASDA\Working_ASDA\v2"
 SECTION = "N10_NormalAttackHateDamage"
 DLLS = {"4b03ad7d36e3a0fcd51c0dfff19391c6": "P104 (N01…N23, Config 14) — живая с 05.11 01:50"}   # DLL, под которыми ключ проверен
 SUFFIX = ".bak_20261105_p105"
 SUFFIX_RB = ".bak_20261105_p105r"
 SRV_BACKUP = V2 + r"\_backup\2026-11-05_p105"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-05_exp/server/v2"
-LOG = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/run_p105_20261105_deploy/deploy.log"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-05_exp/server/v2"
+LOG = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/run_p105_20261105_deploy/deploy.log"
 FOLDERS = stack_layout.NPC_FOLDERS
 
 PS_LIB = r"""
@@ -129,9 +129,9 @@ def rupload(data, remote):
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
     with open(tmp, "wb") as f:
         f.write(data)
-    dst = "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")
+    dst = "Administrator@127.0.0.1:" + remote.replace("\\", "/")
     try:
-        p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", tmp, dst],
+        p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", tmp, dst],
                            capture_output=True, timeout=300)
     finally:
         os.remove(tmp)   # ревизия 05.11: не оставлять временный файл при исключении scp

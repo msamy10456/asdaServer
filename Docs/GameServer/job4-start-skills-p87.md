@@ -9,7 +9,7 @@
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p87_job4_start_skills.cpp`; регистрация `Patches.h` / `Registry.cpp` (после P85), секция `Config.cpp`, тексты видов `AcJournal.cpp` |
 | **Проверки** | `tools/verify_p87.py` (статика, 61 [OK] / 0), `tools/stand_p87/` (настоящий `sub_481CE0` на образе, 3 образа × on/off/mismatch — 0 ошибок); регресс `tools/run_p87_20261026/`: 383 прогона, [OK] 20 061, rc≠0 только базовые (как на v54 P85 r2) |
 | **Выкладка** | `tools/deploy_p87.py` (SSH; по умолчанию сухой прогон) — только координатор: `python restart_stack.py --deploy deploy_p87.py --expect P87_Job4StartSkills` |
-| **Бэкап** | исходники и доки до правки — `@@ASTORY_DEV_ROOT@@\_backup\2026-10-26_job4\` (прежняя DLL v54 P85 r2 `54071b33` — там же, `AstoryServer\Patches\AsdaPatch\out\`) |
+| **Бэкап** | исходники и доки до правки — `D:\game\Newfolder2\_backup\2026-10-26_job4\` (прежняя DLL v54 P85 r2 `54071b33` — там же, `AstoryServer\Patches\AsdaPatch\out\`) |
 
 ## 1. Дефект оригинала
 4-я профессия на сервере — **подкласс**, а не смена класса:

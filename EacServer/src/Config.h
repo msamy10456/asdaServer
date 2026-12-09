@@ -105,7 +105,7 @@ namespace Eac
 
         // [AsdaId] — HTTP 127.0.0.1:8444 (§2)
         int  idPort = 8444;
-        std::string issuer = "https://@@ASTORY_AUTH_HOST@@";
+        std::string issuer = "https://127.0.0.1";
         std::string audience = "astory-eac";
         int  accessTtlSec = 3600;             // exp = iat + 3600
         int  refreshTtlSec = 12 * 3600;       // E1-10: refresh живёт 12 ч с ПОСЛЕДНЕГО использования (продлевается на /refresh) …

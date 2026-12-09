@@ -439,7 +439,7 @@ namespace Stand
     {
         SOCKET s = Connect(port, 5000);
         if (s == INVALID_SOCKET) return 0;
-        std::string req = "POST " + path + " HTTP/1.1\r\nHost: @@ASTORY_AUTH_HOST@@\r\nContent-Type: application/json\r\nX-Forwarded-For: " + xff +
+        std::string req = "POST " + path + " HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nX-Forwarded-For: " + xff +
                           "\r\nContent-Length: " + std::to_string(body.size()) + "\r\nConnection: close\r\n\r\n" + body;
         SendAll(s, req.data(), req.size());
         std::string raw; uint8_t b[4096];

@@ -4,7 +4,7 @@
 **Статус:** ✅ реализовано в `AsdaPatch.dll`, собрано, статически проверено.
 ⚠️ **ВНИМАНИЕ (2026-08-29): DLL на живом сервере ОКАЗАЛАСЬ ПОДМЕНЕНА — это НЕ было согласовано.**
 Файлы `GameServer\AsdaPatch.dll` и `Indun_GameServer\AsdaPatch.dll` на
-`\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA2` сейчас побайтово равны нашей сборке
+`\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA2` сейчас побайтово равны нашей сборке
 (MD5 `9F674B8B25A8B38F84FDA3675ABDBA6F`, 197 120 б, 29.08.2026 9:18:25).
 Механизм не установлен: в `build.bat` шага копирования НЕТ, скрипта развёртывания и подходящей
 запланированной задачи не найдено. Прежняя живая версия (174 592 б, 18.08.2026 9:16) **копии не
@@ -14,8 +14,8 @@
 GameServer не затронут — изменение вступит в силу только при следующем рестарте.
 ★ Дальнейших записей на живой сервер не делалось; решение — за владельцем.
 **Процесс:** `GameServer`
-**Полный путь образа:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
-**Файл, который реально меняется:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
+**Полный путь образа:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe`
+**Файл, который реально меняется:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll`
 **Тип:** патч в DLL (правки применяются В ПАМЯТИ; `GameServer.exe` на диске НЕ трогается)
 **Исходник:** `AstoryServer\Patches\AsdaPatch\src\patches\p20_party_invite_validation.cpp`
 **Реестр:** `AstoryServer\Patches\AsdaPatch\src\patches\Registry.cpp`, секция ini `[P20_PartyInviteValidation]`
@@ -28,7 +28,7 @@ GameServer не затронут — изменение вступит в сил
 
 1. Каждый дефект перечитан в `RE\ida\server_work\GameServer.c`.
 2. **Полный побайтовый диф** нашего образа (MD5 `68BA5176 2209007B 8AB47260 C92480D0`) и
-   ЖИВОГО `\\@@ASTORY_SERVER_HOSTNAME@@\...\GameServer\GameServer.exe`
+   ЖИВОГО `\\DESKTOP-JR1PC97\...\GameServer\GameServer.exe`
    (MD5 `E7B4AC38 E8328AAA 847BBD9B F261BB01`, 1 740 800 б): расхождений **218 байт в 52 участках**
    — те же самые, что зафиксировал P19. **В зоне отряда `0x44F450…0x450700` расхождений НОЛЬ.**
    ⇒ всё, что сказано ниже, относится к живому серверу, а не только к нашей копии.

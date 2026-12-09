@@ -52,7 +52,7 @@ import os
 import struct
 import sys
 
-from srv_paths import ROOT as SRV_ROOT   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\@@ASTORY_SERVER_HOSTNAME@@ только ASDA_USE_SMB=1
+from srv_paths import ROOT as SRV_ROOT   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\DESKTOP-JR1PC97 только ASDA_USE_SMB=1
 DEF_SRC = (SRV_ROOT + "/v2/DBManager/DBManager.exe")
 DEF_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "..", "out", "DBManager.exe.dllhost.exe")

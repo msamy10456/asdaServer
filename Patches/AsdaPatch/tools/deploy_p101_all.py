@@ -37,7 +37,7 @@ def enable_ini():
     sys.path.insert(0, HERE)
     from deploy_p90 import rread, rupload, rmd5, rdel   # общие функции SSH (без побочных эффектов)
     import stack_layout
-    v2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+    v2 = r"D:\ASDA\Working_ASDA\v2"
     for d in stack_layout.GS_FOLDERS:
         path = v2 + "\\" + d + r"\ConfigSet\patches.ini"
         raw = rread(path)

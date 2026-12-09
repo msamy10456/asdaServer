@@ -24,7 +24,7 @@
 python ac_daily_report.py                              # вчера, шара по умолчанию, отчёт в Reports\anticheat\daily
 python ac_daily_report.py --date 2026-10-11            # конкретный день
 python ac_daily_report.py --date 2026-10-12 --days 81  # окно в 81 день, заканчивающееся 12.10 (архив логов)
-python ac_daily_report.py --root "//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2" --out D:\tmp\ac
+python ac_daily_report.py --root "//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2" --out D:\tmp\ac
 python ac_daily_report.py --no-db                      # без SELECT-отчётов
 python ac_daily_report.py --thr m5_burst_n=3 --thr m1_z=4   # поменять порог на один прогон
 python ac_daily_report.py --owner-regex "(?i)(sitx|rimy)"   # свой список «ников владельца»
@@ -33,7 +33,7 @@ python -I ac_daily_report.py --selftest                # самопроверк�
 
 Аргументы: `--date YYYY-MM-DD` (последний день окна, по умолчанию вчера), `--days N` (длина окна, по умолчанию 1),
 `--root` (папка `v2`; в Python-пути к шаре **прямые слэши**), `--out` (папка отчёта), `--otp-archive` (архив старых
-`OTP_Report`, по умолчанию `@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-12_otp_report_archive`), `--servers`, `--npc-servers`,
+`OTP_Report`, по умолчанию `D:/game/Newfolder2/_backup/2026-10-12_otp_report_archive`), `--servers`, `--npc-servers`,
 `--owner-regex`, `--no-db`, `--thr KEY=VAL`, `--selftest`.
 
 Выход в `--out`: `ac_report_<дата>.md` (для окна больше суток - `ac_report_<с>_<по>.md`) и CSV: `ac_<тег>_<метрика>.csv`
@@ -103,7 +103,7 @@ python -I ac_daily_report.py --selftest                # самопроверк�
 
 ### Хранилище доказательств
 - Корень - `evidence_root` в `ac_case_config.json` (по умолчанию `D:/AsdaCases`, локально у владельца), переопределяется переменной
-  `ASDA_CASES_DIR` или ключом `--store`. **Шара стойки запрещена** (журналы там без контроля доступа); внутри `@@ASTORY_DEV_ROOT_FWD@@`
+  `ASDA_CASES_DIR` или ключом `--store`. **Шара стойки запрещена** (журналы там без контроля доступа); внутри `D:/game/Newfolder2`
   (Perforce) - предупреждение. Хранить не меньше `retention_days` (180) дней после закрытия.
 - Папка дела `AC-NNNN/`: `files/` (копии и выдержки), `exports/` (выгрузки событий), `reports/` (отчёты отката), `manifest.json`
   (копия реестра), `case.md` (по `show --md`). Реестр с sha256 - в `joylog1.san.evidence`; строки событий `ac.*` - полным снимком
@@ -115,7 +115,7 @@ python -I ac_daily_report.py --selftest                # самопроверк�
 python ac_case.py --by <кто> open --user <логин> [--char <ник>] --title "суть" [--hypothesis "..."] [--training]
 python ac_case.py attach AC-0001 --event move_combat:7158 --event packet_validator:151      # события журнала ac.*
 python ac_case.py attach AC-0001 --events-auto 2026-10-12T20:30:00 2026-10-12T20:50:00      # все события окна по учётке/персонажам
-python ac_case.py attach AC-0001 --file "//@@ASTORY_SERVER_HOSTNAME@@/.../SpeedHack_20261012.txt" --source "NpcServer SpeedHack" --excerpt "GM_sitxovski"
+python ac_case.py attach AC-0001 --file "//DESKTOP-JR1PC97/.../SpeedHack_20261012.txt" --source "NpcServer SpeedHack" --excerpt "GM_sitxovski"
 python ac_case.py export AC-0001 [--format json,csv]        # выгрузка событий дела в exports/ + sha256 в реестр
 python ac_case.py ladder [--check]                          # лестница; --check - сверка сроков с patches.ini стойки (P48/P69)
 python ac_case.py decide AC-0001 --step 3 [--hours 1] --text "на основании чего" [--reason-en "latin"] --yes

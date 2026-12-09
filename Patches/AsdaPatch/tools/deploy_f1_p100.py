@@ -25,10 +25,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PORT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
 SQL_F1 = os.path.join(PORT, "Reports", "item_dedup", "stage2", "sql_f1")
 SQL_P100 = os.path.join(PORT, "AstoryServer", "SQL", "p100_charge_stack")
-KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
+KEY = r"C:\Users\Salah\.ssh\astory_server"
+HOST = "Administrator@127.0.0.1"
 SSH = ["ssh", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", HOST]
-REMOTE = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2/_backup/f1_p100_sql_20261102"
+REMOTE = "D:/ASDA/Working_ASDA/v2/_backup/f1_p100_sql_20261102"
 # чужие выкладки этого же рестарта, которые ложатся ДО F1 (имя скрипта в этой папке, манифест «база → новый»):
 #   deploy_premium_boxes.py — коробка 79935 «Зелье повышения уровня» (сессия levelup_potion, 02.11): item_table, SowelCombine,
 #   PackageItem_Table ×3 GS и premium_item_map.json (ключ 558 → 79935). F1 собран ПОВЕРХ её новых файлов.

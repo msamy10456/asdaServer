@@ -2,7 +2,7 @@
 
 * **Процесс / путь:** GameServer, Indun_GameServer, Ch2_GameServer — `ItemTable_Info\` (таблицы магазинов)
 * **Тип:** данные, выкладчик `deploy_changeset.py` через restart_stack
-* **Бэкап:** `.bak_<метка>` рядом, `v2\_backup\<метка>`, `@@ASTORY_DEV_ROOT@@\_backup\<дата>_cs26`
+* **Бэкап:** `.bak_<метка>` рядом, `v2\_backup\<метка>`, `D:\game\Newfolder2\_backup\<дата>_cs26`
 * **Откат:** `python asda_admin.py changeset server-rollback 26 --confirm-restart`
 * **Рестарт:** да (GS читает таблицы при старте)
 

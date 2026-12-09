@@ -36,8 +36,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "data_board_quest")                                              # папка данных волны
-CLIENT_BIN = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude\Data\NPC\Raid_quest_data.BIN"   # эталон чисел (Interlude)
-CLIENT_NPC = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude\Data\NPC\Raid_npc_data.BIN"     # доски NPC 9/10 (RQN)
+CLIENT_BIN = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude\Data\NPC\Raid_quest_data.BIN"   # эталон чисел (Interlude)
+CLIENT_NPC = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude\Data\NPC\Raid_npc_data.BIN"     # доски NPC 9/10 (RQN)
 CLIENT_MD5 = "1aae82df4140dfee78682f14d4037f28"                                            # md5 эталонной Raid_quest_data.BIN
 BASE_GS = os.path.join(OUT, "base", "LimitationQuest_GS_da2846ef.txt")                    # снимок живой GS-таблицы (до правки)
 P91B = os.path.join(HERE, "data_p91b")                                                     # локальные копии живых Monster.ai

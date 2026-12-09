@@ -27,7 +27,7 @@ NEWDIR = os.path.join(STAGE, "srv_out")
 WAVE = "20261101b"
 LOCAL_BACKUP = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "RE", "dumps", "server_item_dedup", "live_backup_" + WAVE))
 SUFFIX = ".bak_itemdedup_" + WAVE
-SRV_BACKUP = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\itemdedup_" + WAVE
+SRV_BACKUP = r"D:\ASDA\Working_ASDA\v2\_backup\itemdedup_" + WAVE
 
 
 def manifest():

@@ -4,7 +4,7 @@
 |---|---|
 | **Дата** | 2026-10-12 |
 | **Статус** | ✅ собран, проверен статически (`verify_ac0.py`, `verify_dll.py` — «ВСЁ СОШЛОСЬ») и стендом логики (`stand_ac0` — 41/41 на живых GameServer и Indun); **DLL выложена на dev 12.10 при остановленной стойке, действует с ближайшего старта** |
-| **Процесс** | `GameServer` + `Indun_GameServer` (`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2`), бинарь один (`e7b4ac38…`) |
+| **Процесс** | `GameServer` + `Indun_GameServer` (`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2`), бинарь один (`e7b4ac38…`) |
 | **Тип** | патч в нашей DLL (`AsdaPatch.dll` v33, MD5 `2c8ab8b62d4415018528517fa500b939`, 416 768 б); `GameServer.exe` не меняется |
 | **Флаги** | `ConfigSet\patches.ini` → `[P47_IdentityOperatorGate]`: `Enabled`, `OperatorGmFlag`, `CountAsHackPacket` (★ ac0r: умолч. **0**), `RefusalLogIntervalSec` (★ ac0r, 60), `TargetJumpRetailOnly`, `TargetJumpCountdownWindow`, `CountdownSlackSec`, `Match20000`, `SendPeerIp`, `RuntimeLog` (секция допишется сама при старте) |
 | **★ ac0r (12.10)** | AsdaPatch **v34** MD5 `d8cc87fd3ad53e0e4650092eaec2aaf4` (419 328 б): отказ гейта A — тихий сброс без Hack Packet, строка журнала не чаще раза в минуту на сессию — §5 |
@@ -46,7 +46,7 @@
 - Любая часть: соответствующий ключ = 0 в `[P47_IdentityOperatorGate]` (или `Enabled=0` целиком), рестарт.
 - Вся DLL: `GameServer\AsdaPatch.dll.bak_20261012_ac0` и `Indun_GameServer\AsdaPatch.dll.bak_20261012_ac0` (v32 `b74bd693…`) на место
   `AsdaPatch.dll`; прежняя DLL сама понизит `Version` до 32, секции P47–P49 останутся и будут проигнорированы.
-- Копии: `@@ASTORY_DEV_ROOT@@\_backup\2026-10-12_ac0\server\v2\…`.
+- Копии: `D:\game\Newfolder2\_backup\2026-10-12_ac0\server\v2\…`.
 
 ## 4. Проверка
 `python AstoryServer/Patches/AsdaPatch/tools/verify_ac0.py` (площадки, соседи, стабы, unicorn), стенд `AstoryServer/Patches/AsdaPatch/tools/stand_ac0`

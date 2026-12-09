@@ -2,7 +2,7 @@
 
 - **Дата:** 12.10.2026
 - **Статус:** ✅ **ВЫЛОЖЕНО** 12.10.2026 12:45 (exe `51db86b2…`), первый старт 12:53 — 4 патча Applied, Mismatch 0; 13:10 DLL `a5ac8328…` (L01–L05), 13:31 старт — 5 Applied; 13:45 DLL **`96bc93a7…`** (исправлен слот UserIndex в L04b), рестарт за владельцем
-- **Процесс:** LoginManager — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
+- **Процесс:** LoginManager — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
 - **Тип:** инъекция импорта (заголовок PE + блок в нулевом хвосте `.rdata`); код `.text` не тронут
 - **Назначение:** четвёртая DLL семейства (AsdaPatch — GameServer, AddonNPC — NpcServer, DBPatch — DBManager).
   Реестр: L01 (маска пароля/MAC в OTP_Report), L03 (апостроф → отказ), L02 (маска EXEC в OLEDB_LOG),

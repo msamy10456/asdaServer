@@ -4,7 +4,7 @@
 >
 > Этот док писался сравнением живого сервера с `RE/ida/server_work/GameServer.exe`,
 > который был принят за «сток». **Он НЕ сток.** Настоящий оригинал —
-> `\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\AsdaStory\GameServer\GameServer.exe_before_mine_patch.exe`
+> `\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\AsdaStory\GameServer\GameServer.exe_before_mine_patch.exe`
 > (MD5 `4e20f0ad0b13a54454405eed31ffe447`, 15.12.2024). Три-сторонний диф показал:
 >
 > **1. `RE/ida/server_work/GameServer.exe` (MD5 `68ba5176…`) = СТОК + патч «расширение карт»**

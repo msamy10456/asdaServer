@@ -116,7 +116,7 @@ def main():
         return 0
     P.DATA = DATA
     P.TAG = TAG
-    P.DPB.LOCAL_BACKUP_ROOT = "@@ASTORY_DEV_ROOT_FWD@@/_backup"
+    P.DPB.LOCAL_BACKUP_ROOT = "D:/game/Newfolder2/_backup"
     return P.deploy()
 
 

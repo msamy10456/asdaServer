@@ -54,7 +54,7 @@ def main():
     p100_calls = [int(x, 16) for x in re.findall(r"\(0x([0-9A-Fa-f]{6}),", calls_blk)]
     sites, consts = sites_from_source()
     print("== 1. площадки и соседи P102 из исходника: %d" % len(sites))
-    img = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img"
+    img = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img"
     images = [("сток GameServer", os.path.join(img, "gs_stock.exe"))] + \
              [("живой " + d, os.path.join(SRV, "v2", d, "GameServer.exe")) for d in stack_layout.GS_FOLDERS]
     md = Cs(CS_ARCH_X86, CS_MODE_32)

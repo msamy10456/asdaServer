@@ -3,7 +3,7 @@
 - **Дата:** бинарь `DBManager.exe` от 15.12.2024 (патч внесён до попадания в стойку; обнаружен дифом 2026-08-03).
 - **Статус:** ✅ ДЕЙСТВУЕТ (рабочий `DBManager.exe` пропатчен).
 - **Процесс:** DBManager.
-- **Файл:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` (MD5 `B8F3A5EC59B96DE59A78213A73C95138`, 536576 б). Запуск из `start.bat` (`cd DBManager & start DBManager.exe`).
+- **Файл:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` (MD5 `B8F3A5EC59B96DE59A78213A73C95138`, 536576 б). Запуск из `start.bat` (`cd DBManager & start DBManager.exe`).
 - **Тип:** бинарный патч — detour (trampoline) через code-cave (ImageBase 0x400000).
 - **Бэкап (оригинал):** `DBManager\DBManager-Original.exe` (MD5 `4CEC9B6130C4CE6B8ADD39E8EC9FE574`, 536576 б) — чистый. Диф ровно 2 рана, 18 байт.
 

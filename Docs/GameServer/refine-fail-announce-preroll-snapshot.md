@@ -6,7 +6,7 @@
 | **Статус** | ✅ **РЕАЛИЗОВАНО**, DLL собрана и статически проверена, **ждёт подмены DLL на живом** |
 | **Новая DLL** | `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll`, MD5 `1c1774f31489054d559345d507435a26`, 169 984 б |
 | **Предыдущая DLL (откат)** | MD5 `64b11b69e7e536b0ea3c3e5d35b24ce0`, 168 448 б |
-| **Процесс** | `GameServer` (`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer`) |
+| **Процесс** | `GameServer` (`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer`) |
 | **Тип** | доработка существующего патча **P11** в нашей `AsdaPatch.dll`; `.text` exe не трогается |
 | **Флаг** | `ConfigSet\patches.ini` → `[P11_ServerAnnounceSources]` (существующая секция) |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p11_announce_sources.cpp` |
@@ -290,22 +290,22 @@ jmp   dword ptr [...]  -> GameServer 0x004FFFCC
 
 ```powershell
 # 0. остановить стойку
-\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\stop_servers.bat
+\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\stop_servers.bat
 
 # 1. бэкап действующей DLL (MD5 64b11b69…) — это точка отката
-Copy-Item "\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll" `
-          "\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll.bak_prerefine_20260806"
+Copy-Item "\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll" `
+          "\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll.bak_prerefine_20260806"
 
 # 2. новая DLL (MD5 1c1774f31489054d559345d507435a26, 169 984 б)
-Copy-Item "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll" `
-          "\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll" -Force
+Copy-Item "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll" `
+          "\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll" -Force
 
 # 3. таблица кодов анонсов (её на живом НЕТ — без неё молчат подбор/гача/премиум-гача)
-Copy-Item "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\announce_codes.txt" `
-          "\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\ConfigSet\announce_codes.txt"
+Copy-Item "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\announce_codes.txt" `
+          "\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\ConfigSet\announce_codes.txt"
 
 # 4. поднять стойку
-\\@@ASTORY_SERVER_HOSTNAME@@\H(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\start.bat
+\\DESKTOP-JR1PC97\H(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\start.bat
 ```
 
 **Флаги менять не нужно** — действующие значения уже верные:

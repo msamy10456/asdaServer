@@ -19,7 +19,7 @@
 #   3. AsdaPatch.dll каждой папки = PREV_DLL (или уже WANT — папка пропускается); UPSameUser — стоковый (md5 PROC_MD5) или уже
 #      charpos. Иначе — СТОП, код 8, ничего не тронуто.
 #   4. Бэкапы: DLL и patches.ini — рядом <файл>.bak_20261026_p94, в v2\_backup\2026-10-26_p94\… и локально
-#      @@ASTORY_DEV_ROOT@@\_backup\2026-10-26_charpos\server\v2\…; текст UPSameUser — в v2\_backup\2026-10-26_p94\sql\ и локально (md5).
+#      D:\game\Newfolder2\_backup\2026-10-26_charpos\server\v2\…; текст UPSameUser — в v2\_backup\2026-10-26_p94\sql\ и локально (md5).
 #   5. Заливка DLL (scp во временный файл, md5, копия поверх, сверка); SQL fix (sqlcmd -b), проверка: метка charpos_20261026 в
 #      UPSameUser, процедура UP_AsdaCharPosReset и таблица CharPosResetLog есть.
 #   UP_AsdaCharPosReset; журнал остаётся), затем DLL из <файл>.bak_20261026_p94.
@@ -40,20 +40,20 @@ import stack_layout   # ★ 26.10.2026: единый состав стойки (
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH (без побочных эффектов)
 from deploy_p91 import decode_log
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT_DLL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT_DLL = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
 WANT_DLL = "f9cdf46117a36c442c31b86f65dbc6a5"                    # AsdaPatch v54 (P01…P92) + P94
 PREV_DLL = {"7152709682e4afc52e74d3aad0b5b138": "AsdaPatch v54 P01…P92 (живая на 26.10 23:00)"}
 GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"
 GS_FOLDERS = stack_layout.GS_FOLDERS
-SQL_DIR = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/SQL"
+SQL_DIR = "D:/game/Newfolder2/AstoryServer/SQL"
 SQL_FIX = SQL_DIR + "/charpos_fix_20261026.sql"
 SQL_ROLLBACK = SQL_DIR + "/charpos_rollback_20261026.sql"
 PROC_MD5 = "53B4CE9EA304757B697743ABFBD57EC2"                     # HASHBYTES('MD5', OBJECT_DEFINITION) стоковой dbo.UPSameUser
 MARK = "charpos_20261026"
 SUFFIX = ".bak_20261026_p94"
 SRV_BACKUP = V2 + r"\_backup\2026-10-26_p94"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-26_charpos/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-26_charpos/server/v2"
 LOG = os.path.join(HERE, "run_p94_20261026_deploy", "deploy.log")
 BUSY = stack_layout.expand_list([r"GameServer\GameServer.exe", r"Indun_GameServer\GameServer.exe", r"GameServer\AsdaPatch.dll",
                                  r"Indun_GameServer\AsdaPatch.dll"]) + [r"DBManager\DBManager.exe"]
@@ -169,8 +169,8 @@ def run_sql_file(path, lines):
     """Применить .sql (GO-пакеты) через sqlcmd -b: файл заливается по scp в v2\\_backup\\2026-10-26_p94\\sql. → 0 успех."""
     remote = SRV_BACKUP + "\\sql\\" + os.path.basename(path)
     ps("New-Item -ItemType Directory -Force -Path %s | Out-Null" % q(SRV_BACKUP + "\\sql"))
-    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", path,
-                        "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")], capture_output=True, text=True, timeout=120)
+    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", path,
+                        "Administrator@127.0.0.1:" + remote.replace("\\", "/")], capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
         log(lines, "  SQL %s: ОШИБКА scp: %s" % (os.path.basename(path), r.stderr.strip()))
         return 5

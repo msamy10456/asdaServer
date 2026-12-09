@@ -33,7 +33,7 @@ BASE_MD5 = "36a450c4c880f1cd40813b6f5c38268a"       # live file 04.11.2026, same
 CRAB, OLD, NEW = 590, 15000, 7500
 RECS = list(range(173, 183))
 SRV_BACKUP = V2 + r"\_backup\2026-11-04_crabs"
-LOCAL_BACKUP = r"@@ASTORY_DEV_ROOT@@\_backup\2026-11-04_crabs"
+LOCAL_BACKUP = r"D:\game\Newfolder2\_backup\2026-11-04_crabs"
 
 
 def patched(data):

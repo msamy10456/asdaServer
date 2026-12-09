@@ -2,7 +2,7 @@
 
 - **Дата:** 12.10.2026
 - **Статус:** ✅ L04a+L04b выложены 12.10 12:45 (первый старт 12:53: Applied, Mismatch 0); ✅ **L04c (соулмейт, режим 2) сделан и выложен 12.10 13:10** в `LoginPatch.dll` `a5ac8328…` — рестарт за владельцем
-- **Процесс:** LoginManager — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
+- **Процесс:** LoginManager — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
 - **Тип:** байт-правка (L04a) + код-врезка (L04b) в памяти через `LoginPatch.dll`
 - **Загрузчик:** [loginpatch-dll-loader.md](loginpatch-dll-loader.md)
 

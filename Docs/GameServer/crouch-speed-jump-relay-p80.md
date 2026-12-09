@@ -9,7 +9,7 @@
 | **Протокол** | НЕ меняется: статус хода 4006 @+3 (стоковое поле, сток принимает 2/4/6/8) и стоковые 4007/4024/4025/6071 |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p80_crouch_speed_jump_relay.cpp`; реестр `src/patches/Registry.cpp`, ключи `src/Config.cpp`, `kVersion` `src/Config.h`, `P80_Stats` `src/patches/Patches.h` |
 | **Проверки** | `tools/verify_p80.py` (3 образа + DLL — ВСЁ OK); `tools/stand_p80/` — 3 образа × 5 режимов (`on`, `nocrouch`, `norelay`, `off`, `mismatch`) на НАСТОЯЩИХ RecalcMoveSpeed, CharMove и CharEMotionSync, 34/0 (mismatch 5/0); регресс `tools/run_checks.py` — `tools/run_p80_20261024_r3/summary.txt`: 294 прогона, [OK] 16 140; verify_p80 78/0, stand_p80 15/15; rc≠0 только базовые (stand_map ×6 — P29/P30 «Failed», как на v50/v51, P80 Applied, пересечений байт 0; *_old_expect_fail ×2; verify_n18 по таймауту при «ВСЁ СОШЛОСЬ») |
-| **Бэкап** | локально `@@ASTORY_DEV_ROOT@@\_backup\2026-10-24_crouch\AstoryServer\` (исходники AsdaPatch до правки, `out\` v51, `run_checks.py`, `verify_dll.py`, `INDEX.md`); DLL и ini бэкапит `deploy_p80.py` (рядом `.bak_20261024_p80` + `v2\_backup\2026-10-24_crouch` + локально `_backup\2026-10-24_crouch\server\v2`) |
+| **Бэкап** | локально `D:\game\Newfolder2\_backup\2026-10-24_crouch\AstoryServer\` (исходники AsdaPatch до правки, `out\` v51, `run_checks.py`, `verify_dll.py`, `INDEX.md`); DLL и ini бэкапит `deploy_p80.py` (рядом `.bak_20261024_p80` + `v2\_backup\2026-10-24_crouch` + локально `_backup\2026-10-24_crouch\server\v2`) |
 | **Рестарт** | нужен (GameServer + Indun_GameServer) |
 
 ## 1. Зачем

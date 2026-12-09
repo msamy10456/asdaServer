@@ -8,7 +8,7 @@
 #   Серверы НЕ запускаются: стенды отображают образ exe в свой процесс как данные и зовут фрагменты (принятая практика).
 #   Образы NpcServer/DBManager берутся из зеркала стойки (srv_paths.ROOT) и копируются во временную папку.
 #
-# ★ 22.10.2026 (слово владельца «если шара недоступна — ssh»): \@@ASTORY_SERVER_HOSTNAME@@ НЕ используется. Все файлы стойки, которые читают
+# ★ 22.10.2026 (слово владельца «если шара недоступна — ssh»): \DESKTOP-JR1PC97 НЕ используется. Все файлы стойки, которые читают
 #   задания (образы GS/NPC/DBM/LM, таблицы), — из локального зеркала tools/_srv_mirror/ (корень — srv_paths.py). В начале
 #   прогона run_checks сам зовёт srv_mirror.update(): по SSH (только чтение, FileStream с FileShare.ReadWrite, предел времени
 #   на шаг, md5) докачивает изменившееся, неизменное берёт из кэша. SSH недоступен — прогон на прежнем зеркале (предупреждение);
@@ -32,17 +32,17 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-T = r"@@ASTORY_DEV_ROOT@@\AstoryServer\Patches"
+T = r"D:\game\Newfolder2\AstoryServer\Patches"
 # ★ P73 (w73, 2026-10-16): папка AsdaPatch — та, где лежит этот файл (копия w73 гоняет СВОЮ DLL и свои стенды); ASDA_AP — явная.
 AP = os.environ.get("ASDA_AP") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from srv_paths import ROOT as SHARE, USE_SMB   # ★ 22.10.2026: корень стойки — зеркало по SSH (srv_mirror.py); шара только ASDA_USE_SMB=1
 import srv_mirror
-IMG = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img"
+IMG = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img"
 GS = {"stock": os.path.join(IMG, "gs_stock.exe"), "live": os.path.join(IMG, "gs_live.exe"), "indun": os.path.join(IMG, "gs_indun.exe")}
 NPC_SRC = {"stock": SHARE + "/AsdaStory/NpcServer/NpcServer.exe", "live": SHARE + "/v2/NpcServer/NpcServer.exe",
            "indun": SHARE + "/v2/Indun_NpcServer/NpcServer.exe"}
 DBM_SRC = SHARE + "/v2/DBManager/DBManager.exe"
-# ★ P77 (22.10.2026): копирование образов NpcServer/DBManager с шары \\@@ASTORY_SERVER_HOSTNAME@@ повисло (>19 мин, SMB-чтение файлов работающих процессов —
+# ★ P77 (22.10.2026): копирование образов NpcServer/DBManager с шары \\DESKTOP-JR1PC97 повисло (>19 мин, SMB-чтение файлов работающих процессов —
 #   грабля 22.10). ASDA_SRV_IMG_DIR — локальная папка с npc_stock.exe / npc_live.exe / npc_indun.exe / dbm_live.exe (снятыми по SSH,
 #   FileStream с FileShare.ReadWrite); без ключа — прежнее чтение с шары.
 _SRV_IMG = os.environ.get("ASDA_SRV_IMG_DIR")
@@ -76,7 +76,7 @@ def md5(p):
 def add(group, name, cmd, cwd, key=None, timeout=900):
     """Добавить задание. key — замок (None = без побочных эффектов, полностью параллельно)."""
     # ★ P77 (22.10.2026): ASDA_SKIP_JOBS — имена заданий через запятую, которые не ставить (например, verify, читающие образы
-    #   только с шары \\@@ASTORY_SERVER_HOSTNAME@@, пока SMB висит). Пропуск печатается и попадает в сводку как «ПРОПУЩЕНО».
+    #   только с шары \\DESKTOP-JR1PC97, пока SMB висит). Пропуск печатается и попадает в сводку как «ПРОПУЩЕНО».
     if name in [s.strip() for s in os.environ.get("ASDA_SKIP_JOBS", "").split(",") if s.strip()]:
         SKIPPED.append("%s/%s" % (group, name))
         return
@@ -338,7 +338,7 @@ def main():
         # ★ P87 (стартовые навыки 4-й профессии по подклассу, 26.10.2026): НАСТОЯЩИЙ sub_481CE0 (switch по подклассу, гейт очков,
         #   LABEL_99) + вход прямо на LABEL_99; таблица строк ChangeJobAddSkillTable стойки (сток — из Donors) — 3 образа × 3 режима
         if os.path.exists(E("p87")):
-            tabs = {"stock": r"@@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\SkillTable_Info\ChangeJobAddSkillTable.txt",
+            tabs = {"stock": r"D:\game\Newfolder2\Donors\GameServer_stock\SkillTable_Info\ChangeJobAddSkillTable.txt",
                     "live": SHARE + "/v2/GameServer/SkillTable_Info/ChangeJobAddSkillTable.txt",
                     "indun": SHARE + "/v2/Indun_GameServer/SkillTable_Info/ChangeJobAddSkillTable.txt"}
             for img, path in GS.items():

@@ -2,7 +2,7 @@
 
 - **Дата:** 2026-08-03
 - **Статус:** ✅ ДЕЙСТВУЕТ (питание и Defender — сразу; приоритеты — со следующего `start.bat`)
-- **Машина:** `@@ASTORY_SERVER_HOSTNAME@@` (@@ASTORY_SERVER_LAN_IP@@) — Windows Server 2019 Standard, Intel Xeon E5-2623 v3 @3.00 ГГц, **1 сокет / 4 ядра / 8 логических**, папка стойки `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2` (= `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2`)
+- **Машина:** `DESKTOP-JR1PC97` (127.0.0.1) — Windows Server 2019 Standard, Intel Xeon E5-2623 v3 @3.00 ГГц, **1 сокет / 4 ядра / 8 логических**, папка стойки `D:\ASDA\Working_ASDA\v2` (= `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2`)
 - **Тип:** настройки ОС + правка `start.bat`
 - **Отчёт-основание:** `Reports/npcserver_ai_patch_options.md` → «Дешёвые варианты» → (А) А1/А2/А3
 
@@ -40,7 +40,7 @@ powercfg /setactive SCHEME_CURRENT
 
 Задан **персистентно**, правкой запускающего скрипта — а не разовым `Set-Process`, который слетает при каждом рестарте.
 
-Файл `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\start.bat`, строки 57-71 — во все 4 запуска добавлены заголовок окна и ключ `/high` (= `HIGH_PRIORITY_CLASS`):
+Файл `D:\ASDA\Working_ASDA\v2\start.bat`, строки 57-71 — во все 4 запуска добавлены заголовок окна и ключ `/high` (= `HIGH_PRIORITY_CLASS`):
 
 ```bat
 БЫЛО                            СТАЛО
@@ -54,7 +54,7 @@ start GameServer.exe       →    start "Indun_GameServer" /high GameServer.exe
 - **Affinity вручную НЕ прибивалась**: 4 ядра, планировщик Windows распределит 21 преимущественно спящий поток лучше любой ручной маски; жёсткая маска только сузила бы выбор.
 - Прочие процессы (DBManager, ChannelManager, LoginManager, node-сервера) оставлены Normal — они не в горячем пути кадра AI.
 
-**Бэкап:** `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\start.bat.preboost_20260803` (MD5 оригинала `0D2EB9DB998E05CF820C1329A0D5C2F4`).
+**Бэкап:** `D:\ASDA\Working_ASDA\v2\start.bat.preboost_20260803` (MD5 оригинала `0D2EB9DB998E05CF820C1329A0D5C2F4`).
 **Откат А2:** вернуть бэкап поверх `start.bat`. **Вступает в силу со следующего запуска стойки.**
 
 ## А3 — исключения Microsoft Defender
@@ -67,27 +67,27 @@ start GameServer.exe       →    start "Indun_GameServer" /high GameServer.exe
 
 | Тип | Значение |
 |---|---|
-| `ExclusionPath` | `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2` |
+| `ExclusionPath` | `D:\ASDA\Working_ASDA\v2` |
 | `ExclusionProcess` | `NpcServer.exe`, `GameServer.exe`, `ChannelManager.exe`, `DBManager.exe`, `LoginManager.exe` |
 
 ```powershell
-Add-MpPreference -ExclusionPath '@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2'
+Add-MpPreference -ExclusionPath 'D:\ASDA\Working_ASDA\v2'
 Add-MpPreference -ExclusionProcess NpcServer.exe,GameServer.exe,ChannelManager.exe,DBManager.exe,LoginManager.exe
 ```
 
 **Откат А3:**
 ```powershell
-Remove-MpPreference -ExclusionPath '@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2'
+Remove-MpPreference -ExclusionPath 'D:\ASDA\Working_ASDA\v2'
 Remove-MpPreference -ExclusionProcess NpcServer.exe,GameServer.exe,ChannelManager.exe,DBManager.exe,LoginManager.exe
 ```
 **Рестарт не нужен.**
 
 ## Как это применялось (канал доступа)
 
-Рабочая станция и сервер — **разные машины**. WinRM и DCOM на `@@ASTORY_SERVER_HOSTNAME@@` закрыты (`Отказано в доступе`), но доступны SMB-шары (в т.ч. `admin$`/`c$`) и удалённый планировщик задач. Настройки ОС применены разовой задачей `ASDA_OsBoost` (запуск от SYSTEM, `/rl HIGHEST`), **задача после выполнения удалена**. Скрипт и его протокол с замерами «до/после» остались на сервере:
+Рабочая станция и сервер — **разные машины**. WinRM и DCOM на `DESKTOP-JR1PC97` закрыты (`Отказано в доступе`), но доступны SMB-шары (в т.ч. `admin$`/`c$`) и удалённый планировщик задач. Настройки ОС применены разовой задачей `ASDA_OsBoost` (запуск от SYSTEM, `/rl HIGHEST`), **задача после выполнения удалена**. Скрипт и его протокол с замерами «до/после» остались на сервере:
 
-- `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_dbg\boost_os_20260803.ps1`
-- `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_dbg\boost_os_20260803.log`
+- `D:\ASDA\Working_ASDA\v2\_dbg\boost_os_20260803.ps1`
+- `D:\ASDA\Working_ASDA\v2\_dbg\boost_os_20260803.log`
 
 ## Риски
 

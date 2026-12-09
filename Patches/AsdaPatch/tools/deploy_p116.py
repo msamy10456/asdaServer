@@ -30,16 +30,16 @@ import deploy_premium_boxes as DPB                    # бэкап/заливк�
 
 DATA = os.path.join(HERE, "p116_data")                # снимок, выход, манифест, diff этой правки
 TAG = "20261108_p116"                                 # суффикс бэкапов стойки .bak_<tag>
-CLIENT_BIN = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\Character\Honor_price_table.bin"   # витрина клиента (= эталон)
+CLIENT_BIN = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\Character\Honor_price_table.bin"   # витрина клиента (= эталон)
 CLIENT_BIN_MD5 = "47f8a3f01d8386ecdb1b4d0bb327e88d"   # = Donors/AsdaChroniclesInterlude/Data/Honor_price_table.bin
 HP_REL = "ItemTable_Info\\HonorPrice_Table.txt"       # витрина магазина чести на сервере
 IT_REL = "ItemTable_Info\\item_table.txt"           # ★ имя врёт: коды 20551…max (`sub_532A90`), загрузчик GameServer.c:68170
 FT_REL = "ItemTable_Info\\Function_Table.txt"       # ★ имя врёт: снаряжение 1…N (`sub_532B10`), загрузчик GameServer.c:70407
 EXPECT_BASE_MD5 = "d16c1abe"                          # префикс md5 стокового HonorPrice_Table (все три GameServer на 08.11)
 EXPECT_ROWS = 140                                     # строк в витрине клиента
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"        # ключ SSH
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"             # стойка
-SRV_ROOT = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2"                  # корень стойки
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"        # ключ SSH
+SSH_HOST = "Administrator@127.0.0.1"             # стойка
+SRV_ROOT = "D:/ASDA/Working_ASDA/v2"                  # корень стойки
 # Колонки 1:1 с загрузчиком: +0 StorePos, +4 код, +8 флаг(i16), +10/+11 типы цен, +12/+16 коды цен, +20/+24 значения цен,
 #   +28 категория, +29 «только победившей армии», +30 город (−1 любой).
 COLS = ["StorePos", "ItemCode", "Flag8", "PriceType0", "PriceType1", "PriceCode0", "PriceCode1",
@@ -195,7 +195,7 @@ def main():
         build()
         return 0
     DPB.MANIFEST = os.path.join(DATA, "manifest.json")
-    DPB.LOCAL_BACKUP_ROOT = "@@ASTORY_DEV_ROOT_FWD@@/_backup"
+    DPB.LOCAL_BACKUP_ROOT = "D:/game/Newfolder2/_backup"
     return DPB.main()
 
 

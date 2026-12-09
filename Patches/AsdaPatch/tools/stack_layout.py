@@ -104,7 +104,7 @@ CRITICAL_FILES = [
   + [d + "\\" + f for d, files in CHANNEL_FILES.items() for f in files
      if not f.endswith("\\") and "counter" not in f and not f.endswith(".log") and "EventLog" not in f and not f.endswith(".npc")]
 
-# ★ 26.10.2026 (канал 2: порт 15621 был закрыт): брандмауэр Windows на @@ASTORY_SERVER_HOSTNAME@@ пускает процессы стойки по ПРАВИЛАМ НА ПУТЬ EXE
+# ★ 26.10.2026 (канал 2: порт 15621 был закрыт): брандмауэр Windows на DESKTOP-JR1PC97 пускает процессы стойки по ПРАВИЛАМ НА ПУТЬ EXE
 #   (входящие Allow, профиль Private — сеть «Ethernet» на сервере Private; TCP и UDP; порт Any). У поля и Indun правила
 #   создала сама Windows («TCP/UDP Query User{…}<путь>» — по запросу при первом старте), у Ch2_* их добавил координатор
 #   26.10 (имена «Ch2_GameServer TCP/UDP» и т. д.). НОВАЯ КОПИЯ ПАПКИ = НОВЫЕ ПРАВИЛА: без них процесс копии недоступен ни

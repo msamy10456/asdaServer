@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
-# ★ УСТАРЕЛО (22.10.2026): работает через сетевую папку \\@@ASTORY_SERVER_HOSTNAME@@, которая висит. Выкладка — только по SSH по образцу
+# ★ УСТАРЕЛО (22.10.2026): работает через сетевую папку \\DESKTOP-JR1PC97, которая висит. Выкладка — только по SSH по образцу
 #   deploy_p77.py (restart_stack.py --deploy ...). Без ASDA_USE_SMB=1 скрипт сразу отказывается (код 3), не висит.
 # deploy_p29r2.py — ВЫКЛАДКА / ОТКАТ AsdaPatch v49 «P29 ред. 2 — аудит потолков уровня» (21.10.2026) на dev-стойку.
 #   Производная deploy_p76.py (тот же порядок и те же проверки). AsdaPatch v49 = живая v48 bd092e2f (P76) + P29 ред. 2:
@@ -14,7 +14,7 @@
 #   2. Проверяет, что процессы не держат файлы (GameServer.exe и AsdaPatch.dll открываются на запись). Занят — код 2.
 #   3. На стойке DLL ≠ ожидаемой v48 (PREV) в ЛЮБОЙ из папок — СТОП, код 8: ничего не затирается (сначала проверка обеих).
 #   4. Бэкап каждой заменяемой DLL и patches.ini (DLL поднимет Version 48→49, ключи не добавляет): рядом <файл>.bak_20261021_p29r2,
-#      на сервере v2\_backup\2026-10-21_p29r2\<папка>\..., локально @@ASTORY_DEV_ROOT@@\_backup\2026-10-21_p29r2\server\v2\<папка>\...;
+#      на сервере v2\_backup\2026-10-21_p29r2\<папка>\..., локально D:\game\Newfolder2\_backup\2026-10-21_p29r2\server\v2\<папка>\...;
 #      сверка размера и md5; существующий бэкап не перезаписывается.
 #   5. Копирует DLL в GameServer и Indun_GameServer, сверяет md5 выложенной.
 # Откат (--rollback; тоже при остановленных процессах): только поверх v49 (обе папки проверяются до записи);
@@ -26,16 +26,16 @@ import shutil
 import sys
 import time
 
-from srv_paths import ROOT as SRV_ROOT, require_smb   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\@@ASTORY_SERVER_HOSTNAME@@ только ASDA_USE_SMB=1
+from srv_paths import ROOT as SRV_ROOT, require_smb   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\DESKTOP-JR1PC97 только ASDA_USE_SMB=1
 require_smb(__file__)   # ★ 22.10.2026: устарело — только ASDA_USE_SMB=1
 SRV = SRV_ROOT + "/v2"
-BUILT = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
+BUILT = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
 WANT = "bb20de130f3de09ffdd067d7c6667757"                       # v49 (P29 ред. 2)
 PREV = "bd092e2f2c1ba142e305133a8ed673cd"                       # живая v48 (P76) — ожидаемая на стойке
 SUFFIX = ".bak_20261021_p29r2"
 SRV_BACKUP = SRV + "/_backup/2026-10-21_p29r2"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-21_p29r2/server/v2"
-LOG = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/run_p29r2_20261021/deploy.log"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-21_p29r2/server/v2"
+LOG = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/run_p29r2_20261021/deploy.log"
 FOLDERS = ["GameServer", "Indun_GameServer"]
 
 

@@ -55,7 +55,7 @@
 | `0x0058267C` | `68 80A86000` | `push 0x60A880` — база в том же конструкторе |
 
 Байты «до» сверены 2026-09-12 в **четырёх** образах — настоящий сток
-`@@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\GameServer.exe_before_mine_patch.exe` (MD5 `4E20F0AD…`), живой
+`D:\game\Newfolder2\Donors\GameServer_stock\GameServer.exe_before_mine_patch.exe` (MD5 `4E20F0AD…`), живой
 `v2\GameServer\GameServer.exe`, живой `v2\Indun_GameServer\GameServer.exe` и база IDA
 `RE\ida\server_work\GameServer.exe` — **совпали везде**.
 
@@ -182,7 +182,7 @@ cap = min(MaxMaps, 30, строк_в_MapInfo.txt);  если cap <= 23 — па�
 2. В **обеих** папках (`v2\GameServer\`, `v2\Indun_GameServer\`) переименовать текущую
    `AsdaPatch.dll` → **`AsdaPatch.dll.bak_pre_p30_20260912`** (это обязательный бэкап; текущая
    MD5 `2e9001ba…`, 285 184 б) и положить новую из
-   `@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll` (MD5 `725ddd4c…`, 294 912 б).
+   `D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll` (MD5 `725ddd4c…`, 294 912 б).
    `GameServer.exe` и `patches.ini` **не трогать** — секцию `[P30_MapSlots]` DLL допишет сама.
 3. Запустить процессы.
 

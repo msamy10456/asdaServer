@@ -7,7 +7,7 @@
 | **Тип** | DLL, своих площадок нет: зовут гейт P47 (`0x42AB4F`), отчёты P55 и P61, трамплины P61 |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p69_integrity_autoblock.cpp`; общие точки — `Patches.h` (P48 ↔ P69, P69) |
 | **Отчёт** | `Reports/anticheat/wave_AUTOBAN_20261014.md` |
-| **Бэкап** | `@@ASTORY_DEV_ROOT@@\_backup\2026-10-14_autoban\` (исходники, DLL, определения схемы `ac` в `sql\`) |
+| **Бэкап** | `D:\game\Newfolder2\_backup\2026-10-14_autoban\` (исходники, DLL, определения схемы `ac` в `sql\`) |
 
 ## 1. Что считается
 «Поддельный или битый пакет» — кадр, которого честный клиент прислать не может.

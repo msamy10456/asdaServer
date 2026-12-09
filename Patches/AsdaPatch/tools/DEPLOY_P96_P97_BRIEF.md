@@ -55,8 +55,8 @@ restart_stack.py сам: объявление бота в Discord (#test-info, 3
 
 1. **Предупредить владельца в чате** заранее (что, зачем, когда) — перед ЛЮБЫМ перезапуском.
 2. Объявление ботом в #test-info обязательно (restart_stack делает).
-3. SSH: `Administrator@@@ASTORY_SERVER_VPN_IP@@`, ключ `@@ASTORY_SSH_KEY_NAME@@`, правка только в `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2`.
-4. Шару `\\@@ASTORY_SERVER_HOSTNAME@@` **НЕ трогать**.
+3. SSH: `Administrator@127.0.0.1`, ключ `astory_server`, правка только в `D:\ASDA\Working_ASDA\v2`.
+4. Шару `\\DESKTOP-JR1PC97` **НЕ трогать**.
 5. Два полевых канала — deploy/скрипты **только через stack_layout.py** (Ch2_* = копия поля).
 
 ## Регрессия (30.10.2026)
@@ -101,5 +101,5 @@ restart_stack.py сам: объявление бота в Discord (#test-info, 3
 
 ## Бэкапы
 
-Локальный бэкап модифицированных файлов: `@@ASTORY_DEV_ROOT@@\_backup\2026-10-30_p96_p97\`.
+Локальный бэкап модифицированных файлов: `D:\game\Newfolder2\_backup\2026-10-30_p96_p97\`.
 Серверные бэкапы создаст deploy_p96_p97.py при `--apply`.

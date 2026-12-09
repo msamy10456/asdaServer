@@ -22,9 +22,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import stack_layout as L   # noqa: E402
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
-       "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
+       "Administrator@127.0.0.1"]
+V2 = r"D:\ASDA\Working_ASDA\v2"
 # Файлы, которые копия не берёт с поля (как при создании копии 26.10): дампы, бэкапы, старые копии exe.
 SKIP_NAME = ["*.dmp", "*.bak*", "*.pre*", "*.running*", "*.new_*", "*.exe11122", "*.exe222", "*.exe_copy", "Copy*", "ErrTrace.txt",
              "*.p9*_upload", "*.p8*_upload"]

@@ -318,6 +318,7 @@ namespace
 extern "C" void __stdcall P73_OnLogon(int kind, int userNum, BYTE* user, int userIndex)
 {
     P127_OnLogon(kind, userNum, user, userIndex);   // ★ P127: общая точка входа (только таблица слота под листовым замком)
+    P130_OnLogon(kind, userNum, user, userIndex);   // ★ P130: PK System state load
     (void)kind; (void)user;
     if (!g_enabled || userNum < 0 || userNum >= kSlots || userIndex < 0) { return; }
     const LONG gen0 = g_slotGen[userNum];        // ★ §8.6 R3-06: поколение соединения слота до сбора LOGIN (вне замков)
@@ -365,6 +366,7 @@ extern "C" void __stdcall P73_OnConnFlag(int slot, int flag)
 {
     P127_OnConnFlag(slot, flag);   // ★ P127: общая точка разрыва (нить IOCP под замком Ciocp — только таблица слота, листовой замок)
     P128_OnConnFlag(slot, flag);   // ★ P128 (А5.10): сброс таблицы значков слота (без замков и вызовов наружу)
+    P130_OnConnFlag(slot, flag);   // ★ P130: PK System slot reset
     (void)flag;   // и 0 (разрыв), и 1 (новое соединение на слоте) закрывают прежнюю сессию слота
     if (!g_enabled || slot < 0 || slot >= kSlots) { return; }
     PendKick stale = {};
@@ -499,6 +501,7 @@ extern "C" int __stdcall P73_OnCheckUser(void* mgr, int userNum, BYTE* user)
 {
     if (P73_KickCheck(mgr, userNum, user)) { return 1; }
     P128_OnUserTick(mgr, userNum, user);   // ★ P128 (А5.10): значок события Event.dat всем — только чтение зеркала и 6039/6041 своему игроку
+    P130_OnUserTick(mgr, userNum, user);   // ★ P130: PK System blue flag & decay tick
     return P127_OnUserTick(mgr, userNum, user);
 }
 

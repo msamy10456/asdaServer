@@ -12,7 +12,7 @@
   `Reports/trade/C2_selfstore_server.md` (D6). Итог: `Reports/trade/server_p44.md`.
 - **Бэкап DLL до правки:** `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll.pre_p44_20260929`
   (=собранная v27, md5 `9d1b2c0f5393ce35026cb6cbe1497b97`).
-- **Бэкап исходников/доков:** `@@ASTORY_DEV_ROOT@@\_backup\2026-09-29_trade_p44\`.
+- **Бэкап исходников/доков:** `D:\game\Newfolder2\_backup\2026-09-29_trade_p44\`.
 
 Все площадки сверены дизассемблером по ЖИВОМУ GameServer.exe и Indun_GameServer.exe
 (md5 `e7b4ac38…`, равны базе IDA). Отказ — ТЕМ ЖЕ штатным путём, что и любой невалидный

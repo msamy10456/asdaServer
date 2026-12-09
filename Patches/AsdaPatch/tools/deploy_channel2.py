@@ -11,11 +11,11 @@
 #   Indun_RelayServer\ini\ChannelInfo.ini         ChannelIndex 1 → 3
 #   Indun_NpcServer\ini\AIInfo.ini                Channel_Index 1 → 3
 #   LoginManager\GameServerIP\GameServerIP.ini    [SERVERGROUP_0_CHANNEL_TOTAL] COUNT 1 → 2
-#   LoginManager\GameServerIP\0_1_ServerIP.ini    23 × IP @@ASTORY_SERVER_LAN_IP@@ PORT 15621 (было — мусор 3241)
+#   LoginManager\GameServerIP\0_1_ServerIP.ini    23 × IP 127.0.0.1 PORT 15621 (было — мусор 3241)
 #   LoginManager\GameServerIP\CreateGameServerIP.ini  [SERVERGROUP_0] COUNT 1 → 2 + [Channel_Game0_1] 15621
 #   EacServer\EacServer.ini                       AllowedImageDirs + ..\Ch2_GameServer; служба AsdaEacServer — перезапуск
 #   start.bat                                     + запуск Ch2_RelayServer / Ch2_NpcServer / Ch2_GameServer
-# Бэкап всех этих файлов сделан ДО правок: v2\_backup\2026-10-26_channel2\… и @@ASTORY_DEV_ROOT@@\_backup\2026-10-26_channel2\server_v2\.
+# Бэкап всех этих файлов сделан ДО правок: v2\_backup\2026-10-26_channel2\… и D:\game\Newfolder2\_backup\2026-10-26_channel2\server_v2\.
 # Запуск (только координатор/сессия channel2, через рестарт с объявлением):
 #   python restart_stack.py --deploy deploy_channel2.py
 #   python deploy_channel2.py            — сухой прогон (что изменится)
@@ -47,7 +47,7 @@ def psf(script, timeout=300):
         out += " | " + err.strip()[-500:]
     return rc, out
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 BACKUP = V2 + r"\_backup\2026-10-26_channel2"
 LOG = os.path.join(HERE, "run_channel2_20261026", "deploy.log")
 SHARED = [r"start.bat", r"ChannelManager\ini\Server_Info.ini",
@@ -96,14 +96,14 @@ $t0 = Get-Txt 'LoginManager\GameServerIP\0_0_ServerIP.ini'; $t1 = Get-Txt 'Login
 $new1 = [regex]::Replace($t0, '(PORT\s*=\s*)15601', '${1}15621')
 if ($t1 -eq $new1) { Write-Output "SKIP уже: 0_1_ServerIP.ini" }
 elseif (([regex]::Matches($t0, 'PORT\s*=\s*15601')).Count -ne 23) { Write-Output "FAIL 0_0_ServerIP.ini: не 23 записи 15601"; $script:fail++ }
-else { Set-Txt 'LoginManager\GameServerIP\0_1_ServerIP.ini' $new1; Write-Output "OK   0_1_ServerIP.ini : 23 x @@ASTORY_SERVER_LAN_IP@@:15621" }
+else { Set-Txt 'LoginManager\GameServerIP\0_1_ServerIP.ini' $new1; Write-Output "OK   0_1_ServerIP.ini : 23 x 127.0.0.1:15621" }
 $p = 'LoginManager\GameServerIP\CreateGameServerIP.ini'; $t = Get-Txt $p
 if ($t -match '\[Channel_Game0_1\]') { Write-Output "SKIP уже: $p" }
 else {
   $n1 = ([regex]::Matches($t, '(\[SERVERGROUP_0\]\s*\r?\nCOUNT\s*=\s*)1')).Count; $n2 = ([regex]::Matches($t, '(\[Channel_Game0_0\]\r\nIP="192\.168\.1\.164"\r\nPORT =15601\r\n)')).Count
   if ($n1 -ne 1 -or $n2 -ne 1) { Write-Output "FAIL $p : COUNT x$n1, Channel_Game0_0 x$n2"; $script:fail++ }
   else { $t = [regex]::Replace($t, '(\[SERVERGROUP_0\]\s*\r?\nCOUNT\s*=\s*)1', '${1}2')
-         $t = [regex]::Replace($t, '(\[Channel_Game0_0\]\r\nIP="192\.168\.1\.164"\r\nPORT =15601\r\n)', '${1}' + "`r`n[Channel_Game0_1]`r`nIP=`"@@ASTORY_SERVER_LAN_IP@@`"`r`nPORT =15621`r`n")
+         $t = [regex]::Replace($t, '(\[Channel_Game0_0\]\r\nIP="192\.168\.1\.164"\r\nPORT =15601\r\n)', '${1}' + "`r`n[Channel_Game0_1]`r`nIP=`"127.0.0.1`"`r`nPORT =15621`r`n")
          Set-Txt $p $t; Write-Output "OK   $p : COUNT 2 + Channel_Game0_1 15621" }
 }
 # EAC — мост P73 пускает GameServer.exe только из перечисленных каталогов

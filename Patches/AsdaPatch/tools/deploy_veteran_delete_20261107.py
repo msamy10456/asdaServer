@@ -9,9 +9,9 @@ import os
 import subprocess
 import sys
 
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"        # ключ SSH
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"             # стойка
-SQL_DIR = r"@@ASTORY_DEV_ROOT@@\AstoryServer\SQL"              # локальные файлы SQL
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"        # ключ SSH
+SSH_HOST = "Administrator@127.0.0.1"             # стойка
+SQL_DIR = r"D:\game\Newfolder2\AstoryServer\SQL"              # локальные файлы SQL
 REMOTE = "C:/Windows/Temp/"                           # временная папка стойки для файлов SQL
 BACKUP = "delete_veteran_reindeer_20261107_backup.sql"   # сохранение строк
 DELETE = "delete_veteran_reindeer_20261107.sql"          # удаление строк

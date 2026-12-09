@@ -27,8 +27,8 @@ sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath
 import stack_layout   # noqa: E402  ★ 26.10.2026: единый состав стойки (канал 2: Ch2_*) — Reports/channel2/REPORT.md §3.1
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_ROOT = "//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2"
-DEFAULT_OTP_ARCHIVE = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-12_otp_report_archive"
+DEFAULT_ROOT = "//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2"
+DEFAULT_OTP_ARCHIVE = "D:/game/Newfolder2/_backup/2026-10-12_otp_report_archive"
 DEFAULT_OUT = os.path.normpath(os.path.join(HERE, "..", "..", "Reports", "anticheat", "daily"))
 
 

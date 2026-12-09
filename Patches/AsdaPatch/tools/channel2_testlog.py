@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 @sitxovski (Discord)
 # channel2_testlog.py — разбор живого теста второго полевого канала (26.10.2026; PLAN Reports/channel2/PLAN.md §9).
-# ТОЛЬКО ЧТЕНИЕ сервера по SSH (без шары \\@@ASTORY_SERVER_HOSTNAME@@). Собирает в один отчёт всё, по чему видно, прошли ли вход в канал 2 и
+# ТОЛЬКО ЧТЕНИЕ сервера по SSH (без шары \\DESKTOP-JR1PC97). Собирает в один отчёт всё, по чему видно, прошли ли вход в канал 2 и
 # смена 1↔2 (6084 → 6016/6017 через ChannelManager → 6015 → вход 5058 на GS цели):
 #   1. БД: dbo.LogInfo учётки (входы/выходы по времени), Joy1 CharPos (Channel / CPoridx / UserNum / State) и Charinpos,
 #      SameUser по каналам; журнал P53 (joylog1.ac.*) — строки учётки и сводка по server_name (Ch2_GameServer = канал 2);
@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 import stack_layout as L          # noqa: E402
 from stack_parity import run_ps   # noqa: E402  (длинный PS-скрипт — файлом)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "Reports", "channel2"))
 
 # Признаки маршрута смены канала и входа в журналах стоковых серверов (строки из декомпилов RelayServer.c / ChannelManager.c /

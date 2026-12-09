@@ -15,10 +15,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SQL_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "Reports", "cash_gift", "sql"))
-KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"
-HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
+KEY = r"C:\Users\Salah\.ssh\astory_server"
+HOST = "Administrator@127.0.0.1"
 SSH = ["ssh", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", HOST]
-REMOTE = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2/_backup/cashgift_sql_20261101"
+REMOTE = "D:/ASDA/Working_ASDA/v2/_backup/cashgift_sql_20261101"
 
 
 def ps(cmd, timeout=600):

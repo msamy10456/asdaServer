@@ -3,10 +3,10 @@
 # data_levelcaps_20261022.py — правка данных по аудиту потолков уровня (решения владельца 22.10.2026):
 #   1) NpcData_Info\LimitationQuest.txt — у всех 55 ограниченных заданий максимальный уровень (столбец 6) 99 → 100 (= MaxLevel P29);
 #   2) BattleField_Info\BattleField_BaseInfo.txt — третье поле боя (строка id 2) диапазон 60–70 → 60–99 (последний столбец 70 → 99).
-# В обеих папках: GameServer и Indun_GameServer. Бэкап: рядом <файл>.bak_20261022_levelcaps + @@ASTORY_DEV_ROOT@@\_backup\2026-10-22_levelcaps_data\.
+# В обеих папках: GameServer и Indun_GameServer. Бэкап: рядом <файл>.bak_20261022_levelcaps + D:\game\Newfolder2\_backup\2026-10-22_levelcaps_data\.
 # Байты файла сохраняются (CRLF, табы, кодировка); меняются только указанные поля. Сухой прогон по умолчанию, --apply — запись,
 # --rollback — вернуть из .bak.
-# ★ 22.10.2026: сухой прогон читает локальное зеркало (srv_paths/srv_mirror.py); --apply/--rollback пишут на шару \\@@ASTORY_SERVER_HOSTNAME@@ —
+# ★ 22.10.2026: сухой прогон читает локальное зеркало (srv_paths/srv_mirror.py); --apply/--rollback пишут на шару \\DESKTOP-JR1PC97 —
 #   УСТАРЕЛО, только с ASDA_USE_SMB=1 (иначе отказ, код 3); правку данных на стойке делать по SSH по образцу deploy_p77.py.
 # Сервер читает таблицы при старте — нужен перезапуск GameServer и Indun.
 import hashlib
@@ -14,9 +14,9 @@ import os
 import shutil
 import sys
 
-from srv_paths import ROOT as SRV_ROOT   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\@@ASTORY_SERVER_HOSTNAME@@ только ASDA_USE_SMB=1
+from srv_paths import ROOT as SRV_ROOT   # ★ 22.10.2026: корень стойки — локальное зеркало по SSH (srv_mirror.py); шара \\DESKTOP-JR1PC97 только ASDA_USE_SMB=1
 V2 = SRV_ROOT + "/v2"
-LOCAL = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-22_levelcaps_data"
+LOCAL = "D:/game/Newfolder2/_backup/2026-10-22_levelcaps_data"
 SUFFIX = ".bak_20261022_levelcaps"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stack_layout   # noqa: E402  ★ 26.10.2026: единый состав стойки (канал 2)

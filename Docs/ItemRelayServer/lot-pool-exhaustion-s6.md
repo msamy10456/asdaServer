@@ -3,7 +3,7 @@
 **Дата:** 2026-08-27
 **Статус:** ⚠ **ОТКРЫТО. Патч НЕ делается — это дефект ДАННЫХ, лечится чисткой базы.** Диагноз доказан, лечение за владельцем
 **Процесс:** `ItemRelayServer` (в декомпиле GameServer и в логах — «TransAction Server»)
-**Полный путь образа:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\ItemRelayServer\ItemRelayServer.exe`
+**Полный путь образа:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\ItemRelayServer\ItemRelayServer.exe`
 **Тип:** дефект программы + дефект данных; правок в бинарь и конфиг **не вносилось**
 **Отчёт-первоисточник:** `Reports\npc_exchange_win_13000.md` §9.6, дефект S6
 **Декомпил (сделан 2026-08-27):** `RE\ida\server_work\ItemRelayServer.c` (657 функций, отказов декомпиляции 0), `RE\ida\server_work\ItemRelayServer.exe.i64`

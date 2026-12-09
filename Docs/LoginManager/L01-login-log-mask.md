@@ -2,7 +2,7 @@
 
 - **Дата:** 12.10.2026
 - **Статус:** ✅ выложено 12.10 12:45, первый старт 12:53 — Applied
-- **Процесс:** LoginManager — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
+- **Процесс:** LoginManager — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
 - **Тип:** код-врезка в памяти через `LoginPatch.dll` (замена одного `call`, 5 байт); exe на диске не меняется (кроме прежней инъекции импорта)
 - **Назначение:** безопасность — убрать из открытого журнала `OTP_Report` MD5 пароля и устранить переполнение чтения в поле MAC
 - **Загрузчик:** [loginpatch-dll-loader.md](loginpatch-dll-loader.md)

@@ -4,8 +4,8 @@
 * **Ред.:** 1 — итог волны (А6.13): все события волны по времени (ниже, «Хронология»), сводка «что стоит на сервере» после волны
 * **Статус:** ✅ волна закрыта. Шаги А6.1–А6.9, А6.11, А6.12 выложены; А6.10 не делался (см. таблицу); серверные изменения волны действуют (шлюз gp7, EacServer, P69 Mode=1,
   AsdaPatch v86 P129 Mode=1, бот Discord с `/report`). Отложенное — `Docs/Port/PORT_PENDING_ON_SYSTEMS.md` §«22.11.2026 — итог волны А6».
-* **Процесс / путь:** служба панели `@@ASTORY_SERVER_ROOT@@\AdminCenter` (задание планировщика Windows `AsdaAdminCenter`, https :17890); базы `AsdaAdmin`,
-  `AsdaStoryLogin` (схема adm), `JoyLog1` (права san / chat); стойка `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2` (GameServer ×3 — AsdaPatch, patches.ini;
+* **Процесс / путь:** служба панели `D:\ASDA\AdminCenter` (задание планировщика Windows `AsdaAdminCenter`, https :17890); базы `AsdaAdmin`,
+  `AsdaStoryLogin` (схема adm), `JoyLog1` (права san / chat); стойка `D:\ASDA\Working_ASDA\v2` (GameServer ×3 — AsdaPatch, patches.ini;
   `EacServer\AsdaEacServer.exe`; `gp7-server\server.js`); бот Discord — на ПК владельца (`AstoryAdminCenter/DiscordBot/oracle_bot.py`).
 * **Тип:** код службы + SQL своих баз (adminc_18…24) + серверные патчи и доп. процессы (шлюз gp7, EacServer, AsdaPatch v86) + 2 набора
   изменений `patch.set` (№25, №26).
@@ -34,12 +34,12 @@
 (№1–11 от 22.11, P69 Mode=1 с 22.11 13:00, P129 Mode=1 после правок панели по ревизии 71).
 
 ## Бэкап
-* Код ПК — по шагам: `@@ASTORY_DEV_ROOT@@\_backup\2026-11-21_a61*` … `2026-11-22_a612_panel\r71\`, итог — `@@ASTORY_DEV_ROOT@@\_backup\2026-11-22_a613\`.
-* Служба панели — `@@ASTORY_SERVER_ROOT@@\AdminCenter\_backup\<метка>` каждой выкладки (метки — в хронологии).
-* Стойка — `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\…` каждого серверного изменения (в хронологии), рядом с файлами — `.bak_<метка>`.
+* Код ПК — по шагам: `D:\game\Newfolder2\_backup\2026-11-21_a61*` … `2026-11-22_a612_panel\r71\`, итог — `D:\game\Newfolder2\_backup\2026-11-22_a613\`.
+* Служба панели — `D:\ASDA\AdminCenter\_backup\<метка>` каждой выкладки (метки — в хронологии).
+* Стойка — `D:\ASDA\Working_ASDA\v2\_backup\…` каждого серверного изменения (в хронологии), рядом с файлами — `.bak_<метка>`.
 
 ## Откат (пошагово, от последнего к первому)
-1. Панель — служба из `@@ASTORY_SERVER_ROOT@@\AdminCenter\_backup\<метка>` нужной точки (или повторная выкладка кода из бэкапа ПК). SQL своих баз — 
+1. Панель — служба из `D:\ASDA\AdminCenter\_backup\<метка>` нужной точки (или повторная выкладка кода из бэкапа ПК). SQL своих баз — 
 2. P129 Mode=1 → 0: `python asda_admin.py changeset server-rollback 26 --confirm-restart` (общий рестарт); P129 целиком —
    `deploy_p129.py --rollback` при остановленной стойке (DLL v85 `e0d08ba5` из бэкапа, схема chat — с копией строк).
 3. P69 Mode=1 → 0: `python asda_admin.py changeset server-rollback 25 --confirm-restart`.
@@ -82,7 +82,7 @@
 * **07:15 — ревизия 57** (панель): `_backup\20261122_071550`.
 * **08:16 — А6.8 «чтение» + А6.11 «имена»** (панель): `_backup\20261122_081652`, `adminc_20_names`. **08:52 — ревизия 58**: `_backup\20261122_085242`, права 66.
 * **13:00 — общий рестарт, набор №25 «P69 Mode=1»** (слово владельца): `patches.ini` ×3 `7e8e0595212b177c9e7a707834e2344e` → `5ca5bf30…`,
-  бэкапы `v2\<GS>\ConfigSet\patches.ini.bak_20261122_cs25`, `v2\_backup\20261122_cs25\`, локально `@@ASTORY_DEV_ROOT@@\_backup\2026-11-22_cs25\`;
+  бэкапы `v2\<GS>\ConfigSet\patches.ini.bak_20261122_cs25`, `v2\_backup\20261122_cs25\`, локально `D:\game\Newfolder2\_backup\2026-11-22_cs25\`;
   объявление Discord, 15 процессов, [OK] 96 ×3, ошибок 0. Откат — `changeset server-rollback 25 --confirm-restart`.
 * **14:15 — EacServer, точка статуса (А6.8)**: exe `154d3d27…` → `a6903cd7…`, бэкап `v2\_backup\2026-11-22_a68_eac\` (ini `b80789f0…`),
   рядом `AsdaEacServer.exe.bak_20261122_a68`; рестарт службы при 0 игроков, мосты трёх GS — 14:15:11.
@@ -106,7 +106,7 @@
 * **19:13 — EacServer, ревизия 70**: `7ccd404a` → **`9ac8d953`**, бэкап `v2\_backup\2026-11-22_a68_eac_r70` (exe 7ccd404a, ini beeab19e).
 * **19:24 — ревизия 71** (панель): `_backup\20261122_192419`, права 103 / 451 / 15 / 19.
 * **22:52 — общий рестарт, набор №26 «P129 Mode=1»** (слово владельца): `patches.ini` ×3 `d28f16ac85f3036e0489bbeee48b8a54` →
-  `591407f589329467fcdce91771080839`, бэкапы `.bak_20261122_cs26`, `v2\_backup\20261122_cs26\`, локально `@@ASTORY_DEV_ROOT@@\_backup\2026-11-22_cs26\`;
+  `591407f589329467fcdce91771080839`, бэкапы `.bak_20261122_cs26`, `v2\_backup\20261122_cs26\`, локально `D:\game\Newfolder2\_backup\2026-11-22_cs26\`;
   стойка поднята в 22:51, [OK] 97 ×3. Откат — `changeset server-rollback 26 --confirm-restart`.
 
 ### 23.11.2026
@@ -114,9 +114,9 @@
   отменён (rolled_back, на стойку и в порт не выкладывался), задание `adm.job` создано и отменено, лишний снимок золота `econ.snapshot` в
   `adm.EconDaily`. Игровые базы только читались.
 * **00:15 — выкладка панели (А6.13)**: `core/hostshell.py` `5a8cdec0…` → `bf6c87e8cd0ba92595494e4e4fda9c7d`; бэкап службы
-  `@@ASTORY_SERVER_ROOT@@\AdminCenter\_backup\20261123_001459`; PROBE_OK routes=98 ops=134; adminc_* переустановлены штатно (повторный запуск безопасен);
+  `D:\ASDA\AdminCenter\_backup\20261123_001459`; PROBE_OK routes=98 ops=134; adminc_* переустановлены штатно (повторный запуск безопасен);
   права asda_admin 103 / asda_ops 451 / asda_bridge 15 / asda_reports 19 совпали; служба 401. md5 700 файлов службы = ПК.
-  Откат — служба из `_backup\20261123_001459` или `core/hostshell.py` из `@@ASTORY_DEV_ROOT@@\_backup\2026-11-22_a613\AstoryAdminCenter\core\`.
+  Откат — служба из `_backup\20261123_001459` или `core/hostshell.py` из `D:\game\Newfolder2\_backup\2026-11-22_a613\AstoryAdminCenter\core\`.
 
 ## Ред. 1 — 22–23.11.2026, А6.13 «Итог волны А6» (отчёт `impl_a6_econ_20261121.md` §«Итог волны А6»)
 * **Самотесты.** Офлайн целиком — 2141 / 0. Живой: все 25 читающих блоков `--only` — 182 проверки, 1 FAIL (тест `live`: ждал предпросмотр
@@ -136,7 +136,7 @@
   `591407F5…` ×3, Version 86, P69 / P129 / P127 / P73 — Enabled=1 Mode=1 ×3; шлюз gp7 `1CBA5CC94BF0337A66FFB8A7FD66F969`, node с 22:51:35;
   стойка 15 процессов (старт 22:51); служба панели — задание Running; бот — процесс на ПК с 18:07, `/report` зарегистрирована на сервере
   Discord (4 параметра; чтение REST, ничего не публиковалось).
-* **Бэкап кода:** `@@ASTORY_DEV_ROOT@@\_backup\2026-11-22_a613\` (hostshell.py, selftest.py, selftest_bakdrop_a5.py, selftest_live_a5.py, план,
+* **Бэкап кода:** `D:\game\Newfolder2\_backup\2026-11-22_a613\` (hostshell.py, selftest.py, selftest_bakdrop_a5.py, selftest_live_a5.py, план,
   реестр отложенного, отчёт, changelog).
 * **Рестарт:** стойки — нет; служба панели — выкладкой.
 

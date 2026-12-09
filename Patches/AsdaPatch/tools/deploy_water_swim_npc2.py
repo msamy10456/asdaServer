@@ -6,7 +6,7 @@
 #   глубиной до 229 проходима в стоке — туда по спирали `sub_41AC10` вставали Клевуны 17/18, чьи точки спавна стоят в озере).
 #   Маска — `asda_water_swim.py` (`mob_close`); файлы — tools/data_water_swim/NpcServer_v2/Map/… Отчёт: Reports/water_swim/REPORT.md.
 #   ★ Выкладка: python restart_stack.py --deploy deploy_water_swim_npc2.py --expect P56_CombatLimits; после — --check-started.
-# Бэкап версии 1: <файл>.bak_20261028_swimnpc2 рядом, v2\_backup\2026-10-28_water_swim_npc2\…, @@ASTORY_DEV_ROOT@@\_backup\2026-10-28_water_swim\server_npc2\v2\…
+# Бэкап версии 1: <файл>.bak_20261028_swimnpc2 рядом, v2\_backup\2026-10-28_water_swim_npc2\…, D:\game\Newfolder2\_backup\2026-10-28_water_swim\server_npc2\v2\…
 # Откат (--rollback; стойка остановлена): к версии 1 из .bak_20261028_swimnpc2; полный откат к стоку — затем deploy_water_swim_npc.py --rollback.
 import os
 import sys
@@ -43,7 +43,7 @@ BUSY = stack_layout.expand_list(BUSY)
 # Свои пути бэкапа и журнала — подменяются в общем модуле до вызова backup_one/put.
 base.SUFFIX = ".bak_20261028_swimnpc2"
 base.SRV_BACKUP = V2 + r"\_backup\2026-10-28_water_swim_npc2"
-base.LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-28_water_swim/server_npc2/v2"
+base.LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-28_water_swim/server_npc2/v2"
 base.LOG = os.path.join(HERE, "run_water_swim_npc2_20261028_deploy", "deploy.log")
 log, flush = base.log, base.flush
 

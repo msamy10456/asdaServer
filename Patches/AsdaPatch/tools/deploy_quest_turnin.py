@@ -15,7 +15,7 @@
 #   клиента ничего не ломает (клиент не покажет новых ячеек и не отправит их слот), но и ничего не даёт.
 #   ★ python restart_stack.py --deploy deploy_quest_turnin.py ; после старта — python deploy_quest_turnin.py --check-started
 #     (md5 всех файлов, процессы, строка N22 в PatchLog каждой папки NpcServer).
-# Бэкап: <файл>.bak_20261031_turnin рядом, v2\_backup\2026-10-31_quest_turnin\…, @@ASTORY_DEV_ROOT@@\_backup\2026-10-31_bug-quest-follow\server\v2\…
+# Бэкап: <файл>.bak_20261031_turnin рядом, v2\_backup\2026-10-31_quest_turnin\…, D:\game\Newfolder2\_backup\2026-10-31_bug-quest-follow\server\v2\…
 #   (у нового QuestNpcTableExt.Bin бэкапа нет — его не было).
 # Откат (--rollback; стойка остановлена): файлы из .bak_20261031_turnin; QuestNpcTableExt.Bin откладывается в
 #   QuestNpcTableExt.Bin.removed_20261031_turnin (не удаляется); без него N22 не ставится («N22 не установлен» в PatchLog).
@@ -48,7 +48,7 @@ REMOVED = ".removed_20261031_turnin"
 
 base.SUFFIX = ".bak_20261031_turnin"
 base.SRV_BACKUP = V2 + r"\_backup\2026-10-31_quest_turnin"
-base.LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-31_bug-quest-follow/server/v2"
+base.LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-31_bug-quest-follow/server/v2"
 base.LOG = os.path.join(HERE, "run_quest_turnin_20261031_deploy", "deploy.log")
 log, flush = base.log, base.flush
 

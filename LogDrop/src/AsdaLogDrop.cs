@@ -33,8 +33,8 @@ namespace AsdaLogDrop
     sealed class Config
     {
         public int Port = 8446;                                                 // порт на 127.0.0.1
-        public string Root = @"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\LogDrop";                // корень хранилища
-        public string LogDir = @"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\LogDrop\service\logs"; // журналы службы
+        public string Root = @"D:\ASDA\Working_ASDA\v2\LogDrop";                // корень хранилища
+        public string LogDir = @"D:\ASDA\Working_ASDA\v2\LogDrop\service\logs"; // журналы службы
         public string ServiceDirName = "service";                               // папка службы в корне (не считается в квоте)
         public HashSet<string> KeyIds = new HashSet<string>(StringComparer.Ordinal); // допустимые keyId (только из LogDrop.ini KeyIds; пусто = отказ запуска)
         public long QuotaBytes = 5L * 1024 * 1024 * 1024;                       // общий объём хранилища

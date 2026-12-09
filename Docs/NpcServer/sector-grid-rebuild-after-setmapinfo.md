@@ -3,8 +3,8 @@
 - **Дата:** 2026-08-03
 - **Статус:** ✅ ПРИМЕНЁН (ожидает рестарта стойки)
 - **Процесс / файлы:**
-  - `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe`
-  - `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe`
+  - `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\NpcServer\NpcServer.exe`
+  - `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe`
 - **Тип:** бинарный патч (code-cave в `.text` + подмена одного `call`)
 - **Отчёт-основание:** `Reports/npcserver_serialization_profile.md` (спам `OnUserSearch() incorrect Sector->m_Index`)
 
@@ -227,14 +227,14 @@ GameServer здоров.)
 Одной командой (стойка должна быть остановлена):
 
 ```
-\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\_dbg\rollback_gridfix_20260803.bat
+\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\_dbg\rollback_gridfix_20260803.bat
 ```
 
 Скрипт возвращает оба `NpcServer.exe` из `*.prefix_neighbors_20260803` **и**
 переводит 5 конфигов обратно на сектор 64 (из `*.pre256fix_20260803`).
 
 Только вернуть сектор 64, оставив фикс сетки:
-`\\@@ASTORY_SERVER_HOSTNAME@@\…\v2\_dbg\sector64_keep_gridfix_20260803.bat`.
+`\\DESKTOP-JR1PC97\…\v2\_dbg\sector64_keep_gridfix_20260803.bat`.
 
 ## 5. Рестарт
 

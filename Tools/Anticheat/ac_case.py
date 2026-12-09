@@ -31,7 +31,7 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "ac_case_config.json")
-MIGRATE_SQL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Docs/SQL/san_01_migrate.sql"
+MIGRATE_SQL = "D:/game/Newfolder2/AstoryServer/Docs/SQL/san_01_migrate.sql"
 
 # Таблицы журнала античита, на которые может ссылаться дело (как CK_san_case_event_tbl).
 AC_TABLES = ("operator_refusal", "identity_mismatch", "login_check_refusal", "kick_block",
@@ -49,9 +49,9 @@ NON_INDEPENDENT_KINDS = ("export", "report")            # производные
 
 DEFAULT_CONFIG = {
     "evidence_root": "D:/AsdaCases", "appeal_days": 14, "retention_days": 180, "two_sources_from_step": 3,
-    "max_file_mb": 200, "share_root": "//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/ASDA/Working_ASDA/v2",
-    "block_script": "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Docs/SQL/ac0_block_user.sql",
-    "unblock_script": "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Docs/SQL/ac0_unblock_user.sql",
+    "max_file_mb": 200, "share_root": "//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/ASDA/Working_ASDA/v2",
+    "block_script": "D:/game/Newfolder2/AstoryServer/Docs/SQL/ac0_block_user.sql",
+    "unblock_script": "D:/game/Newfolder2/AstoryServer/Docs/SQL/ac0_unblock_user.sql",
     "ladder": [],
 }
 
@@ -88,12 +88,12 @@ def check_store_root(root):
     """Хранилище: не на шаре стойки (там журналы без контроля доступа, 04 §4). Возвращает список предупреждений."""
     r = root.replace("\\", "/")
     if r.startswith("//"):
-        if "@@ASTORY_SERVER_HOSTNAME@@" in r.lower():
+        if "DESKTOP-JR1PC97" in r.lower():
             raise CaseError("хранилище доказательств на шаре стойки запрещено: " + root)
         return ["хранилище на сетевом пути " + root + " - проверьте контроль доступа"]
     warn = []
     if norm(r).lower().startswith("d:/Astory/"):
-        warn.append("хранилище внутри @@ASTORY_DEV_ROOT_FWD@@ (рабочая папка Perforce) - лучше вне её")
+        warn.append("хранилище внутри D:/game/Newfolder2 (рабочая папка Perforce) - лучше вне её")
     return warn
 
 
@@ -1247,11 +1247,11 @@ def selftest_offline(out):
         chk(make_excerpt(src, dst, r"другое", []) == 1, "выдержка: строка cp1251 читается")
         # 3. хранилище: шара стойки запрещена, папка Perforce - предупреждение
         try:
-            check_store_root("//@@ASTORY_SERVER_HOSTNAME@@/h(@@ASTORY_SERVER_HOSTNAME@@_ns)/cases")
+            check_store_root("//DESKTOP-JR1PC97/h(DESKTOP-JR1PC97_ns)/cases")
             chk(False, "хранилище на шаре стойки отклоняется")
         except CaseError:
             chk(True, "хранилище на шаре стойки отклоняется")
-        chk(check_store_root("@@ASTORY_DEV_ROOT_FWD@@/x") and not check_store_root("D:/AsdaCases"), "хранилище в @@ASTORY_DEV_ROOT_FWD@@ - предупреждение")
+        chk(check_store_root("D:/game/Newfolder2/x") and not check_store_root("D:/AsdaCases"), "хранилище в D:/game/Newfolder2 - предупреждение")
         # 4. проверка файлов: совпадение, порча, лишний файл
         cd = os.path.join(tmp, "AC-0001")
         os.makedirs(os.path.join(cd, "files"))

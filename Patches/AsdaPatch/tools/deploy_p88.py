@@ -21,7 +21,7 @@
 #   2. Файлы не заняты процессами (занят — код 2).
 #   3. DLL на стойке не из PREVS / уже WANT / разные в двух папках; FameInfo не e2c78373 — СТОП, код 8 (ничего не тронуто).
 #   4. Бэкап DLL, ConfigSet\patches.ini и ConfigSet\FameInfo.txt: рядом <файл>.bak_20261026_p88, на сервере
-#      v2\_backup6-10-26_p88\<папка>\..., локально @@ASTORY_DEV_ROOT@@\_backup6-10-26_titles\server2\<папка>\...; сверка md5.
+#      v2\_backup6-10-26_p88\<папка>\..., локально D:\game\Newfolder2\_backup6-10-26_titles\server2\<папка>\...; сверка md5.
 #   5. Заливка по scp во временные *.p88_upload (md5), копия поверх живых, сверка.
 # Откат (--rollback; при остановленных процессах): DLL и FameInfo.txt из <файл>.bak_20261026_p88; файлы грейдов удаляются.
 #   Быстрое выключение БЕЗ замены файлов: [P88_TitleEvents] Enabled=0 + рестарт (площадки не ставятся — сток; звания в FameInfo
@@ -36,21 +36,21 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stack_layout   # ★ 26.10.2026: единый состав стойки (канал 2: Ch2_*) — Reports/channel2/PLAN.md §5
 import time
 
-SSH = ["ssh", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@@@ASTORY_SERVER_VPN_IP@@"]
-SCP_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
+SSH = ["ssh", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "Administrator@127.0.0.1"]
+SCP_HOST = "Administrator@127.0.0.1"
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
 WANT = "77307319cbc7b3f1484e72aab705d339"                       # AsdaPatch v54 + P87 + P88 (сборка 26.10.2026 11:2x, регресс run_p88_20261026)
 PREVS = {"54071b339a3fc867ef6f8f310db5991a": "AsdaPatch v54 P85 r2 (живая с 25.10 11:39)"}   # допустимые DLL стойки под заменой
 EXE_MD5 = "e7b4ac38e8328aaa847bbd9bf261bb01"                    # GameServer.exe (GameServer и Indun) — площадки P88 сверены по нему
 SUFFIX = ".bak_20261026_p88"
 SRV_BACKUP = V2 + r"\_backup\2026-10-26_p88"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-26_titles/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-26_titles/server/v2"
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_p88_20261026_deploy", "deploy.log")
 FOLDERS = stack_layout.GS_FOLDERS   # было ["GameServer", "Indun_GameServer"] (26.10: + Ch2_GameServer)
 SECTION = "P88_TitleEvents"
 SECTIONS = ["P87_Job4StartSkills", "P88_TitleEvents"]           # обе секции обязаны быть в DLL и «[OK]» в PatchLog
-STG = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Docs/titles_p88_1026"            # staging данных (build_titles_p88.py)
+STG = "D:/game/Newfolder2/AstoryServer/Docs/titles_p88_1026"            # staging данных (build_titles_p88.py)
 FAME_LIVE = "e2c7837357ccc6fab79ea2ba88a4769d"                  # FameInfo.txt на стойке до P88 (знаки охоты 07.10)
 DATA = {"FameInfo.txt": "acdb484530d6e0babc24c8123015bc87",     # ConfigSet\<файл>: md5 staging (одинаков для обеих папок)
         "title_hero_p88.txt": "c79086ff7e69a3365a05dccb454d8fbc",
@@ -127,7 +127,7 @@ def rcopy(src, dst):
 def rupload(local, remote):
     """Залить локальный файл на сервер по scp (тот же ключ; путь стойки H:\\... → H:/...). Сверку md5 делает вызывающий."""
     dst = SCP_HOST + ":" + remote.replace("\\", "/")
-    p = subprocess.run(["scp", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
+    p = subprocess.run(["scp", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", local, dst],
                        capture_output=True, timeout=300)
     if p.returncode != 0:
         raise RuntimeError("заливка %s → %s по scp: код %d: %s" % (local, remote, p.returncode,

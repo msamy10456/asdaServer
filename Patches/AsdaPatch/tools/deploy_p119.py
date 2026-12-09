@@ -39,11 +39,11 @@ from deploy_p90 import rmd5, rbusy, rcopy, md5        # общие функци�
 
 DATA = os.path.join(HERE, "p119_data")                # снимок, выход, манифест, diff этой правки
 TAG = "20261109_p119"                                 # суффикс бэкапов стойки .bak_<tag>
-NPC_LIST = r"@@ASTORY_DEV_ROOT@@\Donors\AsdaChroniclesInterlude\Data\NPC\npc_list.BIN"   # таблица NPC клиента оригинала
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"        # ключ SSH
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"             # стойка
-SRV_ROOT = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2"                  # корень стойки (scp)
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"                       # корень стойки (пути манифеста)
+NPC_LIST = r"D:\game\Newfolder2\Donors\AsdaChroniclesInterlude\Data\NPC\npc_list.BIN"   # таблица NPC клиента оригинала
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"        # ключ SSH
+SSH_HOST = "Administrator@127.0.0.1"             # стойка
+SRV_ROOT = "D:/ASDA/Working_ASDA/v2"                  # корень стойки (scp)
+V2 = r"D:\ASDA\Working_ASDA\v2"                       # корень стойки (пути манифеста)
 REC = 0xDD                                            # длина записи .npc
 # Файл карты на стойке → id NPC к дописыванию, с картой npc_list (сверка, что NPC этой карты).
 TARGETS = collections.OrderedDict([
@@ -276,7 +276,7 @@ def main():
     if "--build" in sys.argv:
         build()
         return 0
-    DPB.LOCAL_BACKUP_ROOT = "@@ASTORY_DEV_ROOT_FWD@@/_backup"
+    DPB.LOCAL_BACKUP_ROOT = "D:/game/Newfolder2/_backup"
     return deploy()
 
 

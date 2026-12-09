@@ -34,7 +34,7 @@ def run_block(pid, body, total="=== итог: применено 76, пропу�
     if head:
         ls.append("[14:38:48] AsdaPatch — старт 2026-10-31 14:38:48, PID %d" % pid)
     ls += ["[14:38:48] + раздел [P%02d_New] добавлен в patches.ini (по умолчанию)" % (60 + i) for i in range(config)]
-    ls += ["[14:38:48] Сборка : …", "[14:38:48] Хост   : @@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\GameServer\\GameServer.exe",
+    ls += ["[14:38:48] Сборка : …", "[14:38:48] Хост   : D:\\ASDA\\Working_ASDA\\v2\\GameServer\\GameServer.exe",
            "[14:38:48] База   : 0x00400000 (ожидается 0x00400000)"]
     ls += ["[14:38:49] " + l for l in body]
     if total:

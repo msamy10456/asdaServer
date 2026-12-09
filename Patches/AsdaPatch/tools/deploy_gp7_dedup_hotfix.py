@@ -29,7 +29,7 @@ REL = "gp7-server/premium_item_map.json"
 LIVE_MD5 = "0d7722d9dcc3ac644c16a72b798452e8"          # живая карта 01.11 после этапа 2 (снимок _work/srv)
 TAG = "gp7hotfix_20261101"
 SUFFIX = ".bak_" + TAG
-SRV_BACKUP = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\\" + TAG
+SRV_BACKUP = r"D:\ASDA\Working_ASDA\v2\_backup\\" + TAG
 LOCAL_BACKUP = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "RE", "dumps", "server_item_dedup", "gp7_hotfix_backup"))
 # основной код витрины 5.1.3 → исходный проданный код (оригинальный PremiumShop.BIN), чья строка карты даёт коробку
 ROWS = [(36, 205), (31, 196), (272, 81), (437, 525), (439, 522), (440, 531), (441, 528)]

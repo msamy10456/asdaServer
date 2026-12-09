@@ -2,7 +2,7 @@
 
 - **Дата:** 12.10.2026
 - **Статус:** ✅ собрано, сквозной прогон пройден; **выложено 12.10 13:10** в составе `LoginPatch.dll` `a5ac8328…`; текущая DLL `96bc93a7…` (13:45, исправлен слот L04b; рестарт — за владельцем)
-- **Процесс:** LoginManager — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe` (образ `51db86b2…`)
+- **Процесс:** LoginManager — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe` (образ `51db86b2…`)
 - **Тип:** две однобайтовые замены операнда в памяти через `LoginPatch.dll`
 - **Загрузчик:** [loginpatch-dll-loader.md](loginpatch-dll-loader.md)
 

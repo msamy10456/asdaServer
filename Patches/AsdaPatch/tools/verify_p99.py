@@ -36,8 +36,8 @@ import stack_layout                       # единый состав стойк
 from srv_paths import ROOT as SRV         # корень зеркала стойки
 
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
-STOCK = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img\gs_stock.exe"
-SPECIAL_CSV = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\ItemDB\special_itemlist.csv"
+STOCK = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img\gs_stock.exe"
+SPECIAL_CSV = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\ItemDB\special_itemlist.csv"
 FUNC, FUNC_END = 0x534640, 0x535220
 IMM1, IMM2 = 0x534DD2, 0x534E88
 SITES = {   # va → байты (те же, что сверяет P99_UpgradeSplitStone)

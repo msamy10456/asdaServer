@@ -17,7 +17,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "src", "patches", "p103_inflight_fixes.cpp")
-IMG = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img"
+IMG = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img"
 SHARED = {0x4EF02E: "P75 (цепочка P75_ChainDbSend)", 0x4F1771: "P100 G_AUTOUSE (уведомление P103_OnDbSent)"}
 CALL_TARGETS = {0x4EEE13: 0x5646C0, 0x4EF02E: 0x5646C0, 0x430AB1: 0x4EF270, 0x4F1648: 0x4DA990, 0x4F1771: 0x5646C0, 0x432391: 0x4F3D90}
 JMP_BACK = {0x55B251: 0x55B258, 0x4EE5A1: 0x4EE5A7}

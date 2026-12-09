@@ -2,7 +2,7 @@
 
 - **Дата:** 2026-08-03
 - **Статус:** ✅ ПРИМЕНЁН (ожидает рестарта стойки)
-- **Процесс / файл:** `Indun_NpcServer` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe`
+- **Процесс / файл:** `Indun_NpcServer` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe`
 - **Тип:** бинарный патч (таблица имён импорта)
 - **Отчёт-основание:** `Reports/npcserver_ai_patch_options.md` → «Дешёвые варианты» → (В) В1
 
@@ -30,11 +30,11 @@
 
 ## Бэкап
 
-`\\@@ASTORY_SERVER_HOSTNAME@@\...\v2\Indun_NpcServer\NpcServer.exe.preboost_20260803` (оригинал, MD5 `47BF1839…`).
+`\\DESKTOP-JR1PC97\...\v2\Indun_NpcServer\NpcServer.exe.preboost_20260803` (оригинал, MD5 `47BF1839…`).
 
 ## Как ОТКАТИТЬ
 
-`copy /Y "@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe.preboost_20260803" "@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe"` → рестарт стойки.
+`copy /Y "D:\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe.preboost_20260803" "D:\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe"` → рестарт стойки.
 Откат вернёт **обе** правки сразу (импорт + имена таймеров).
 
 ## Рестарт

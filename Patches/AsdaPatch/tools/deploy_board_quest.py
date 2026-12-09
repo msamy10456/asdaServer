@@ -19,7 +19,7 @@
 #     Без фазы А --apply делает и SQL. --retask — пересоздать задачу, если она уже есть.
 # Выкладка (--apply; стойка ОСТАНОВЛЕНА): сверка md5 базы каждого файла (чужой — СТОП, код 8, ничего не тронуто) и стоковых
 #   текстов процедур → бэкап (рядом <файл>.bak_20261028_board, v2\_backup\2026-10-28_board_quest\…,
-#   @@ASTORY_DEV_ROOT@@\_backup\2026-10-28_board_server\server\v2\…; тексты процедур — …\sql\) → заливка (scp в stage, сверка md5,
+#   D:\game\Newfolder2\_backup\2026-10-28_board_server\server\v2\…; тексты процедур — …\sql\) → заливка (scp в stage, сверка md5,
 #   копия поверх, сверка) → SQL → сброс 'deploy' → задача → «ГОТОВО». Уже новый файл / уже правленый SQL пропускаются.
 # Откат (--rollback; стойка остановлена): файлы, которые сейчас = новый, — из <файл>.bak_20261028_board; SQL —
 # По умолчанию — сухой прогон (только чтение по SSH). Журнал: tools/run_board_quest_20261028_deploy/deploy.log (дописывается).
@@ -35,7 +35,7 @@ sys.path.insert(0, HERE)
 import stack_layout                                                         # единый состав стойки (канал 2: Ch2_*)
 from deploy_p90 import ps, q, md5                                           # общие функции SSH (без побочных эффектов)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 DATA = os.path.join(HERE, "data_board_quest")                               # новые файлы (board_quest_data.py build)
 SQL_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "SQL"))     # AstoryServer/SQL
 SQL_FIX = os.path.join(SQL_DIR, "board_quest_fix_20261028.sql")
@@ -47,7 +47,7 @@ MARK = "board_20261028"                                                     # м
 SUFFIX = ".bak_20261028_board"
 SRV_BACKUP = V2 + r"\_backup\2026-10-28_board_quest"
 STAGE = SRV_BACKUP + r"\stage"                                              # залитые новые файлы (сверка md5 перед копией)
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-28_board_server/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-28_board_server/server/v2"
 LOG = os.path.join(HERE, "run_board_quest_20261028_deploy", "deploy.log")
 TASK = "ASDA_LimitationDailyReset"                                          # имя задачи планировщика
 TASK_TIME = "06:02"                                                         # граница 06:00 + запас (см. генератор SQL)
@@ -157,8 +157,8 @@ def run_sql_file(path, lines):
     """Применить .sql (GO-пакеты) через sqlcmd -b: файл по scp в v2\\_backup\\2026-10-28_board_quest\\sql. → 0 успех."""
     remote = SRV_BACKUP + "\\sql\\" + os.path.basename(path)
     ps("New-Item -ItemType Directory -Force -Path %s | Out-Null" % q(SRV_BACKUP + "\\sql"))
-    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", path,
-                        "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")], capture_output=True, text=True, timeout=120)
+    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", path,
+                        "Administrator@127.0.0.1:" + remote.replace("\\", "/")], capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
         log(lines, "  SQL %s: ОШИБКА scp: %s" % (os.path.basename(path), r.stderr.strip()))
         return 5
@@ -185,8 +185,8 @@ def backup_procs(lines):
         remote = SRV_BACKUP + "\\sql\\" + name + ".sql"
         rc, out = ps("New-Item -ItemType Directory -Force -Path %s | Out-Null; Write-Output (Md5Of %s)" % (q(SRV_BACKUP + "\\sql"), q(remote)))
         if out.splitlines()[-1].strip().lower() == "none":
-            r = subprocess.run(["scp", "-q", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes", src,
-                                "Administrator@@@ASTORY_SERVER_VPN_IP@@:" + remote.replace("\\", "/")], capture_output=True, text=True, timeout=120)
+            r = subprocess.run(["scp", "-q", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes", src,
+                                "Administrator@127.0.0.1:" + remote.replace("\\", "/")], capture_output=True, text=True, timeout=120)
             if r.returncode != 0:
                 raise RuntimeError("бэкап текста %s на сервере (scp): %s" % (name, r.stderr.strip()))
         got = md5_many_abs([remote])[remote]
@@ -233,8 +233,8 @@ def upload(todo, plan, lines):
     """Новые файлы (3 разных) → stage по scp → сверка md5 → копия на место каждого пути → сверка."""
     locs = sorted({plan[rel][0] for rel in todo})
     ps("New-Item -ItemType Directory -Force -Path %s | Out-Null; Write-Output OK" % q(STAGE))
-    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@", "-o", "BatchMode=yes"] + [os.path.join(DATA, l) for l in locs] +
-                       ["Administrator@@@ASTORY_SERVER_VPN_IP@@:" + STAGE.replace("\\", "/") + "/"], capture_output=True, text=True, timeout=300)
+    r = subprocess.run(["scp", "-q", "-i", r"C:\Users\Salah\.ssh\astory_server", "-o", "BatchMode=yes"] + [os.path.join(DATA, l) for l in locs] +
+                       ["Administrator@127.0.0.1:" + STAGE.replace("\\", "/") + "/"], capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
         raise RuntimeError("scp в stage: %s" % r.stderr.strip())
     st = md5_many_abs([STAGE + "\\" + l for l in locs])

@@ -2,7 +2,7 @@
 
 - **Дата:** 2026-11-05 (сессия friend-accept; решение владельца «дефекты оригинала исправляем»)
 - **Статус:** собрано и проверено, **НЕ ВЫЛОЖЕНО** (выкладка только с разрешения владельца, через координатора)
-- **Процесс и файлы:** `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\{GameServer,Ch2_GameServer,Indun_GameServer}\AsdaPatch.dll`
+- **Процесс и файлы:** `D:\ASDA\Working_ASDA\v2\{GameServer,Ch2_GameServer,Indun_GameServer}\AsdaPatch.dll`
   (папки берутся из `stack_layout.GS_FOLDERS`), `ConfigSet\patches.ini` (секцию дописывает сама DLL)
 - **Тип:** [ИСПРАВЛЕНИЕ] дефекта оригинала, байтовый участок в памяти процесса (DLL AsdaPatch). `GameServer.exe` на диске не меняется.
 - **Протокол:** не меняется (4151 тот же, 32 байта; 2215/2216 те же)
@@ -68,11 +68,11 @@
 
 ## Бэкап
 
-- Исходники до правки: `@@ASTORY_DEV_ROOT@@\_backup\2026-11-05_p106\AstoryServer\...`
+- Исходники до правки: `D:\game\Newfolder2\_backup\2026-11-05_p106\AstoryServer\...`
 - Выкладка (`deploy_p106.py --apply`):
   - рядом с файлом: `AsdaPatch.dll.bak_20261105_p106` и `patches.ini.bak_20261105_p106`;
   - на сервере: `v2\_backup\2026-11-05_p106\<папка>\...`;
-  - локально: `@@ASTORY_DEV_ROOT@@\_backup\2026-11-05_p106\server\v2\...`.
+  - локально: `D:\game\Newfolder2\_backup\2026-11-05_p106\server\v2\...`.
 
 ## Выкладка (только координатор, с разрешения владельца)
 

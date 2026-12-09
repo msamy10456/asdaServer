@@ -3,7 +3,7 @@
 # deploy_changeset.py — ВЫКЛАДКА / ОТКАТ серверной половины НАБОРА ИЗМЕНЕНИЙ админ-центра Astory (волна А3 «Данные: магазины»,
 #   19.11.2026; AstoryAdminCenter/domains/shopcs.py). Это ТОНКАЯ ОБЁРТКА deploy_premium_boxes.py — порядок тот же и код тот же:
 #   сухой прогон (по умолчанию: md5 базы на стойке = manifest «base», локальные новые файлы = «new»), --apply (GameServer ОСТАНОВЛЕНЫ;
-#   база ≠ — СТОП код 8; бэкап <файл>.bak_<tag> + v2\_backup\<tag> + @@ASTORY_DEV_ROOT@@\_backup\<дата>_<группа>\server\v2; заливка через
+#   база ≠ — СТОП код 8; бэкап <файл>.bak_<tag> + v2\_backup\<tag> + D:\game\Newfolder2\_backup\<дата>_<группа>\server\v2; заливка через
 #   временный файл со сверкой md5), --rollback (из .bak_<tag>), --check-started (только чтение).
 #   Отличие одно: манифест — из переменной окружения ASDA_CHANGESET_MANIFEST (его строит `asda_admin.py changeset …` в
 #   AstoryAdminCenter/data/changesets/cs<№>/manifest.json). restart_stack.py зовёт выкладчик с --apply и передаёт ему своё

@@ -32,14 +32,14 @@ import deploy_premium_boxes as DPB                    # бэкап/заливк�
 
 DATA = os.path.join(HERE, "p115_data")                # снимок, выход, манифест, diff этой правки
 TAG = "20261108_p115"                                 # суффикс бэкапов стойки .bak_<tag>
-PROPOSAL = r"@@ASTORY_DEV_ROOT@@\Reports\batch17\set_fort\fort_option_proposal.csv"   # ведомость (code, col49_new, col50_new, confidence)
+PROPOSAL = r"D:\game\Newfolder2\Reports\batch17\set_fort\fort_option_proposal.csv"   # ведомость (code, col49_new, col50_new, confidence)
 SC_REL = "ItemTable_Info\\SowelCombine.txt"           # заточка и совел
 TOK_O49, TOK_O50 = 48, 49                             # 0-базные токены: +154 (опция ступени 6), +156 (высшая переработка)
 EXPECT_CODES = 504                                    # охват по решению владельца
 EXPECT_BASE_MD5 = "6eded51b6400bf03a268719e4eab46f8"  # живой SowelCombine на 08.11 (все три GameServer)
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"        # ключ SSH
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"             # стойка
-SRV_ROOT = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2"                  # корень стойки
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"        # ключ SSH
+SSH_HOST = "Administrator@127.0.0.1"             # стойка
+SRV_ROOT = "D:/ASDA/Working_ASDA/v2"                  # корень стойки
 
 
 def md5(path):
@@ -158,7 +158,7 @@ def main():
         build()
         return 0
     DPB.MANIFEST = os.path.join(DATA, "manifest.json")
-    DPB.LOCAL_BACKUP_ROOT = "@@ASTORY_DEV_ROOT_FWD@@/_backup"
+    DPB.LOCAL_BACKUP_ROOT = "D:/game/Newfolder2/_backup"
     return DPB.main()
 
 

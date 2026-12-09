@@ -23,12 +23,12 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "Patches", "AsdaPatch", "tools")))
 import stack_layout   # noqa: E402  ★ 26.10.2026: единый состав стойки (канал 2: Ch2_GameServer)
-MIRROR = r"@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\tools\_srv_mirror\v2"
+MIRROR = r"D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\tools\_srv_mirror\v2"
 LIVE = MIRROR + r"\GameServer\SkillTable_Info\ChangeJobAddSkillTable.txt"
-STOCK = r"@@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\SkillTable_Info\ChangeJobAddSkillTable.txt"
+STOCK = r"D:\game\Newfolder2\Donors\GameServer_stock\SkillTable_Info\ChangeJobAddSkillTable.txt"
 SIF = MIRROR + r"\GameServer\SkillTable_Info\SkillInfo.sif"
-STAND = r"@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\tools\stand_p87\stand_p87.exe"
-DLL = r"@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"
+STAND = r"D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\tools\stand_p87\stand_p87.exe"
+DLL = r"D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"
 EXE = MIRROR + r"\GameServer\GameServer.exe"
 LIVE_MD5 = "8e0cd3a44563ab0162505b6a924fc848"
 NEW = {6: (3, 10, [617, 619, 632, 633, 634]), 17: (14, 11, [826, 828, 841, 842, 843]), 28: (25, 12, [1050, 1051, 1062, 1065, 1066])}

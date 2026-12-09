@@ -10,7 +10,7 @@
 //  ── КАК ПРОВЕРЕНЫ АДРЕСА (это НЕ гипотезы из декомпила) ─────────────────────
 //  1. Полный побайтовый диф нашего образа RE/ida/server_work/GameServer.exe
 //     (MD5 68BA5176 2209007B 8AB47260 C92480D0) и ЖИВОГО
-//     \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe
+//     \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe
 //     (MD5 E7B4AC38 E8328AAA 847BBD9B F261BB01, 1 740 800 б): расхождений 218 байт.
 //     В зоне отряда 0x44F450…0x450700 расхождений НОЛЬ — оба образа тут совпадают
 //     байт в байт, и всё сказанное ниже относится к ЖИВОМУ серверу.

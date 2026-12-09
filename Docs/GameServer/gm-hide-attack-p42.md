@@ -3,7 +3,7 @@
 - **Дата:** 2026-09-27
 - **Статус:** СОБРАН, НЕ УСТАНОВЛЕН (на живой сервер не выкладывался)
 - **Процесс/файл:** GameServer.exe (основной и Indun_GameServer) — площадки в НАШЕЙ DLL
-  `AsdaPatch.dll` (`\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll` при выкладке).
+  `AsdaPatch.dll` (`\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\AsdaPatch.dll` при выкладке).
   Исходник: `AstoryServer/Patches/AsdaPatch/src/patches/p42_gm_hide_target.cpp`. Version DLL 27 (после правок ревизии).
 - **Тип:** бинарный (11 площадок-детуров в DLL, `jmp rel32` → стабы; байты хоста сверяются до записи).
 - **Отчёт:** `Reports/owner_0927/gm_hide_npc_2.md` §5, ревизия `gm_hide_npc_2_REVIEW.md` (СРЕДН-2).

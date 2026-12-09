@@ -14,11 +14,11 @@
 1. **PetInfo_Table.txt** (`GameServer\PetData_Info` и `Indun_GameServer\PetData_Info`, читаемые копии): столбец 2 строк 1–30 →
    английское название породы (1–16 — английская копия сервера, 17–30 — английский клиент `DT_Loc_pettable_en`; совпадают с ним все 30).
    Остальные байты строк не тронуты. Бэкапы: `…\PetInfo_Table.txt.bak_20261021_petnames` рядом и
-   `@@ASTORY_DEV_ROOT@@\_backup\2026-10-21_pet_names_en\@@ASTORY_SERVER_HOSTNAME@@\v2\…`. Было 1500 б md5 9af28302 → 1625 б.
+   `D:\game\Newfolder2\_backup\2026-10-21_pet_names_en\DESKTOP-JR1PC97\v2\…`. Было 1500 б md5 9af28302 → 1625 б.
    **Рестарт GameServer/Indun_GameServer нужен** (таблица читается при старте).
 2. **БД Joy1.dbo.CharPetList:** 16 не-латинских кличек → английское название их породы (12 стандартных арабских у игроков + 4 арабские
    с маркером у GM_Rimy/ADM_sitxovski). NameFlag не трогали. Резерв: таблица `dbo.Bak20261021_PetNameEn` (прежние байты) и
-   `@@ASTORY_DEV_ROOT@@\_backup\2026-10-21_pet_names_en\CharPetList_nonascii.json`. Не-латинских кличек в таблице: 0.
+   `D:\game\Newfolder2\_backup\2026-10-21_pet_names_en\CharPetList_nonascii.json`. Не-латинских кличек в таблице: 0.
    ★ Серверный гейт переименования (`Recv_PetNameChange_Req`, GameServer.c:36262-36278) пускает к БД, только если текущая кличка = кличке
    породы по умолчанию из таблицы ⇒ клички в БД выставлены РОВНО как в новой таблице: бесплатное переименование у игроков сохранится
    после рестарта. До рестарта в памяти сервера старая (арабская) таблица — переименование этих питомцев отвечает кодом 3.

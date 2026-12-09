@@ -27,7 +27,7 @@ import stack_layout   # единый состав стойки (канал 2: Ch
 import deploy_p68_mode1   # правка [P68_CharNameGuard] Mode (часть P121)
 from deploy_p90 import rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH (без побочных эффектов)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 BUILT_DLL = os.path.join(HERE, "p122_data", "AsdaPatch_v76_5330a12a.dll")   # закреплённая сборка: out\ перепишет следующая
 WANT_DLL = "5330a12ac213f05c056528964676b7c5"                      # AsdaPatch v76 (P120 + P118 + P121 + P122)
 PREV_DLL = {"b31adafd2665fea45df1c091ece5e61a": "AsdaPatch v72 = … + P117 (живая на 09.11, tools/p117_data)",
@@ -48,7 +48,7 @@ GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"                         # площа
 GS_FOLDERS = stack_layout.GS_FOLDERS
 SUFFIX = ".bak_20261109_p122"
 SRV_BACKUP = V2 + r"\_backup\2026-11-09_p122"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-09_p122/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-09_p122/server/v2"
 RUN_DIR = os.path.join(HERE, "run_p122_20261109_deploy")
 LOG = os.path.join(RUN_DIR, "deploy.log")
 BUSY = [d + r"\GameServer.exe" for d in GS_FOLDERS] + [d + r"\AsdaPatch.dll" for d in GS_FOLDERS]

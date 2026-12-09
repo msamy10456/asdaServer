@@ -4,10 +4,10 @@
 |---|---|
 | Дата | 2026-10-23 (слово владельца «сразу правим») |
 | Статус | **P78-SQL ПРИМЕНЁН 23.10.2026 ~10:08** (dbo.UPSoulMateShare в Joy1, рестарт не нужен). **P78-DLL собран и проверен, НЕ выложен** — нужен рестарт DBManager (координатор) |
-| Процессы | SQL Server `Joy1` (`dbo.UPSoulMateShare`); `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\DBManager\DBManager.exe` (MD5 `3d05c835…`, с импортом `DBPatch.dll`) |
+| Процессы | SQL Server `Joy1` (`dbo.UPSoulMateShare`); `D:\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` (MD5 `3d05c835…`, с импортом `DBPatch.dll`) |
 | Тип | ① правка хранимой процедуры; ② бинарный в памяти — `DBPatch.dll`, 3 площадки, чистая замена байт (без трамплина) |
 | Секция ini | `ConfigSet\dbpatch.ini` → `[P78_SoulmateSharePortal]`, `Enabled` (по умолчанию `1`); `Config::kVersion` 8 → **9** |
-| Артефакт | `AstoryServer/Patches/DBPatch/out/DBPatch.dll` MD5 `f5eb5826b121586bac2a5ef72e6e46f8`, 242 688 б (прежняя = живая v8 `2cdd080b…`, 237 568 б — бэкап `@@ASTORY_DEV_ROOT@@\_backup\2026-10-23_sm_share\AstoryServer\Patches\DBPatch\out\`) |
+| Артефакт | `AstoryServer/Patches/DBPatch/out/DBPatch.dll` MD5 `f5eb5826b121586bac2a5ef72e6e46f8`, 242 688 б (прежняя = живая v8 `2cdd080b…`, 237 568 б — бэкап `D:\game\Newfolder2\_backup\2026-10-23_sm_share\AstoryServer\Patches\DBPatch\out\`) |
 | Протокол | не меняется (2145 — 238 б, 5220 — 101 б, 5221 — 4 б) |
 | Рестарт | SQL — нет; DLL — да, `DBManager.exe` |
 
@@ -45,7 +45,7 @@
 **P78-SQL** — `dbo.UPSoulMateShare` всегда отдаёт ровно 3 строки в порядке 10, 11, 12 (`LEFT JOIN` к `VALUES(10),(11),(12)`);
 пустой слот — имя `''` и Share `0` (клиент оригинала при пустом имени прячет строку и галку). Сигнатура, колонки, типы
 и `READUNCOMMITTED` — как в стоке. Строка i теперь И ЕСТЬ слот Charidx 10+i — и при входе, и при портале.
-`@@ASTORY_DEV_ROOT@@\_backup\2026-10-23_sm_share\sql\` и `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\_backup\2026-10-23_sm_share\`.
+`D:\game\Newfolder2\_backup\2026-10-23_sm_share\sql\` и `D:\ASDA\Working_ASDA\v2\_backup\2026-10-23_sm_share\`.
 MD5 тела после правки (`HASHBYTES('MD5', OBJECT_DEFINITION)`): `C8DBBD1B2A605974D7747969FDEB2E39`.
 
 **P78-DLL** — три замены в `sub_417410` (портал), раскладка как у входа:

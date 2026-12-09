@@ -38,7 +38,7 @@ from srv_paths import ROOT as SRV         # корень зеркала стой
 
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
 SRC = os.environ.get("ASDA_P107_SRC") or os.path.join(HERE, "..", "src", "patches", "p107_cant_act_gate.cpp")
-STOCK = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img\gs_stock.exe"
+STOCK = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img\gs_stock.exe"
 FUNC, FUNC_END = 0x484E40, 0x484F5E
 GETUSER = 0x5324A0
 STATE_OFF = {0: 0x8F1E, 1: 0x8F36, 3: 0x8F66, 4: 0x8F7E, 8: 0x8FDE, 11: 0x9026, 12: 0x903E, 14: 0x906E}   # байт «активно» CUser

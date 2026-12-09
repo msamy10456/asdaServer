@@ -6,7 +6,7 @@
 //  Источник дефектов: Reports/warehouse_net_server.md §12 (D2, D4, D9, D13,
 //  D15, D18). КАЖДЫЙ дефект перепроверен заново по декомпилу
 //  RE/ida/server_work/GameServer.c И по дизассемблеру ЖИВОГО образа
-//  \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe
+//  \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe
 //  (все 14 площадок байт-в-байт совпали с нашим образом).
 //
 //  Каждый дефект — ОТДЕЛЬНЫЙ ключ ini, чтобы включать по одному.

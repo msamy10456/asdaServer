@@ -484,7 +484,7 @@ function readSqlAccountBalance(account) {
     const query =
       `SET NOCOUNT ON; ${siteUserProvisionSql(account)}EXEC dbo.GP7_GetBalance @username='${sqlString(account)}';`;
     const output = execFileSync(sql.command || "SQLCMD.EXE", [
-      "-S", sql.server || "@@ASTORY_SERVER_LAN_IP@@",
+      "-S", sql.server || "127.0.0.1",
       "-E",
       "-C",
       "-d", sql.database || "AsdaStoryLogin",
@@ -542,7 +542,7 @@ function installSqlSchema() {
   const migration = path.join(root, "install_gp7_balance.sql");
   try {
     execFileSync(sql.command || "SQLCMD.EXE", [
-      "-S", sql.server || "@@ASTORY_SERVER_LAN_IP@@",
+      "-S", sql.server || "127.0.0.1",
       "-E",
       "-C",
       "-d", sql.database || "AsdaStoryLogin",
@@ -613,7 +613,7 @@ function purchaseSqlAccount(account, itemCode, amount, cartRows) {
         `@username='${sqlString(account)}', @item_code=${itemCode}, @amount=${amount}; ` +
         `SELECT CAST(ISNULL(@@IDENTITY, 0) AS BIGINT);`;
     const output = execFileSync(sql.command || "SQLCMD.EXE", [
-      "-S", sql.server || "@@ASTORY_SERVER_LAN_IP@@",
+      "-S", sql.server || "127.0.0.1",
       "-E",
       "-C",
       "-d", sql.database || "AsdaStoryLogin",
@@ -908,7 +908,7 @@ function runGiftSql(query, what) {
   const sql = config.sql || {};
   try {
     const output = execFileSync(sql.command || "SQLCMD.EXE", [
-      "-S", sql.server || "@@ASTORY_SERVER_LAN_IP@@",
+      "-S", sql.server || "127.0.0.1",
       "-E",
       "-C",
       "-d", sql.database || "AsdaStoryLogin",

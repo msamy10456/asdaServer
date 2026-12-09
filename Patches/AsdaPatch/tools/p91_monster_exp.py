@@ -23,7 +23,7 @@ import sys
 
 REC = 479
 OFF_ID, OFF_LVL, OFF_HP, OFF_EXP = 0x00, 0x04, 0x2D, 0x35
-STOCK_DIR = r"@@ASTORY_DEV_ROOT@@\Donors\GameServer_stock\MonsterData_Info"
+STOCK_DIR = r"D:\game\Newfolder2\Donors\GameServer_stock\MonsterData_Info"
 
 # F(ур.) — опыт рядового моба (семейство ×1) по стоку; проверяется validate.
 F_STOCK = {66: 183, 67: 187, 68: 191, 69: 195, 70: 200, 71: 205}

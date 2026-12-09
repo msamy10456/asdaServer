@@ -5,7 +5,7 @@
 - **Процессы:** GameServer, Indun_GameServer, ChannelManager, NpcServer, Indun_NpcServer (в `_Common`, т.к. значение ОБЯЗАНО совпадать во всех — секторные индексы пересекают границы процессов).
 - **Тип:** конфиг (текстовые файлы карт/секторов).
 
-## ЧТО изменено (файлы, все в `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2`)
+## ЧТО изменено (файлы, все в `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2`)
 | Файл | Что | Кол-во |
 |---|---|---|
 | `GameServer\MapData_Info\MapInfo.txt` | колонки 19–20 (сектор W/H, тайлы) = 64 | 24 карты |

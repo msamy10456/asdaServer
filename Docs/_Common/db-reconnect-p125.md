@@ -16,7 +16,7 @@
 
 Причина обрыва: **14.11.2026 21:08:15** служба Tailscale на сервере сама обновилась до 1.104.7 (журнал Windows: MsiInstaller
 21:07:59–21:08:19, служба остановлена 21:08:15, запущена 21:08:17). Соединения стойки с SQL Server шли по TCP на адрес Tailscale
-`@@ASTORY_SERVER_VPN_IP@@`: DSN `joy1` (пользовательский, драйвер `SQLSRV32.dll`) указывает на `@@ASTORY_SERVER_HOSTNAME@@\SQLEXPRESS`, а имя `@@ASTORY_SERVER_HOSTNAME@@` разрешается
+`127.0.0.1`: DSN `joy1` (пользовательский, драйвер `SQLSRV32.dll`) указывает на `DESKTOP-JR1PC97\SQLEXPRESS`, а имя `DESKTOP-JR1PC97` разрешается
 в адрес Tailscale. Интерфейс пропал на 2 секунды — все соединения оборваны.
 
 Дефект кода: класс работы с базой (один и тот же в LoginManager и DBManager; OLE DB, поставщик MSDASQL поверх DSN)
@@ -96,16 +96,16 @@
 - Проверка: `AstoryServer/Patches/DbReconnect/tools/run_stand_p125.py` (стенд), `verify_p125.py` (сверка байтов).
 - Выкладка: `AstoryServer/Patches/DbReconnect/tools/deploy_p125.py`.
 - Сборки: `LoginPatch/out/LoginPatch.dll` md5 `2dcf9be9008975242692421fe376799d`, `DBPatch/out/DBPatch.dll` md5 `f90f0faa50be7584dc0af855acc06cc5`.
-- Бэкап до правки: `@@ASTORY_DEV_ROOT@@\_backup\2026-11-15_db_reconnect\` (исходники и прежние DLL `1bff1b63…`, `740562a4…`).
+- Бэкап до правки: `D:\game\Newfolder2\_backup\2026-11-15_db_reconnect\` (исходники и прежние DLL `1bff1b63…`, `740562a4…`).
 
 ## Выкладка и откат
 
 Нужен перезапуск LoginManager и DBManager (DLL занята процессом), то есть всей стойки.
 
 ```
-py -3.13 @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/DbReconnect/tools/deploy_p125.py            # сухой прогон, только чтение
-py -3.13 @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/tools/restart_stack.py --deploy @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/DbReconnect/tools/deploy_p125.py
-py -3.13 @@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/DbReconnect/tools/deploy_p125.py --check    # после старта
+py -3.13 D:/game/Newfolder2/AstoryServer/Patches/DbReconnect/tools/deploy_p125.py            # сухой прогон, только чтение
+py -3.13 D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/tools/restart_stack.py --deploy D:/game/Newfolder2/AstoryServer/Patches/DbReconnect/tools/deploy_p125.py
+py -3.13 D:/game/Newfolder2/AstoryServer/Patches/DbReconnect/tools/deploy_p125.py --check    # после старта
 ```
 
 Откат: `deploy_p125.py --rollback` при остановленных процессах (DLL из `*.bak_20261115_p125`), либо без замены DLL —

@@ -35,7 +35,7 @@
 
 ### Подпись и at-most-once
 `mac = HMAC-SHA256(ключ, UTF-8 "v2|nonce|op|Userindex|Charidx|node|args|ttl|deadline")` (hex; deadline — секунды UNIX UTC, ставит панель; ★ ревизия 24). Ключ — `BRIDGE_HMAC_KEY` в
-`@@ASTORY_SERVER_ROOT@@\AdminCenter\secrets\asda_admin.ini` и `HmacKey` в `ConfigSet\admin_bridge.ini` каждого GS (файл кладёт `deploy_p127.py` на сервере,
+`D:\ASDA\AdminCenter\secrets\asda_admin.ini` и `HmacKey` в `ConfigSet\admin_bridge.ini` каждого GS (файл кладёт `deploy_p127.py` на сервере,
 права Administrators/SYSTEM/Administrator). `nonce` уникален в таблице; захват — один `UPDATE` с повторной проверкой `status = 0`; итог —
 только своей захваченной строке; DLL помнит 1024 последних номера; на такте сверка `CUser+0x174`, `+0x18C` и поколения соединения слота.
 Перекрёстный вектор подписи DLL (BCrypt) = Python (`hmac`) — `stand_p127` и `tests/selftest.py`.

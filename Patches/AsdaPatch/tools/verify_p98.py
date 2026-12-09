@@ -41,7 +41,7 @@ from srv_paths import ROOT as SRV         # корень зеркала стой
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
 MAP = os.path.splitext(DLL)[0] + ".map"
 SRC = os.path.join(HERE, "..", "src")
-IMG = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img"
+IMG = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img"
 TABLES = os.path.join(SRV, "v2", "GameServer", "ItemTable_Info")
 DBM = os.path.join(SRV, "v2", "DBManager", "DBManager.exe")
 LIVE = "e7b4ac38e8328aaa847bbd9bf261bb01"

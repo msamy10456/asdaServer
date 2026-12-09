@@ -4,7 +4,7 @@
 |---|---|
 | **Дата** | 2026-08-30 |
 | **Статус** | ✅ **собран, статически проверен** (`verify_dll.py` — «ВСЁ СОШЛОСЬ»); **НЕ установлен** (DLL подменяет владелец) |
-| **Процесс** | `DBManager` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` |
+| **Процесс** | `DBManager` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` |
 | **Тип** | ★ патч **в нашей DLL** (`DBPatch.dll`, секция ini `[P23_TitleRankFeed]`); образ `DBManager.exe` **не меняется вовсе** |
 | **Доставка DLL** | инъекция импорта уже стоит на живом (P22, `tools/inject_import_db.py`) |
 | **Файлы** | `AstoryServer/Patches/DBPatch/out/DBPatch.dll` — MD5 `ECDB90A9 12E7F6A9 32FC9E50 982E0C6B`, **169 984 б** (снимок `DBPatch.dll.p23_20260830`) |

@@ -2,12 +2,12 @@
 # Copyright (c) 2026 @sitxovski (Discord)
 """deploy_eac_a68.py — ВЫКЛАДКА / ПРОВЕРКА / ОТКАТ AsdaEacServer с точкой статуса для админ-центра (★ А6.8, вторая часть, 22.11.2026).
 
-Что меняется на сервере (@@ASTORY_SERVER_ROOT_ESC@@\\Working_ASDA\\v2\\EacServer):
+Что меняется на сервере (D:\\ASDA\\Working_ASDA\\v2\\EacServer):
   * AsdaEacServer.exe — сборка с src/AdminStatus.cpp (закреплённая копия tools/a68_data/AsdaEacServer_a68_<md5>.exe, md5 = WANT_EXE);
     допустимая прежняя — PREV_EXE (живая с 17.10.2026 18:35);
   * EacServer.ini — дописывается секция [AdminStatus] Enabled=1, Port=8447, SecretFile=secrets\\admin_status.key (если её нет; ASCII);
   * secrets\\admin_status.key — общий секрет точки (64 hex, создаётся НА СЕРВЕРЕ, если файла нет; по сети не идёт, не печатается), его копия —
-    @@ASTORY_SERVER_ROOT_ESC@@\\AdminCenter\\secrets\\eac_status.key (секрет службы панели; права — наследуются от папок secrets: SYSTEM, Administrators);
+    D:\\ASDA\\AdminCenter\\secrets\\eac_status.key (секрет службы панели; права — наследуются от папок secrets: SYSTEM, Administrators);
   * рестарт службы AsdaEacServer. Игроков он не выкидывает и KICK не даёт (EacServer Mode=1 — KICK в P73 не шлётся вовсе, Core.cpp
     Punish; FailOpenStartupSec=120; P73 переподключается сам с паузой ≤ 5 с и шлёт снимок LOGIN; клиент Astory переподключает канал
     15901 сам — AsdaEacFlow.cpp LoseChannel), но объявления для рестарта службы EAC у announce_restart.py нет — поэтому --apply
@@ -34,12 +34,12 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PATCH_TOOLS = os.path.join(os.path.dirname(os.path.dirname(HERE)), "Patches", "AsdaPatch", "tools")
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 EAC_DIR = V2 + r"\EacServer"
 EXE = EAC_DIR + r"\AsdaEacServer.exe"
 INI = EAC_DIR + r"\EacServer.ini"
 SECRET = EAC_DIR + r"\secrets\admin_status.key"
-PANEL_SECRET = r"@@ASTORY_SERVER_ROOT@@\AdminCenter\secrets\eac_status.key"
+PANEL_SECRET = r"D:\ASDA\AdminCenter\secrets\eac_status.key"
 SERVICE = "AsdaEacServer"
 WANT_EXE = "9ac8d95325b06bf4da8ec9faad1a24db"   # ★ ревизия 68: агрегаты поблажки (окна по 24 ч, расход по минутам), согласование ключей, строгий DACL
 PREV_EXE = {"154d3d2747f35f8eb687874e01956d57": "AsdaEacServer 17.10.2026 18:35 (GET /status лаунчера), живая до А6.8",
@@ -55,7 +55,7 @@ INI_SECTION = ("\r\n; A6.8 (2026-11-22): admin-center status endpoint - 127.0.0.
                "[AdminStatus]\r\nEnabled=1\r\nPort=%d\r\nSecretFile=secrets\\admin_status.key\r\n" % STATUS_PORT)
 SUFFIX = ".bak_20261122_a68r70"                                   # ★ Д1–Д4: прежний exe рядом (р61 — .bak_20261122_a68r61, первая — .bak_20261122_a68)
 SRV_BACKUP = V2 + r"\_backup\2026-11-22_a68_eac_r70"              # ★ Д1–Д4: бэкап до этой выкладки (р61 — ..._a68_eac_r61, первая — ..._a68_eac)
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-22_a68_eac/r70/server/v2/EacServer"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-22_a68_eac/r70/server/v2/EacServer"
 GAME_PORTS = (15001, 15601, 15621, 15651)                         # клиентские порты LoginManager и трёх GameServer
 GS_FOLDERS = ("GameServer", "Indun_GameServer", "Ch2_GameServer")
 RUN_DIR = os.path.join(HERE, "run_a68_deploy")
@@ -271,25 +271,25 @@ def check(L, lines, since=None):
     ok(js.get("login") is True and js.get("game") is True, "лаунчерный /status на сервере отвечает (login и game — true)", out[-200:])
     ctx = ssl.create_default_context()
     try:
-        with urllib.request.urlopen("https://@@ASTORY_AUTH_HOST@@/status", timeout=10, context=ctx) as r:
+        with urllib.request.urlopen("https://127.0.0.1/status", timeout=10, context=ctx) as r:
             ext = json.loads(r.read().decode("utf-8"))
     except (urllib.error.URLError, OSError, ValueError) as ex:
         ext = {"error": str(ex)[:120]}
-    ok(ext.get("online") is True or "error" in ext, "лаунчерный /status снаружи (https://@@ASTORY_AUTH_HOST@@/status) — online"
+    ok(ext.get("online") is True or "error" in ext, "лаунчерный /status снаружи (https://127.0.0.1/status) — online"
        + (" (с ПК не достать: %s — не проверено снаружи)" % ext["error"] if "error" in ext else ""), ext)
     c1, b1 = point_get(L, "/eac/v1/summary", True)
     ok(c1 == 200 and '"version":"a68.' in b1 and '"ok":true' in b1, "точка статуса с ключом: 200, схема a68.*", (c1, b1[:120]))
     c2, _b2 = point_get(L, "/eac/v1/summary", False)
     ok(c2 == 401, "точка статуса без ключа: 401", c2)
-    out = ps_ok(L, "$r = Test-NetConnection -ComputerName @@ASTORY_SERVER_LAN_IP@@ -Port %d -WarningAction SilentlyContinue; Write-Output ('LAN=' + $r.TcpTestSucceeded)" % STATUS_PORT)
-    ok("LAN=False" in out, "точка статуса не отвечает по адресу ЛВС сервера @@ASTORY_SERVER_LAN_IP@@:%d" % STATUS_PORT, out[-120:])
+    out = ps_ok(L, "$r = Test-NetConnection -ComputerName 127.0.0.1 -Port %d -WarningAction SilentlyContinue; Write-Output ('LAN=' + $r.TcpTestSucceeded)" % STATUS_PORT)
+    ok("LAN=False" in out, "точка статуса не отвечает по адресу ЛВС сервера 127.0.0.1:%d" % STATUS_PORT, out[-120:])
     try:
-        s = socket.create_connection(("@@ASTORY_SERVER_VPN_IP@@", STATUS_PORT), timeout=5)
+        s = socket.create_connection(("127.0.0.1", STATUS_PORT), timeout=5)
         s.close()
         vpn = "принято"
     except OSError as ex:
         vpn = ex.__class__.__name__
-    ok(vpn != "принято", "точка статуса не отвечает снаружи (с ПК на @@ASTORY_SERVER_VPN_IP@@:%d)" % STATUS_PORT, vpn)
+    ok(vpn != "принято", "точка статуса не отвечает снаружи (с ПК на 127.0.0.1:%d)" % STATUS_PORT, vpn)
     if since:
         n = 0
         for g in GS_FOLDERS:

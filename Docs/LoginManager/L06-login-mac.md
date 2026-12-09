@@ -2,7 +2,7 @@
 
 - **Дата:** 12.10.2026
 - **Статус:** 🟡 собрано и проверено в рабочей копии `AstoryServer/_archive_waves/LoginPatch_w06` (юнит-тест 30/30, статика, сквозной прогон); в основную папку и на шару НЕ выложено — интеграция за координатором
-- **Процесс:** LoginManager — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe` (образ `51db86b2…`, = сток на площадках обхода + P17 + инъекция)
+- **Процесс:** LoginManager — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe` (образ `51db86b2…`, = сток на площадках обхода + P17 + инъекция)
 - **Тип:** код-врезка в памяти через `LoginPatch.dll` (замена `call`, цепочкой поверх L03); `.text` на диске не меняется
 - **Загрузчик:** [loginpatch-dll-loader.md](loginpatch-dll-loader.md); соседи по площадке — [L02/L03](L02-L03-login-sql-hardening.md), [L01](L01-login-log-mask.md)
 - **План:** `Reports/anticheat/00_PLAN.md`, П5 «MAC в UPUserLogin»; отчёт волны — `Reports/anticheat/wave_L06_mac.md`

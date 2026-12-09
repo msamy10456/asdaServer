@@ -21,8 +21,8 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MIRROR = r"@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\tools\_srv_mirror\v2"
-CLIENT_SIF = r"@@ASTORY_DEV_ROOT@@\AstoryClient\RawAssets\Data\Character\skill_info.sif"   # = Bin.bbz MINE (md5 d412ea82)
+MIRROR = r"D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\tools\_srv_mirror\v2"
+CLIENT_SIF = r"D:\game\Newfolder2\AstoryClient\RawAssets\Data\Character\skill_info.sif"   # = Bin.bbz MINE (md5 d412ea82)
 SERVER_SIF = MIRROR + r"\GameServer\SkillTable_Info\SkillInfo.sif"                    # живой = сток 1acb5eaa
 LIVE_MD5 = "8e0cd3a44563ab0162505b6a924fc848"                                         # живая таблица = сток (12 строк)
 KNOWN = {4: [617, 619, 632, 633, 634], 15: [826, 828, 841, 842, 843], 26: [1050, 1051, 1062, 1065, 1066]}

@@ -17,7 +17,7 @@
 #   2. Файлы не заняты процессами (занят — код 2).
 #   3. AsdaPatch.dll каждой папки = PREV_DLL (или уже WANT — папка пропускается). Иначе — СТОП, код 8, ничего не тронуто.
 #   4. Бэкапы: DLL и patches.ini — рядом <файл>.bak_20261029_p95, в v2\_backup\2026-10-29_p95\… и локально
-#      @@ASTORY_DEV_ROOT@@\_backup\2026-10-29_bugs6\server\v2\….
+#      D:\game\Newfolder2\_backup\2026-10-29_bugs6\server\v2\….
 #   5. Заливка DLL (scp во временный файл, md5, копия поверх, сверка).
 # Откат (--rollback; при остановленной стойке): DLL из <файл>.bak_20261029_p95 (только поверх WANT).
 #   Быстро без замены: [P95_ItemUseGuard] Enabled=0 (или Placement=0 / LevelGate=0 по частям) + рестарт GameServer.
@@ -33,15 +33,15 @@ import stack_layout   # единый состав стойки (канал 2: Ch
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH (без побочных эффектов)
 from deploy_p91 import decode_log
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT_DLL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT_DLL = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
 WANT_DLL = "cc26b99531705a7cbdac4170adbdb0e2"                    # AsdaPatch v54 (P01…P94) + P95
 PREV_DLL = {"f9cdf46117a36c442c31b86f65dbc6a5": "AsdaPatch v54 P01…P94 (живая на 29.10 20:00)"}
 GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"
 GS_FOLDERS = stack_layout.GS_FOLDERS
 SUFFIX = ".bak_20261029_p95"
 SRV_BACKUP = V2 + r"\_backup\2026-10-29_p95"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-29_bugs6/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-29_bugs6/server/v2"
 LOG = os.path.join(HERE, "run_p95_20261029_deploy", "deploy.log")
 BUSY = [d + r"\GameServer.exe" for d in GS_FOLDERS] + [d + r"\AsdaPatch.dll" for d in GS_FOLDERS]
 

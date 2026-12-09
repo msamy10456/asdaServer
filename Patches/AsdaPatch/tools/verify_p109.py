@@ -36,7 +36,7 @@ from srv_paths import ROOT as SRV         # корень зеркала стой
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
 SRC = os.environ.get("ASDA_P109_SRC") or os.path.join(HERE, "..", "src", "patches", "p109_self_hit_no_damage.cpp")
 PATCH_DIR = os.environ.get("ASDA_P109_PATCHES") or os.path.join(HERE, "..", "src", "patches")
-STOCK = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img\gs_stock.exe"
+STOCK = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img\gs_stock.exe"
 FUNC, FUNC_END = 0x470DB0, 0x471840       # sub_470DB0 … recvBattleCastingTimeEnd
 SITE, BACK, CALLER, CALL = 0x470DB0, 0x470DB9, 0x43163D, 0x43164E
 SITES = {   # va → байты (те же, что сверяет P109_SelfHitNoDamage)

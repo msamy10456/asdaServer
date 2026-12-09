@@ -17,7 +17,7 @@
 #   2. Файлы не заняты процессами (занят — код 2).
 #   3. LoginPatch.dll = PREV_DLL (или уже WANT — СТОП «уже выложено»). Иначе — СТОП, код 8, ничего не тронуто.
 #   4. Бэкапы: DLL и patches.ini — рядом <файл>.bak_20261027_l08, в v2\_backup\2026-10-27_l08\… и локально
-#      @@ASTORY_DEV_ROOT@@\_backup\2026-10-27_l08\server\v2\…
+#      D:\game\Newfolder2\_backup\2026-10-27_l08\server\v2\…
 #   5. Заливка DLL (scp во временный файл, md5, копия поверх, сверка).
 # Откат (--rollback; при остановленной стойке): DLL из <файл>.bak_20261027_l08. Секция [L08_ListenArrayLeak] остаётся в ini —
 #   DLL v8 её игнорирует и понижает Version до 8. Быстро без замены: [L08_ListenArrayLeak] Enabled=0 + рестарт LoginManager.
@@ -34,15 +34,15 @@ from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # 
 from deploy_p91 import decode_log
 from deploy_p94 import log   # строка в консоль и в накопитель журнала (backup_one у p94 со своими путями — здесь свой)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
+V2 = r"D:\ASDA\Working_ASDA\v2"
 LM = "LoginManager"
-BUILT_DLL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/LoginPatch/out/LoginPatch.dll"
+BUILT_DLL = "D:/game/Newfolder2/AstoryServer/Patches/LoginPatch/out/LoginPatch.dll"
 WANT_DLL = "1bff1b631329d7e1c2347b3782d33eac"                    # LoginPatch L01…L07 + L08 (Config v9)
 PREV_DLL = {"55106cd6b38678f97ce7f36389bdf8aa": "LoginPatch L01…L07 (живая на 27.10 01:00)"}
 LM_EXE = "51db86b2a1c44b91b11bebfc343e88be"                     # LoginManager.exe с импортом LoginPatch.dll (= out\LoginManager.exe.loginpatch.exe)
 SUFFIX = ".bak_20261027_l08"
 SRV_BACKUP = V2 + r"\_backup\2026-10-27_l08"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-27_l08/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-27_l08/server/v2"
 LOG = os.path.join(HERE, "run_l08_20261027_deploy", "deploy.log")
 BUSY = [LM + r"\LoginManager.exe", LM + r"\LoginPatch.dll"]
 EXPECT_OK = ["L01_LoginLogMask", "L03_LoginSqlRefuse", "L02_LoginSqlLogMask", "L04_LoginIdentity", "L05_LogoutMd5Len",

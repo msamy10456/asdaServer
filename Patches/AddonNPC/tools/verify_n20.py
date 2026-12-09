@@ -37,7 +37,7 @@ from srv_paths import ROOT as SRV_ROOT   # корень стойки — лок�
 V2 = SRV_ROOT + "/v2/"
 IMAGES = [
     ("сток NpcServer", SRV_ROOT + "/AsdaStory/NpcServer/NpcServer.exe", "16c7a0aff498a9f739899d9a2cba9a5b"),
-    ("IDB NpcServer", r"@@ASTORY_DEV_ROOT@@\RE\ida\npc_work\NpcServer.exe", "d292e4ec4edfd5040d8fb39382664eab"),
+    ("IDB NpcServer", r"D:\game\Newfolder2\RE\ida\npc_work\NpcServer.exe", "d292e4ec4edfd5040d8fb39382664eab"),
     ("живой NpcServer", V2 + "NpcServer/NpcServer.exe", "c02486d62e803e98eb6fb4fa98d1fcd6"),
     ("живой Indun NpcServer", V2 + "Indun_NpcServer/NpcServer.exe", "0de2c55932c2966537e2a8c539decdcd"),
 ]

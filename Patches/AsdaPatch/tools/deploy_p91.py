@@ -17,7 +17,7 @@
 #   3. На стойке AsdaPatch.dll = PREV_DLL, Monster.ai = BASE_AI[папка] (или уже новые — тогда этот файл пропускается).
 #      Иначе — СТОП, код 8, ничего не тронуто.
 #   4. Бэкап каждого заменяемого файла и обоих patches.ini GameServer: рядом <файл>.bak_20261026_p91, на сервере
-#      v2\_backup\2026-10-26_p91\…, локально @@ASTORY_DEV_ROOT@@\_backup\2026-10-26_exprate\server\v2\…; сверка md5.
+#      v2\_backup\2026-10-26_p91\…, локально D:\game\Newfolder2\_backup\2026-10-26_exprate\server\v2\…; сверка md5.
 #   5. Заливка scp во временный <файл>.p91_upload (md5), копия поверх, сверка.
 # Откат (--rollback; при остановленных процессах): каждый файл, который сейчас = новый, — из <файл>.bak_20261026_p91.
 #   Быстро без замены: [P91_ExpCapRate] Enabled=0 (или CapScalesWithRate=0) + рестарт GameServer/Indun.
@@ -33,8 +33,8 @@ sys.path.insert(0, HERE)
 import stack_layout   # ★ 26.10.2026: единый состав стойки (канал 2: Ch2_*) — Reports/channel2/PLAN.md §5
 from deploy_p90 import ps, q, rmd5, rbusy, rread, rcopy, rupload, rdel, md5   # общие функции SSH (без побочных эффектов)
 
-V2 = r"@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2"
-BUILT_DLL = "@@ASTORY_DEV_ROOT_FWD@@/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
+V2 = r"D:\ASDA\Working_ASDA\v2"
+BUILT_DLL = "D:/game/Newfolder2/AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll"
 WANT_DLL = "f88f0a2fe8fa87e94555c93c933e0e9c"                    # AsdaPatch v54 (P01…P89) + P91
 PREV_DLL = {"7e7cf2a38327fa3a1ab7981f368f03d8": "AsdaPatch v54 P01…P89 (живая на 26.10)"}
 GS_EXE = "e7b4ac38e8328aaa847bbd9bf261bb01"
@@ -48,7 +48,7 @@ AI = {   # путь на стойке (от v2) → (локальный новы
 GS_FOLDERS = stack_layout.GS_FOLDERS   # было ["GameServer", "Indun_GameServer"] (26.10: + Ch2_GameServer)
 SUFFIX = ".bak_20261026_p91"
 SRV_BACKUP = V2 + r"\_backup\2026-10-26_p91"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-26_exprate/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-26_exprate/server/v2"
 LOG = os.path.join(HERE, "run_p91_20261026_deploy", "deploy.log")
 BUSY = [r"GameServer\GameServer.exe", r"Indun_GameServer\GameServer.exe", r"NpcServer\NpcServer.exe", r"Indun_NpcServer\NpcServer.exe",
         r"GameServer\AsdaPatch.dll", r"Indun_GameServer\AsdaPatch.dll"]

@@ -398,8 +398,8 @@ NpcServer и базы) — такие прогоны бессмысленны и
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
 
 cd ..
 start.bat
@@ -478,8 +478,8 @@ MD5-подписью, каждый пакет логируется с кодом
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
 
 cd ..
 start.bat
@@ -652,9 +652,9 @@ if (v9 && *(int*)v9->gap_16B >= 0 && *(DWORD*)&v9->gap_E[32] == 1
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"        AsdaPatch.dll
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\announce_codes.txt"   ConfigSet\announce_codes.txt
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"        AsdaPatch.dll
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\announce_codes.txt"   ConfigSet\announce_codes.txt
 
 cd ..
 start.bat
@@ -796,9 +796,9 @@ jump-таблиц и 14 прямых `jcc`. Наш опкод обрабатыв
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
 copy /Y AsdaPatch.dll AsdaPatch.dll.bak_pre_p13_20260805
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
 
 cd ..
 start.bat
@@ -845,9 +845,9 @@ E 5105 `0x450FB0`, F доставка шёпота `0x547EB0`, G доставк�
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
 copy /Y AsdaPatch.dll AsdaPatch.dll.bak_pre_p14_20260805
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
 
 cd ..
 start.bat
@@ -895,10 +895,10 @@ start.bat
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
 copy /Y AsdaPatch.dll AsdaPatch.dll.bak_pre_refinepre_20260806
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"        AsdaPatch.dll
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\announce_codes.txt"   ConfigSet\announce_codes.txt
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"        AsdaPatch.dll
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\announce_codes.txt"   ConfigSet\announce_codes.txt
 
 cd ..
 start.bat
@@ -918,10 +918,10 @@ start.bat
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
 copy /Y GameServer.exe GameServer.exe.bak_predll_20260804
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"               AsdaPatch.dll
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\GameServer.exe.dllhost.exe"  GameServer.exe
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"               AsdaPatch.dll
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\GameServer.exe.dllhost.exe"  GameServer.exe
 
 cd ..
 start.bat
@@ -932,8 +932,8 @@ start.bat
 ```
 stop_servers.bat
 
-cd \\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer
-copy /Y "@@ASTORY_DEV_ROOT@@\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
+cd \\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer
+copy /Y "D:\game\Newfolder2\AstoryServer\Patches\AsdaPatch\out\AsdaPatch.dll"  AsdaPatch.dll
 
 cd ..
 start.bat

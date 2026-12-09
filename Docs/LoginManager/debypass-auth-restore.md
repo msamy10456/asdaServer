@@ -2,7 +2,7 @@
 
 - **Дата:** 12.10.2026
 - **Статус:** ✅ собрано (де-байпас + инъекция LoginPatch), байты сверены; ⏸ рестарт за владельцем
-- **Процесс:** LoginManager — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
+- **Процесс:** LoginManager — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe`
 - **Основание:** запрос владельца 12.10 «убрать патчи, которые обходят авторизацию»
 
 ## Что откачено (4 площадки → сток; ★ 5-я площадка 0x406F1D — в дополнении ниже; итоговый образ `51db86b2…`, а не `a57f878b…`)

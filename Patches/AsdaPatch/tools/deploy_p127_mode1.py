@@ -27,7 +27,7 @@ def _env():
 
 
 SUFFIX = ".bak_20261118_p127m1"
-LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-11-18_p127m1/server/v2"
+LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-11-18_p127m1/server/v2"
 
 
 def set_mode(text, want):

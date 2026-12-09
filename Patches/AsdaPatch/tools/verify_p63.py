@@ -39,7 +39,7 @@ except Exception:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
-IMG_DIR = os.environ.get("P63_IMG_DIR", r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img")
+IMG_DIR = os.environ.get("P63_IMG_DIR", r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img")
 GS_IMAGES = [("сток", IMG_DIR + "/gs_stock.exe"), ("живой GameServer", IMG_DIR + "/gs_live.exe"), ("живой Indun", IMG_DIR + "/gs_indun.exe")]
 
 

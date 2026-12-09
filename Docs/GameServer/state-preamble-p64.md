@@ -8,7 +8,7 @@
 | **Тип** | патч в DLL **без своих площадок**: C-функция, которую C-гейт P47 (`P47_OperatorGate`, стаб на `0x42AB4F`) зовёт **второй** — сразу после P55 |
 | **Исходники** | `src/patches/p64_state_preamble.cpp`, `tools/verify_p64.py`, `tools/stand_p64/`; правки общих файлов: `SrvApi.h` (смещения полей), `Patches.h`, `Registry.cpp`, `Config.h/.cpp` (Version 37), `AcJournal.cpp` (виды 40…44), `p47_identity_operator_gate.cpp` (вызов + общая точка `P64_GateWanted`) |
 | **Логи** | `Reports/anticheat/wA7_logs/p64_verify.txt`, `p64_stand_gs_stock.txt`, `p64_stand_gs_live.txt`, `p64_stand_gs_indun.txt` |
-| **Бэкап** | общие файлы копии до правки — `@@ASTORY_DEV_ROOT@@\_backup\2026-10-12_p64\_re\tools\AsdaPatch_w60_p64\src\` |
+| **Бэкап** | общие файлы копии до правки — `D:\game\Newfolder2\_backup\2026-10-12_p64\_re\tools\AsdaPatch_w60_p64\src\` |
 
 ## 1. Что не так в оригинале (по декомпилу `RE/ida/server_work/GameServer.c` и дизасму)
 

@@ -4,7 +4,7 @@
 |---|---|
 | **Дата** | 2026-08-29 |
 | **Статус** | ✅ **собран, статически проверен** (`verify_dll.py` — «ВСЁ СОШЛОСЬ»); **НЕ установлен**, ждёт подмены DLL владельцем |
-| **Процесс** | `GameServer` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` (правится **в памяти**, файл на диске остаётся стоком) |
+| **Процесс** | `GameServer` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\GameServer\GameServer.exe` (правится **в памяти**, файл на диске остаётся стоком) |
 | **Тип** | патч в `AsdaPatch.dll` (секция ini `[P21_TitleMask512]`, каждая часть — свой ключ) |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p21_title_mask_512.cpp` |
 | **DLL** | `AstoryServer/Patches/AsdaPatch/out/AsdaPatch.dll` — MD5 `A8D89CC2 8CFE1210 C5488545 AB4CB88F`, 208 896 б (снимок: `AsdaPatch.dll.p21_20260830`) |

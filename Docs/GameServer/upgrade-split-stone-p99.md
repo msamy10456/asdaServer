@@ -42,5 +42,5 @@
 * DLL: AsdaPatch v56 P01…P99 `a6e7c425b33f8353b23e4ece69b26157` (поверх живой P01…P98 `e41618f8`).
 * `py -3.13 restart_stack.py --deploy deploy_p99.py --expect P99_UpgradeSplitStone`, затем `py -3.13 deploy_p99.py --check-started`.
 * Бэкапы: `<папка>\AsdaPatch.dll.bak_20261031_p99`, `<папка>\ConfigSet\patches.ini.bak_20261031_p99`, `v2\_backup\2026-10-31_p99`,
-  локально `@@ASTORY_DEV_ROOT@@\_backup\2026-10-31_bug-upgrade-stone\server\v2`.
+  локально `D:\game\Newfolder2\_backup\2026-10-31_bug-upgrade-stone\server\v2`.
 * Откат: `deploy_p99.py --rollback` при остановленной стойке, или `Enabled=0` + рестарт. Рестарт обязателен.

@@ -12,10 +12,10 @@
 #   Ch2_NpcServer (stack_layout) — возвращается к СТОКУ (побайтно исходные файлы сервера). Остальные 7 карт с открытой водой не
 #   трогаются. Клиент — та же маска: генератор `AstoryClient/Tools/asda_water_swim.py` исключает battlefield (`EXCLUDE`),
 #   `DA_WalkGrid.SwimBits` карты 19 очищен (`asda_export_swimbits.py`). DLL и протокол не меняются.
-# Источник стока — локальные копии бэкапов 28.10 (md5 сверяется): GameServer — `@@ASTORY_DEV_ROOT@@\_backup\2026-10-28_water_swim\server\v2\
+# Источник стока — локальные копии бэкапов 28.10 (md5 сверяется): GameServer — `D:\game\Newfolder2\_backup\2026-10-28_water_swim\server\v2\
 #   <папка>\MapData_Info\battlefield.SIM`, NpcServer — `…\server_npc\v2\<папка>\Map\battlefield.SIM`.
 #   Бэкап текущего — рядом `.bak_20261031_bfclose`, `v2\_backup\2026-10-31_campwar_water\…`, локально
-#   `@@ASTORY_DEV_ROOT@@\_backup\2026-10-31_campwar_bugs\server\v2\…`.
+#   `D:\game\Newfolder2\_backup\2026-10-31_campwar_bugs\server\v2\…`.
 # Выкладка (--apply; стойка ОСТАНОВЛЕНА): python restart_stack.py --deploy deploy_water_swim_bf_close.py --expect P57_MoveGuard;
 #   после старта — python deploy_water_swim_bf_close.py --check-started. Сухой прогон — без ключей.
 # Откат (--rollback; стойка остановлена): файл, который сейчас = сток, — из `.bak_20261031_bfclose` (версия 28.10).
@@ -31,7 +31,7 @@ from deploy_p90 import rmd5, rbusy, rcopy, md5
 
 V2 = base.V2
 FILE = "battlefield.SIM"                                       # MapInfo-имя карты 19 (asda_map_registry → .sim сервера)
-LOCAL = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-28_water_swim"            # локальные бэкапы 28.10 (сток)
+LOCAL = "D:/game/Newfolder2/_backup/2026-10-28_water_swim"            # локальные бэкапы 28.10 (сток)
 # Сток и допустимые «открытые» версии 28.10 по роду папки.
 GS_BASE, GS_OPEN = "0e02ceede36db809a33711f751d6a4ac", ("d92bb9b78d19a258fc5e51fb3ba22adf",)
 NS_BASE, NS_OPEN = "6180021513f525b46740afcf3da97329", ("6959ef094c80c2f94a03fe86a7482d42", "4bb421d17a3a309ea554a869980753f6")
@@ -54,7 +54,7 @@ BUSY = stack_layout.expand_list([r"GameServer\GameServer.exe", r"Indun_GameServe
 # Свои пути бэкапа и журнала — подменяются в общем модуле до вызова backup_one/put.
 base.SUFFIX = ".bak_20261031_bfclose"
 base.SRV_BACKUP = V2 + r"\_backup\2026-10-31_campwar_water"
-base.LOCAL_BACKUP = "@@ASTORY_DEV_ROOT_FWD@@/_backup/2026-10-31_campwar_bugs/server/v2"
+base.LOCAL_BACKUP = "D:/game/Newfolder2/_backup/2026-10-31_campwar_bugs/server/v2"
 base.LOG = os.path.join(HERE, "run_water_swim_bf_close_20261031", "deploy.log")
 log, flush = base.log, base.flush
 

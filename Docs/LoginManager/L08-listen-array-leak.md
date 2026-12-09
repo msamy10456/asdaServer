@@ -2,7 +2,7 @@
 
 - **Дата:** 27.10.2026
 - **Статус:** ✅ **выложено 27.10.2026 01:53** (restart_stack + deploy_l08; PatchLog: [OK] L01…L08, ошибок 0); стенд и регресс пройдены
-- **Процесс:** LoginManager — `@@ASTORY_SERVER_ROOT@@\Working_ASDA\v2\LoginManager\LoginManager.exe` (образ `51db86b2…`)
+- **Процесс:** LoginManager — `D:\ASDA\Working_ASDA\v2\LoginManager\LoginManager.exe` (образ `51db86b2…`)
 - **Тип:** три замены `call rel32` в памяти через `LoginPatch.dll` (`1bff1b63…`, Config v9)
 - **Загрузчик:** [loginpatch-dll-loader.md](loginpatch-dll-loader.md); полный разбор: `Reports/loginmanager_l08/L08_REPORT.md`
 - **Заменяет** открытую запись [cap-550-slot-leak-FIXED-L08.md](cap-550-slot-leak-FIXED-L08.md) (бывшая `cap-550-slot-leak-OPEN.md`).

@@ -2,7 +2,7 @@
 
 - **Дата:** 2026-08-03
 - **Статус:** ✅ ПРИМЕНЁН (ожидает рестарта стойки)
-- **Файл:** `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe`
+- **Файл:** `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\Indun_NpcServer\NpcServer.exe`
 - **Тип:** бинарный патч (code-cave)
 
 Полное описание дефекта, разбор формулы соседей, байты и адреса —

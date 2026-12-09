@@ -6,7 +6,7 @@
 ★ Раздел «S5» ниже **СНЯТ**: это дубль уже опровергнутого P19-S1 — в ЖИВОМ образе
 `0x523F8B` = `74` и `0x52400D` = `74`, подпись тела проверяется; наша копия — сборка со снятой
 защитой (MEMANTO `gameserver-decompile-stale`). См. `auction-record-bounds-p19.md` §5.
-**Процесс/файл:** `GameServer.exe` (живой — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2`, только чтение)
+**Процесс/файл:** `GameServer.exe` (живой — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2`, только чтение)
 **Тип:** пропуски валидации + копипаста (кандидаты на реализацию в `AsdaPatch.dll`)
 **Откуда:** реверс цепочки приглашения в отряд, отчёт `Reports/party_invite_2250.md` §7.
 **⚠ Напоминание:** наш `GameServer.exe`-декомпил ≠ живому (см. MEMANTO `gameserver-decompile-stale`).

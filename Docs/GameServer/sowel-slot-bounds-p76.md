@@ -8,7 +8,7 @@
 | **Тип** | DLL: 3 площадки `call rel32` (подмена цели вызова `sub_52BFF0`), без трамплинов в середину функций |
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p76_sowel_slot_bounds.cpp`; реестр `src/patches/Registry.cpp`, ключи `src/Config.cpp`, виды журнала `src/AcJournal.cpp` (85–87) |
 | **Проверки** | `tools/verify_p76.py` — 3 образа (площадки, граница инструкции, `ret 8` у `sub_52BFF0`, отсутствие переходов внутрь площадок; стабы по MAP); `tools/stand_p76/` (`run_matrix.py`) — 3 образа × 4 режима (`1`, `0`, `off`, `mismatch`), 0 ошибок; регресс `tools/run_checks.py` — `tools/run_p76_20261021_final/summary.txt` (265 прогонов; verify_p76 38/0, stand_p76 12/12; rc≠0 только у базового набора: 2 «expect_fail» + stand_map ×6 с прежними MISMATCH 2; stand_map: P76 Applied, 6 диапазонов / 9 байт, ПЕРЕСЕЧЕНИЙ БАЙТ 0) |
-| **Бэкап** | локально `@@ASTORY_DEV_ROOT@@\_backup\2026-10-21_p76\` (исходники AsdaPatch до правки, `out\` v47, INDEX.md, ac-journal-p53.md); DLL и ini бэкапит `deploy_p76.py` при выкладке (рядом `.bak_20261021_p76` + `v2\_backup\2026-10-21_p76`) |
+| **Бэкап** | локально `D:\game\Newfolder2\_backup\2026-10-21_p76\` (исходники AsdaPatch до правки, `out\` v47, INDEX.md, ac-journal-p53.md); DLL и ini бэкапит `deploy_p76.py` при выкладке (рядом `.bak_20261021_p76` + `v2\_backup\2026-10-21_p76`) |
 
 ## 1. Что проверяется
 

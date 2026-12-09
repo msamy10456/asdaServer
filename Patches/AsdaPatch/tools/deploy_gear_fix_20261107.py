@@ -40,14 +40,14 @@ import deploy_premium_boxes as DPB                    # бэкап/заливк�
 
 DATA = os.path.join(HERE, "data_gear_fix")            # снимок, выход, манифест этой правки
 TAG = "20261107_gearfix"                              # суффикс бэкапов стойки .bak_<tag>
-REPORT = r"@@ASTORY_DEV_ROOT@@\Reports\gear_fix_20261107"   # таблицы целей аудита
+REPORT = r"D:\game\Newfolder2\Reports\gear_fix_20261107"   # таблицы целей аудита
 IT_REL = "ItemTable_Info\\item_table.txt"             # шаблоны предметов
 SC_REL = "ItemTable_Info\\SowelCombine.txt"           # заточка и совел
 IT_MAP = {3: "t3", 6: "t6", 7: "t7", 10: "g0", 13: "g1", 16: "t16", 17: "t17", 18: "t18", 19: "t19", 20: "t20", 27: "t27", 28: "t28", 32: "t32", 33: "t33", 40: "t40", 41: "v41"}   # токен item_table → поле цели (t* есть только у слотов)
 SC_MAP = {22: "sow", 42: "c42", 43: "c43", 44: "lim", 45: "gc", 46: "c46", 48: "o48", 49: "o49", 51: "s51", 52: "s52", 53: "s53", 54: "s54", 55: "c55", 56: "c56"}   # токен SowelCombine → поле цели
-SSH_KEY = r"C:\Users\@@ASTORY_DEV_USER@@\.ssh\@@ASTORY_SSH_KEY_NAME@@"        # ключ SSH
-SSH_HOST = "Administrator@@@ASTORY_SERVER_VPN_IP@@"             # стойка
-SRV_ROOT = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2"                  # корень стойки
+SSH_KEY = r"C:\Users\Salah\.ssh\astory_server"        # ключ SSH
+SSH_HOST = "Administrator@127.0.0.1"             # стойка
+SRV_ROOT = "D:/ASDA/Working_ASDA/v2"                  # корень стойки
 
 
 def md5(path):
@@ -154,7 +154,7 @@ def main():
         build(keys)
         return 0
     DPB.MANIFEST = os.path.join(DATA, "manifest.json")
-    DPB.LOCAL_BACKUP_ROOT = "@@ASTORY_DEV_ROOT_FWD@@/_backup"
+    DPB.LOCAL_BACKUP_ROOT = "D:/game/Newfolder2/_backup"
     return DPB.main()
 
 

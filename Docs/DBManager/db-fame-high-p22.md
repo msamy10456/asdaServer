@@ -4,7 +4,7 @@
 |---|---|
 | **Дата** | 2026-08-30 |
 | **Статус** | ✅ **собран, статически проверен** (`verify_dll.py` — «ВСЁ СОШЛОСЬ»); **НЕ установлен** |
-| **Процесс** | `DBManager` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` |
+| **Процесс** | `DBManager` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` |
 | **Тип** | ★ патч **в нашей DLL** (`AsdaPatch.dll`, секция ini `[P22_DbFameHigh]`), а НЕ прямой патч образа |
 | **Доставка DLL** | инъекция импорта — `AstoryServer/Patches/AsdaPatch/tools/inject_import_db.py` |
 | **Файлы** | DLL `out/AsdaPatch.dll` — MD5 `3F074AF7 2E77C8C5 591778BA 46165DB8`, 217 088 б (снимок `AsdaPatch.dll.p22_20260830`)<br>образ с инъекцией `out/DBManager.exe.dllhost.exe` — MD5 `B20B2390 4154CC61 CBE4438B D9C83D4C`, 536 576 б |

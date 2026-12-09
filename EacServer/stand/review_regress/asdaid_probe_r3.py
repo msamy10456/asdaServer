@@ -121,7 +121,7 @@ try:
     kid_expect = base64.urlsafe_b64encode(hashlib.sha256(b64d(k["n"]) + b64d(k["e"])).digest()).decode().rstrip("=")[:16]
     check(k["kid"] == kid_expect, "JWKS: kid = base64url(SHA-256(n||e))[0..16] (%s)" % k["kid"])
     c, b = http("GET", "/.well-known/openid-configuration")
-    check(c == 200 and b == '{"issuer":"https://@@ASTORY_AUTH_HOST@@","jwks_uri":"https://@@ASTORY_AUTH_HOST@@/.well-known/jwks.json",'
+    check(c == 200 and b == '{"issuer":"https://127.0.0.1","jwks_uri":"https://127.0.0.1/.well-known/jwks.json",'
           '"id_token_signing_alg_values_supported":["RS256"]}', "OIDC: тело байт в байт по контракту")
     pub = rsa.RSAPublicNumbers(int.from_bytes(b64d(k["e"]), "big"), n).public_key()
 
@@ -140,7 +140,7 @@ try:
         sig_ok = False
     check(sig_ok, "подпись RS256 сходится по JWKS (cryptography, PKCS#1 v1.5 + SHA-256)")
     check(hdr == {"alg": "RS256", "typ": "JWT", "kid": k["kid"]}, "заголовок JWT = {alg,typ,kid} (%s)" % hdr)
-    check(set(cl) == {"iss", "aud", "sub", "iat", "nbf", "exp", "jti"} and cl["iss"] == "https://@@ASTORY_AUTH_HOST@@" and cl["aud"] == "astory-eac"
+    check(set(cl) == {"iss", "aud", "sub", "iat", "nbf", "exp", "jti"} and cl["iss"] == "https://127.0.0.1" and cl["aud"] == "astory-eac"
           and cl["sub"] == "777" and cl["nbf"] == cl["iat"] and cl["exp"] == cl["iat"] + 3600 and abs(cl["iat"] - t0) <= 5 and len(cl["jti"]) >= 16,
           "claims: iss/aud/sub=777 (строка)/iat/nbf=iat/exp=iat+3600/jti (%s)" % cl)
     rt = j["refresh_token"]

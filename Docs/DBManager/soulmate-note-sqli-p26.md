@@ -4,7 +4,7 @@
 |---|---|
 | Дата | 2026-08-30 |
 | Статус | ✅ собран и проверен, **НЕ установлен** (DLL на живой сервер не ставилась) |
-| Процесс | `DBManager.exe` — `\\@@ASTORY_SERVER_HOSTNAME@@\h(@@ASTORY_SERVER_HOSTNAME@@_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` |
+| Процесс | `DBManager.exe` — `\\DESKTOP-JR1PC97\h(DESKTOP-JR1PC97_ns)\ASDA\Working_ASDA\v2\DBManager\DBManager.exe` |
 | Тип | бинарный, **в памяти** (наша `DBPatch.dll`, одна площадка 5 байт) |
 | Секция ini | `[P26_SoulmateNoteSqli]` в `<DBManager>\ConfigSet\dbpatch.ini`, ключ `Enabled` |
 | Версия конфига | `Config::kVersion` 3 → **4** (и в коде, и в шаблоне — см. ниже) |
@@ -130,7 +130,7 @@ INSERT INTO dbo.SoulMateNote(Smidx,Userindex,Note,Edate) VALUES(@Smidx,@Userinde
 1. `<DBManager>\ConfigSet\dbpatch.ini` → `[P26_SoulmateNoteSqli] Enabled=0`,
    перезапустить `DBManager.exe`. Ни один байт образа не трогается.
 2. Полный откат DLL — `[General] MasterEnable=0` (снимает и P22, и P23, и P26).
-3. Бэкап образа: `\\@@ASTORY_SERVER_HOSTNAME@@\...\v2\DBManager\DBManager-Original.exe`
+3. Бэкап образа: `\\DESKTOP-JR1PC97\...\v2\DBManager\DBManager-Original.exe`
    (MD5 `4CEC9B6130C4CE6B8ADD39E8EC9FE574`) — на случай, если понадобится убрать
    и саму инъекцию импорта DLL.
 

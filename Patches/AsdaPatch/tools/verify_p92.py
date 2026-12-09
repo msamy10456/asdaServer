@@ -35,7 +35,7 @@ from srv_paths import V2   # зеркало стойки по SSH (srv_mirror.py
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AsdaPatch.dll")
 MAP = os.path.splitext(DLL)[0] + ".map"
 SRC = os.path.join(HERE, "..", "src")
-IMG = r"@@ASTORY_DEV_ROOT@@\Reports\anticheat\wA7_logs\img"
+IMG = r"D:\game\Newfolder2\Reports\anticheat\wA7_logs\img"
 IMAGES = [("сток GameServer", os.path.join(IMG, "gs_stock.exe"), "4e20f0ad0b13a54454405eed31ffe447"),
           ("живой GameServer", os.path.join(IMG, "gs_live.exe"), "e7b4ac38e8328aaa847bbd9bf261bb01"),
           ("живой Indun", os.path.join(IMG, "gs_indun.exe"), "e7b4ac38e8328aaa847bbd9bf261bb01")]

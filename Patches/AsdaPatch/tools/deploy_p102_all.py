@@ -24,7 +24,7 @@ sys.path.insert(0, HERE)
 PORT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
 SQL_DIR = os.path.join(PORT, "Reports", "item_dedup", "p102_sql")
 SQL_FILES = ["02_backup.sql", "03_apply.sql", "04_verify.sql"]
-REMOTE = "@@ASTORY_SERVER_ROOT_FWD@@/Working_ASDA/v2/_backup/p102_sql_20261104"
+REMOTE = "D:/ASDA/Working_ASDA/v2/_backup/p102_sql_20261104"
 BAK_TABLE = "Item_bak_p102_20261104"
 ROWS = [(75209, 10, 1, 17, 205), (75232, 10, 1, 14, 205), (75210, 10, 1, 19, 401), (75237, 10, 1, 1, 363)]
 

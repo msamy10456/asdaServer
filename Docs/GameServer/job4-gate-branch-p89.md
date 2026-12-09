@@ -9,7 +9,7 @@
 | **Исходник** | `AstoryServer/Patches/AsdaPatch/src/patches/p89_job4_gate_branch.cpp`; регистрация `Patches.h` / `Registry.cpp` (после P88, т. е. после P87), секция `Config.cpp`, тексты видов `AcJournal.cpp` |
 | **Проверки** | `tools/verify_p89.py` (статика, 61 [OK] / 0); `tools/stand_p89/` (настоящие `sub_47E9B0` / `sub_481CE0` / `sub_48A8C0` / `sub_475650` + P87, 6 подклассов × 5 сценариев, 3 образа × on/noskip/log/off/mismatch — 0 ошибок); регресс `tools/run_p89_20261026/` |
 | **Выкладка** | `tools/deploy_p89.py` (SSH; по умолчанию сухой прогон; `--rollback`, `--check-live`) — только координатор: `python restart_stack.py --deploy deploy_p89.py --expect P87_Job4StartSkills --expect P88_TitleEvents --expect P89_Job4GateBranch` |
-| **Бэкап** | исходники, доки и прежняя DLL 77307319 — `@@ASTORY_DEV_ROOT@@\_backup\2026-10-26_p89\` |
+| **Бэкап** | исходники, доки и прежняя DLL 77307319 — `D:\game\Newfolder2\_backup\2026-10-26_p89\` |
 
 ## 1. Дефект оригинала
 

@@ -20,7 +20,7 @@ except Exception:
     pass
 HERE = os.path.dirname(os.path.abspath(__file__))
 DLL = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AddonNPC.dll"))
-EXE = r"@@ASTORY_DEV_ROOT@@\RE\ida\npc_work\NpcServer.exe"
+EXE = r"D:\game\Newfolder2\RE\ida\npc_work\NpcServer.exe"
 STAND_DIR = os.path.join(HERE, "stand_n22l")
 STAND = os.path.join(STAND_DIR, "stand_n22l.exe")
 DATA = os.path.join(HERE, "..", "..", "AsdaPatch", "tools", "data_quest_turnin")

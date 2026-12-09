@@ -26,7 +26,7 @@ from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, U
 HERE = os.path.dirname(os.path.abspath(__file__))
 DLL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "out", "AddonNPC.dll")
 MAP = os.path.splitext(DLL)[0] + ".map"
-EXE = r"@@ASTORY_DEV_ROOT@@\RE\ida\npc_work\NpcServer.exe"
+EXE = r"D:\game\Newfolder2\RE\ida\npc_work\NpcServer.exe"
 DATA = os.path.join(HERE, "..", "..", "AsdaPatch", "tools", "data_quest_turnin")
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "..", "AsdaReborn", "Tools"))
 import asda_quest_cells_ext as QX
